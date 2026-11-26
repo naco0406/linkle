@@ -5,6 +5,7 @@ import { makeChallenge, type Challenge, type Step } from '../game/api'
 import { now } from '../game/store'
 import { kindOfEmoji, Sq } from './cards'
 import { copyRich } from './share'
+import { rememberSent } from '../game/sent'
 
 // 친구와 겨루기에서 여러 화면이 함께 쓰는 조각(설계 문서 16장, 시안 docs/design/friend-race).
 // 사람은 색으로 나누지 않는다: 색은 유사도에만 쓰고, 사람은 이름의 동물 첫 글자로 나눈다.
@@ -181,6 +182,7 @@ export function ChallengeBoard({ data }: { data: Challenge }) {
 export async function sendChallenge(run: Run): Promise<string> {
   try {
     const { code } = await makeChallenge(run.runId)
+    rememberSent({ code, puzzleId: run.puzzle.id, at: Date.now() })
     const { text, html, url } = shareOf(run, { origin: window.location.origin, challenge: code })
     // 휴대폰에서는 공유 창을 먼저 연다. 취소하거나 없으면 복사한다
     if (typeof navigator.share === 'function' && matchMedia('(pointer: coarse)').matches) {

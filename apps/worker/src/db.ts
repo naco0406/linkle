@@ -300,14 +300,76 @@ export async function listCommunity(db: D1Database, sort: CommunitySort, offset:
   return results
 }
 
-export type PuzzleInfo = PuzzleCard & { date: string | null; medianMoves: number | null }
+/** 문제집의 출제 방식: 지난 오늘의 문제, 링클의 문제 생성 도구가 낸 문제, 사용자가 낸 문제 */
+export type BookSource = 'past' | 'auto' | 'user'
+export const BOOK_SOURCES: readonly BookSource[] = ['past', 'auto', 'user']
+export type BookQuery = {
+  /** 비어 있으면 셋 다 */
+  from: BookSource[]
+  level: 'easy' | 'normal' | 'hard' | null
+  /** 주면 이 기기가 끝낸 문제를 뺀다 */
+  unsolvedBy: string | null
+  sort: CommunitySort
+  today: string
+  offset: number
+  limit: number
+}
+export type BookItem = {
+  id: number
+  kind: Puzzle['kind']
+  number: number
+  date: string | null
+  author: string
+  plays: number
+  clears: number
+  difficulty: string | null
+  /** 사용자 출제만: 출제자가 직접 풀었을 때의 이동 수 */
+  authorMoves: number | null
+}
+
+// 지난 오늘의 문제는 그날 0시(한국 시간)를, 나머지는 만든 때를 "새로 나온 때"로 본다
+const BOOK_AT = `CASE WHEN p.kind = 'daily' THEN CAST((julianday(p.date) - 2440587.5) * 86400000 AS INTEGER) - 32400000 ELSE p.created_at END`
+const BOOK_ORDER: Record<CommunitySort, string> = {
+  new: `${BOOK_AT} DESC, p.id DESC`,
+  popular: 'p.plays DESC, p.id DESC',
+  hard: 'p.plays = 0, CAST(p.clears AS REAL) / MAX(p.plays, 1), p.id DESC',
+}
+
+/**
+ * 문제집(설계 문서 17장): 지난 문제와 커뮤니티 문제를 한 목록으로. 출제 방식, 난이도, 안 푼 것만으로 거른다.
+ * 출발·도착은 담지 않는다. 오늘과 앞으로의 오늘의 문제는 빠진다.
+ */
+export async function listBook(db: D1Database, q: BookQuery): Promise<BookItem[]> {
+  const from = q.from.length ? q.from : BOOK_SOURCES
+  const kinds = [
+    from.includes('past') ? `(p.kind = 'daily' AND p.date < ?1)` : null,
+    from.includes('auto') ? `p.kind = 'official'` : null,
+    from.includes('user') ? `p.kind = 'community'` : null,
+  ].filter(Boolean)
+  const { results } = await db
+    .prepare(
+      `SELECT p.id, p.kind, p.number, p.date, pl.name AS author, p.author_id, p.plays, p.clears, p.difficulty,
+              CASE WHEN p.kind = 'community' THEN p.author_moves END AS authorMoves
+       FROM puzzles p LEFT JOIN players pl ON pl.id = p.author_id
+       WHERE p.status = 'published' AND (${kinds.join(' OR ')})
+         AND (?2 IS NULL OR p.difficulty = ?2)
+         AND (?3 IS NULL OR NOT EXISTS (SELECT 1 FROM runs r WHERE r.player_id = ?3 AND r.puzzle_id = p.id AND r.finished_at IS NOT NULL))
+       ORDER BY ${BOOK_ORDER[q.sort]} LIMIT ?4 OFFSET ?5`,
+    )
+    .bind(q.today, q.level, q.unsolvedBy, q.limit, q.offset)
+    .all<Omit<BookItem, 'author'> & { author: string | null; author_id: string | null }>()
+  // 이름을 다시 뽑은 적 없는 출제자는 players에 줄이 없다. 기기 id로 정해지는 이름을 쓴다
+  return results.map(({ author_id, author, ...r }) => ({ ...r, author: author ?? (author_id ? nicknameOf(author_id) : '링클') }))
+}
+
+export type PuzzleInfo = PuzzleCard & { date: string | null; status: string; medianMoves: number | null }
 
 /** 문제 하나의 카드와 통계. 지난 오늘의 문제도 된다. 출발·도착은 담지 않는다 */
 export async function puzzleInfo(db: D1Database, id: number): Promise<PuzzleInfo | null> {
   const [card, median] = await db.batch([
     db
       .prepare(
-        `SELECT p.id, p.kind, p.number, p.date, p.status, COALESCE(pl.name, '링클') AS author, p.plays, p.clears, p.difficulty
+        `SELECT p.id, p.kind, p.number, p.date, p.status, COALESCE(pl.name, p.author_id, '링클') AS author, p.plays, p.clears, p.difficulty
          FROM puzzles p LEFT JOIN players pl ON pl.id = p.author_id WHERE p.id = ?1`,
       )
       .bind(id),
@@ -321,8 +383,9 @@ export async function puzzleInfo(db: D1Database, id: number): Promise<PuzzleInfo
   const row = card?.results[0] as (PuzzleCard & { date: string | null; status: string }) | undefined
   // 링크가 있는 사람만 푸는 문제(unlisted)도 카드는 보인다. 목록(listCommunity)에는 나오지 않는다
   if (!row || (row.status !== 'published' && row.status !== 'unlisted')) return null
-  const { status: _status, ...rest } = row
-  return { ...rest, medianMoves: (median?.results[0] as { moves?: number } | undefined)?.moves ?? null }
+  // 이름을 다시 뽑은 적 없는 출제자는 players에 줄이 없어 기기 id가 온다. 기기 id로 정해지는 이름으로 바꾼다
+  if (/^[0-9a-f-]{36}$/.test(row.author)) row.author = nicknameOf(row.author)
+  return { ...row, medianMoves: (median?.results[0] as { moves?: number } | undefined)?.moves ?? null }
 }
 
 export type BoardRow = { rank: number; name: string; moves: number; ms: number; verified: boolean; me: boolean }

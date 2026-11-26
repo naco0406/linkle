@@ -1,5 +1,5 @@
 import { kstDate, nextKstMidnight } from '@linkle/core'
-import { boardOf, findDaily, findPuzzle, findRunForFinish, listArchive, listCommunity, puzzleInfo, rankOf, saveFinish, startRun, type CommunitySort } from './db.ts'
+import { BOOK_SOURCES, boardOf, findDaily, findPuzzle, findRunForFinish, listArchive, listBook, listCommunity, puzzleInfo, rankOf, saveFinish, startRun, type BookSource, type CommunitySort } from './db.ts'
 import { HttpError, json, readJson } from './http.ts'
 import { admin } from './admin.ts'
 import { toPublic } from './daily.ts'
@@ -9,10 +9,10 @@ import { refillIfLow } from './refill.ts'
 import { fillUpcoming } from './schedule.ts'
 import { isUuid, LIMITS, parseFinishBody, parseMakeBody, parseSalt, parseStartBody, type Parsed } from './validate.ts'
 import { WikiUnavailable, wikiApi } from './verify.ts'
-import { challengeInfo, createChallenge, createDraft, ghostFor, isChallengeCode, myPuzzles, newCode, publish, rename, report, solveDraft } from './friends.ts'
+import { challengeInfo, createChallenge, createDraft, ghostFor, isChallengeCode, myPuzzles, newCode, publish, rename, report, sentResults, SENT_LIMIT, solveDraft } from './friends.ts'
 import { checkPair } from './pair.ts'
 import { isRoomCode, normalizeRoomCode, ROOM_CODE_LENGTH } from '@linkle/core'
-import type { Room } from './room.ts'
+import type { Room, RoomPreset } from './room.ts'
 
 export { Room } from './room.ts'
 
@@ -99,6 +99,10 @@ function route(request: Request, path: string, env: Env): Promise<Response> | Re
     allow(request, 'GET')
     return community(request, env)
   }
+  if (path === '/api/book') {
+    allow(request, 'GET')
+    return book(request, env)
+  }
   const day = DAY_PATH.exec(path)
   if (day) {
     allow(request, 'GET')
@@ -110,6 +114,7 @@ function route(request: Request, path: string, env: Env): Promise<Response> | Re
     return puzzle[2] ? board(request, env, Number(puzzle[1])) : puzzleCard(env, Number(puzzle[1]))
   }
   if (path === '/api/challenges') {
+    if (request.method === 'GET') return sent(request, env)
     allow(request, 'POST')
     return newChallenge(request, env)
   }
@@ -137,7 +142,7 @@ function route(request: Request, path: string, env: Env): Promise<Response> | Re
   }
   if (path === '/api/rooms') {
     allow(request, 'POST')
-    return newRoom(env)
+    return newRoom(request, env)
   }
   const room = ROOM_PATH.exec(path)
   if (room) return roomRoute(request, env, room[1]!, Boolean(room[2]))
@@ -253,6 +258,21 @@ async function community(request: Request, env: Env): Promise<Response> {
   return json({ items, next: items.length === PAGE ? offset + PAGE : null }, 200, 'public, max-age=30')
 }
 
+const LEVELS = ['easy', 'normal', 'hard'] as const
+
+/** 문제집: 지난 문제와 커뮤니티 문제를 한 목록으로. ?from=past,auto,user&level=&unsolved=1&playerId=&sort=&offset= */
+async function book(request: Request, env: Env): Promise<Response> {
+  const url = new URL(request.url)
+  const from = (url.searchParams.get('from') ?? '').split(',').filter((s): s is BookSource => (BOOK_SOURCES as readonly string[]).includes(s))
+  const level = LEVELS.find(l => l === url.searchParams.get('level')) ?? null
+  const player = url.searchParams.get('unsolved') === '1' ? playerParam(request) : null
+  const sort = SORTS.find(s => s === url.searchParams.get('sort')) ?? 'new'
+  const offset = Math.min(intParam(url, 'offset') ?? 0, 3000)
+  const items = await listBook(env.DB, { from, level, unsolvedBy: player, sort, today: kstDate(Date.now()), offset, limit: PAGE })
+  // 안 푼 것만은 기기마다 달라 공유 캐시에 두지 않는다
+  return json({ items, next: items.length === PAGE ? offset + PAGE : null }, 200, player ? 'private, no-store' : 'public, max-age=30')
+}
+
 /** 문제 하나의 카드. 오늘과 앞으로의 오늘의 문제는 없는 것으로 다룬다(출발·도착이 미리 새지 않게) */
 async function puzzleCard(env: Env, id: number): Promise<Response> {
   const info = await puzzleInfo(env.DB, id)
@@ -304,6 +324,13 @@ async function challenge(request: Request, env: Env, code: string): Promise<Resp
   return json(info)
 }
 
+/** 보낸 도전장의 결과. ?codes=A,B,C */
+async function sent(request: Request, env: Env): Promise<Response> {
+  const raw = new URL(request.url).searchParams.get('codes') ?? ''
+  const codes = [...new Set(raw.toUpperCase().split(',').filter(isChallengeCode))].slice(0, SENT_LIMIT)
+  return json({ items: await sentResults(env.DB, codes) })
+}
+
 /** 이름 다시 뽑기 */
 async function renameRoute(request: Request, env: Env): Promise<Response> {
   const body = await bodyOf(request)
@@ -351,7 +378,26 @@ async function puzzleAction(request: Request, env: Env, id: number, action: 'pub
  */
 const ROOMS_PER_DAY = 1500
 
-async function newRoom(env: Env): Promise<Response> {
+/** 방을 만들며 문제를 미리 고른다(문제 카드의 "친구와 이 문제로 달리기"). 고를 수 없는 문제면 그냥 방만 만든다 */
+async function presetOf(request: Request): Promise<RoomPreset | null> {
+  const text = await request.text()
+  if (!text) return null
+  let body: unknown
+  try {
+    body = JSON.parse(text)
+  } catch {
+    return null
+  }
+  if (!body || typeof body !== 'object') return null
+  const b = body as Record<string, unknown>
+  const source = b.source === 'community' || b.source === 'archive' || b.source === 'mine' ? b.source : null
+  const puzzleId = typeof b.puzzleId === 'number' && Number.isInteger(b.puzzleId) && b.puzzleId > 0 ? b.puzzleId : null
+  if (!source || !puzzleId) return null
+  return { source, puzzleId, playerId: isUuid(b.playerId) ? b.playerId.toLowerCase() : '' }
+}
+
+async function newRoom(request: Request, env: Env): Promise<Response> {
+  const preset = await presetOf(request)
   const day = new Date().toISOString().slice(0, 10)
   const used = await env.DB.prepare(
     `INSERT INTO job_state (key, value) VALUES (?1, '1') ON CONFLICT (key) DO UPDATE SET value = CAST(value AS INTEGER) + 1 RETURNING value`,
@@ -361,7 +407,7 @@ async function newRoom(env: Env): Promise<Response> {
   if (Number(used?.value ?? 0) > ROOMS_PER_DAY) throw new HttpError(429, 'busy')
   for (let attempt = 0; attempt < 6; attempt++) {
     const code = newCode(ROOM_CODE_LENGTH)
-    if (await env.ROOM.get(env.ROOM.idFromName(code)).create(code)) return json({ code }, 201)
+    if (await env.ROOM.get(env.ROOM.idFromName(code)).create(code, preset)) return json({ code }, 201)
   }
   throw new HttpError(503, 'internal')
 }

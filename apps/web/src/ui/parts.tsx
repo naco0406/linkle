@@ -100,3 +100,21 @@ export function useTick(active: boolean): void {
     return () => clearInterval(t)
   }, [active])
 }
+
+/** 아래에서 올라오는 시트. 바깥을 누르거나 Esc로 닫는다 */
+export function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onClose])
+  return (
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-[rgb(30_40_60/0.36)]" onClick={onClose}>
+      <div role="dialog" aria-modal="true" aria-label={title} className="max-h-[88dvh] w-full max-w-[440px] overflow-auto rounded-t-[24px] bg-white px-5 pb-[max(24px,env(safe-area-inset-bottom))] pt-2" onClick={e => e.stopPropagation()}>
+        <div className="mx-auto mb-3 h-[5px] w-9 rounded-full bg-[#d6dde7]" aria-hidden />
+        <h2 className="mb-1 text-[17px] font-bold leading-[25px] text-ink">{title}</h2>
+        {children}
+      </div>
+    </div>
+  )
+}

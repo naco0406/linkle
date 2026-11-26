@@ -534,11 +534,38 @@ body { margin: 0; background: var(--bd-paper); color: var(--bd-ink); font-family
 .mv .nw { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 999px; font-size: 12px; line-height: 18px; font-weight: 650; color: #fff; background: #3366cc; vertical-align: 1px; }
 .bd-wire.ph .m > .blk { flex: none; }
 .bd-rule .bd-decided { white-space: nowrap; flex: none; align-self: flex-start; }
+/* 문제집 줄 앞 표시 — 날짜(지난 문제) · L(링클) · 동물(사람) */
+.k-badge small { display: block; font-size: 12px; line-height: 14px; font-weight: 600; color: var(--ink-2); }
+.k-lmark { background: var(--primary); color: #fff; }
+.k-lmark .k-brand { font-size: 24px; line-height: 1; }
+/* 거르기 칩 */
+.k-chips { display: flex; gap: 6px; margin-bottom: 12px; width: fit-content; }
+.k-fchip { height: 34px; padding: 0 14px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--line-blue); display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; color: var(--ink); }
+.k-fchip.on { background: var(--primary); color: #fff; box-shadow: none; }
+/* 출제 방식 칩 — 앞에 줄 앞 표시와 같은 작은 표시 */
+.k-fchip { gap: 6px; padding: 0 12px 0 6px; }
+.k-mk { width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; flex: none; font-size: 12px; font-weight: 700; }
+.k-mk svg { width: 14px !important; height: 14px !important; }
+.k-mk.d { background: var(--secondary); color: var(--primary); }
+.k-mk.l { background: var(--primary); color: #fff; font-size: 15px; font-weight: 400; }
+.k-mk.a { background: var(--secondary); color: var(--primary); border-radius: 50%; }
+.k-fchip.on .k-mk.d, .k-fchip.on .k-mk.a { background: rgb(255 255 255 / .2); color: #fff; }
+.k-fchip.on .k-mk.l { background: #fff; color: var(--primary); }
+/* 안 푼 것만 — 작은 체크 */
+.k-tog { display: inline-flex; align-items: center; gap: 6px; height: 32px; font-size: 13px; font-weight: 600; color: var(--ink); }
+.k-box { width: 18px; height: 18px; border-radius: 5px; box-shadow: inset 0 0 0 1.5px #b8c9e6; background: #fff; display: grid; place-items: center; color: #fff; }
+.k-tog.on .k-box { background: var(--primary); box-shadow: none; }
+.k-box svg { width: 12px !important; height: 12px !important; stroke-width: 3 !important; }
+.k-sort.on { background: var(--primary); color: #fff; }
+.k-sort.on svg { color: #fff; }
+.k-count { margin: -2px 4px 8px; font-size: 13px; line-height: 18px; color: var(--ink-2); width: fit-content; }
+.k-empty h4 { width: fit-content; margin: 0 auto; }
 </style>
 </head>
 <body>
 <!-- bd:icons --><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></symbol>
+<symbol id="i-calendar-days" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3"></path><path d="M16 2v3"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="M8 13h.01"></path><path d="M12 13h.01"></path><path d="M16 13h.01"></path><path d="M8 17h.01"></path><path d="M12 17h.01"></path><path d="M16 17h.01"></path></symbol>
 <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></symbol>
 <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></symbol>
 <symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></symbol>
@@ -556,19 +583,19 @@ body { margin: 0; background: var(--bd-paper); color: var(--bd-ink); font-family
 </defs></svg><!-- /bd:icons -->
 
 <nav class="bd-nav"><div class="bd-nav-inner"><b>링클 커뮤니티 재기획 시안</b>
-  <a href="#diag">진단</a><a href="#dirs">방향</a><a href="#move">어디로 가나</a><a href="#s-friends">친구 탭</a><a href="#s-more">더 풀기 탭</a><a href="#s-bridge">이어지는 곳</a><a href="#data">데이터</a><a href="#spec">규격</a><a href="#rules">규칙</a><a href="#refs">레퍼런스</a><a href="#next">순서 · 질문</a>
+  <a href="#diag">진단</a><a href="#dirs">방향</a><a href="#move">어디로 가나</a><a href="#s-friends">친구 탭</a><a href="#s-more">문제집 탭</a><a href="#s-bridge">이어지는 곳</a><a href="#data">데이터</a><a href="#spec">규격</a><a href="#rules">규칙</a><a href="#refs">레퍼런스</a><a href="#next">순서 · 질문</a>
 </div></nav>
 
 <main class="bd-wrap">
 
 <section class="bd-hero">
-  <div class="bd-kicker">링클 · 커뮤니티 탭 재기획 시안 v1 · 2026-11-26 · 기준: main ffb8c83 · 설계 문서 12장, 16장</div>
+  <div class="bd-kicker">링클 · 커뮤니티 탭 재기획 시안 v2 · 2026-11-26 · 기준: main ffb8c83 · 설계 문서 12장, 16장</div>
   <h1>커뮤니티 탭이 "혼자 더 풀기"와 "친구와 겨루기"를 반씩 하고 있어요</h1>
   <p class="bd-lead">지금 커뮤니티 탭 맨 위에는 같이 달리기와 받은 도전장이 있고, 그 아래에는 모르는 사람이 낸 문제 목록과 순위표가 있어요. 둘 다 "겨루기"라서 한 탭에 넣었지만, 실제로 하는 일은 달라요. 하나는 <b>혼자 하나 더 푸는 일</b>(지난 문제 탭과 같은 일)이고, 하나는 <b>아는 사람을 부르는 일</b>이에요. 이 시안은 그 둘을 탭으로 나눠요. 아래 탭은 그대로 네 개예요. 화면은 지금 앱의 실측 값으로 만든 키트로 그렸어요. <b>아직 구현 전</b>이고, 화면 속 이름과 숫자는 예시예요.</p>
   <div class="bd-grid3" style="margin-top:48px">
-    <div class="bd-card"><span class="bd-proposed">제안</span><h3 style="margin-top:10px">"더 풀기" 탭 = 지난 문제 + 링클이 낸 + 사람들이 낸</h3><p class="bd-small bd-muted">지금 지난 문제 탭 자리에 들어가요. 혼자 푸는 끝없는 문제가 한곳에 모여요. 문제별 순위표는 그대로예요.</p></div>
+    <div class="bd-card"><span class="bd-proposed">제안</span><h3 style="margin-top:10px">"문제집" 탭 = 혼자 푸는 문제 전부</h3><p class="bd-small bd-muted">지금 지난 문제 탭 자리에 들어가요. 지난 오늘의 문제, 링클이 만든 문제, 사람이 만든 문제가 한곳에 모여요. 출제 방식은 거르기 칩으로 골라요.</p></div>
     <div class="bd-card"><span class="bd-proposed">제안</span><h3 style="margin-top:10px">"친구" 탭 = 같이 달리기 + 도전장 + 내가 낸 문제</h3><p class="bd-small bd-muted">지금 커뮤니티 탭 자리에 들어가요. 받은 도전장뿐 아니라 보낸 도전장의 결과도 여기서 봐요.</p></div>
-    <div class="bd-card"><span class="bd-proposed">제안</span><h3 style="margin-top:10px">두 탭은 문제 카드에서 만나요</h3><p class="bd-small bd-muted">더 풀기의 어떤 문제든 "친구와 이 문제로 달리기"로 바로 방을 열어요. 끝내면 도전장을 보내요.</p></div>
+    <div class="bd-card"><span class="bd-proposed">제안</span><h3 style="margin-top:10px">두 탭은 문제 카드에서 만나요</h3><p class="bd-small bd-muted">문제집의 어떤 문제든 "친구와 이 문제로 달리기"로 바로 방을 열어요. 끝내면 도전장을 보내요.</p></div>
   </div>
 </section>
 
@@ -603,15 +630,15 @@ body { margin: 0; background: var(--bd-paper); color: var(--bd-ink); font-family
   <div class="bd-grid3">
     <div class="bd-card bd-dir pick">
       <div class="bd-dir-head"><span class="bd-tag pick">A · 하는 일로 탭 나누기</span><span class="bd-proposed">추천</span></div>
-      <h3>"더 풀기"와 "친구" 두 탭</h3>
+      <h3>"문제집"과 "친구" 두 탭</h3>
       <div class="bd-wire ph"><div class="m">
         <div class="blk" style="min-height:24px"><span>친구 탭 제목</span></div>
         <div class="blk" style="height:58px"><span>같이 달리기 · 방 만들기</span><div class="g-input"></div></div>
         <div class="blk" style="height:56px"><span>도전장 · 받은 것과 보낸 것의 결과</span><div class="g-list"></div></div>
-        <div class="blk" style="height:44px"><span>내가 낸 문제</span><div class="g-list"></div></div>
-        <div class="tabs key"><i>오늘</i><i>어제</i><i>더 풀기</i><i class="on">친구</i></div>
+        <div class="blk" style="height:56px"><span>내가 낸 문제 · 새로 내기</span><div class="g-list" style="min-height:18px"></div></div>
+        <div class="tabs key"><i>오늘</i><i>어제</i><i>문제집</i><i class="on">친구</i></div>
       </div></div>
-      <p class="bd-wire-cap"><b>핵심 한 수</b> · 탭 이름이 곧 할 일이에요. 혼자면 "더 풀기", 친구와면 "친구"</p>
+      <p class="bd-wire-cap"><b>핵심 한 수</b> · 탭 이름이 곧 할 일이에요. 혼자면 "문제집", 친구와면 "친구"</p>
       <div class="bd-pc"><div><h4>좋은 점</h4><ul><li>탭마다 주 단추가 하나로 또렷해요(방 만들기 / 문제 고르기)</li><li>지난 문제와 커뮤니티 문제가 한 목록 모양으로 모여요(진단 7)</li><li>보낸 도전장, 내가 낸 문제가 탭 안에 자리를 얻어요(4, 6)</li></ul></div><div><h4>대가</h4><ul><li>"지난 문제" 탭 이름이 바뀌어 익숙한 사람이 한 번 헤매요</li><li>주소가 바뀌어 옮김 처리가 필요해요(<code>/archive</code>, <code>/community</code>)</li><li>16.7에서 정한 "커뮤니티 탭 안에"를 다시 정해야 해요</li></ul></div></div>
       <p class="bd-prec">선례 · <a href="#refs">The Wiki Game 앱</a>(Daily · Practice · Challenge friends를 모드로 나눔) · <a href="#refs">Lichess</a>(퍼즐과 친구 대국이 다른 메뉴)</p>
     </div>
@@ -653,9 +680,9 @@ body { margin: 0; background: var(--bd-paper); color: var(--bd-ink); font-family
   <p class="bd-lead">지금 커뮤니티 탭과 지난 문제 탭에 있는 것을 하나씩 옮겼어요. 새로 생기는 것은 세 가지예요: 보낸 도전장의 결과, 친구 탭에서 도전장 보내기, 문제 카드의 "친구와 이 문제로 달리기".</p>
   <table class="bd-table mv">
     <tbody><tr><th>무엇</th><th>지금</th><th>시안</th></tr>
-    <tr><td>지난 오늘의 문제</td><td>지난 문제 탭</td><td><b>더 풀기</b> › 지난 문제</td></tr>
-    <tr><td>링클이 낸 문제, 문제별 순위표</td><td>커뮤니티 탭 목록(섞여서)</td><td><b>더 풀기</b> › 링클이 낸</td></tr>
-    <tr><td>사람들이 올린 문제, 신고</td><td>커뮤니티 탭 목록(섞여서)</td><td><b>더 풀기</b> › 사람들이 낸</td></tr>
+    <tr><td>지난 오늘의 문제</td><td>지난 문제 탭</td><td><b>문제집</b> · 지난 문제 칩</td></tr>
+    <tr><td>링클이 만든 문제, 문제별 순위표</td><td>커뮤니티 탭 목록(섞여서)</td><td><b>문제집</b> · 자동 출제 칩</td></tr>
+    <tr><td>사람들이 올린 문제, 신고</td><td>커뮤니티 탭 목록(섞여서)</td><td><b>문제집</b> · 사용자 출제 칩</td></tr>
     <tr><td>같이 달리기(방 만들기, 코드, QR)</td><td>커뮤니티 맨 위 카드</td><td><b>친구</b> 맨 위 카드</td></tr>
     <tr><td>받은 도전장</td><td>커뮤니티, 안 푼 것 3개</td><td><b>친구</b> › 도전장</td></tr>
     <tr><td>보낸 도전장의 결과</td><td>없음</td><td><b>친구</b> › 도전장 <span class="nw">새로</span></td></tr>
@@ -669,7 +696,7 @@ body { margin: 0; background: var(--bd-paper); color: var(--bd-ink); font-family
 <section class="bd-chapter" id="s-friends">
   <div class="bd-kicker">04 · 친구 탭</div>
   <h2>친구 탭은 "부르기, 주고받기, 내기" 세 카드예요</h2>
-  <p class="bd-lead">지금은 같이 달리기 카드 아래에 받은 도전장이 끼어 있고, 그 아래가 모르는 사람의 문제 목록이에요. 친구 탭에는 아는 사람과 하는 일만 남겨요. 위에서부터 같이 달리기(지금 부르기), 도전장(따로 주고받기), 내가 낸 문제(친구에게 낼 거리) 순서예요. 문제 목록은 더 풀기로 갔어요.</p>
+  <p class="bd-lead">지금은 같이 달리기 카드 아래에 받은 도전장이 끼어 있고, 그 아래가 모르는 사람의 문제 목록이에요. 친구 탭에는 아는 사람과 하는 일만 남겨요. 위에서부터 같이 달리기(지금 부르기), 도전장(따로 주고받기), 내가 낸 문제(친구에게 낼 거리) 순서예요. 문제 목록은 문제집으로 갔어요.</p>
   <div class="bd-row">
     <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">지금 · 커뮤니티</h3><div class="bd-frame-wrap"><div class="bd-frame phone"><div class="bd-status"><span>9:41</span><span class="island"></span><span class="bat"></span></div><div class="bd-screen" style="height:860px"><img src="shots/community.png" alt=""></div></div></div></div>
     <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">시안 · 친구 (주고받은 게 있을 때)</h3><div class="bd-frame-wrap"><div class="bd-frame phone" id="f-friends"><div class="bd-status"><span>9:41</span><span class="island"></span><span class="bat"></span></div><div class="bd-screen" style="height:860px"><div class="k-scr"><div class="k-page">
@@ -682,9 +709,9 @@ body { margin: 0; background: var(--bd-paper); color: var(--bd-ink); font-family
   <div class="k-card rows k-gap" style="padding-top:16px">
     <div class="k-ct" style="margin-bottom:0"><h4>도전장</h4><span class="k-link" data-pin="3"><svg><use href="#i-send"></use></svg>보내기</span></div>
     <ul class="k-rows">
-      <li class="k-row"><span class="k-ava lg">펭</span><div class="k-row-m"><div class="k-row-t">펭귄님의 도전장<span class="k-new">새로</span></div><div class="k-row-s">링클이 낸 #28 · 6번 02:12</div></div><span class="k-row-r">도전하기</span></li>
-      <li class="k-row"><span class="k-ava lg">여</span><div class="k-row-m"><div class="k-row-t"><span data-pin="4">여우님이 내 기록을 넘었어요</span></div><div class="k-row-s">링클이 낸 #27 · 01:48, 나는 02:05</div></div><span class="k-row-r">되받기</span></li>
-      <li class="k-row"><span class="k-ava lg me">수</span><div class="k-row-m"><div class="k-row-t">내 도전장 · 12월 2일 링클</div><div class="k-row-s">3명 도전, 아직 아무도 못 넘었어요</div></div><span class="k-row-r"><svg><use href="#i-chevron-right"></use></svg></span></li>
+      <li class="k-row"><span class="k-ava lg">펭</span><div class="k-row-m"><div class="k-row-t">펭귄님의 도전장<span class="k-new">새로</span></div><div class="k-row-s">링클 #28 · 6번 02:12</div></div><span class="k-row-r">도전하기</span></li>
+      <li class="k-row"><span class="k-ava lg" data-pin="4" data-pin-at="left">여</span><div class="k-row-m"><div class="k-row-t"><span>여우님이 내 기록을 넘었어요</span></div><div class="k-row-s">링클 #27 · 01:48, 나는 02:05</div></div><span class="k-row-r">되받기</span></li>
+      <li class="k-row"><span class="k-ava lg me">수</span><div class="k-row-m"><div class="k-row-t">내 도전장 · 12월 2일 문제</div><div class="k-row-s">3명 도전, 아직 아무도 못 넘었어요</div></div><span class="k-row-r"><svg><use href="#i-chevron-right"></use></svg></span></li>
     </ul>
   </div>
   <div class="k-card rows k-gap" style="padding-top:16px">
@@ -694,8 +721,8 @@ body { margin: 0; background: var(--bd-paper); color: var(--bd-ink); font-family
       <li class="k-row"><span class="k-badge">#32</span><div class="k-row-m"><div class="k-row-t">고양이 → 조선</div><div class="k-row-s">직접 풀어야 보낼 수 있어요</div></div><span class="k-row-r">풀기</span></li>
     </ul>
   </div>
-</div><div class="k-tabbar"><i><svg><use href="#i-house"></use></svg>오늘</i><i><svg><use href="#i-trophy"></use></svg>어제의 기록</i><i><svg><use href="#i-puzzle"></use></svg>더 풀기</i><i class="on"><svg><use href="#i-users"></use></svg>친구</i></div></div>
-</div><span class="bd-pin" data-auto="" style="left: 322px; top: 97px;">1</span><span class="bd-pin" data-auto="" style="left: 359px; top: 232px;">2</span><span class="bd-pin" data-auto="" style="left: 359px; top: 360px;">3</span><span class="bd-pin" data-auto="" style="left: 9px; top: 467px;">4</span><span class="bd-pin" data-auto="" style="left: 359px; top: 623px;">5</span></div></div>
+</div><div class="k-tabbar"><i><svg><use href="#i-house"></use></svg>오늘</i><i><svg><use href="#i-trophy"></use></svg>어제의 기록</i><i><svg><use href="#i-puzzle"></use></svg>문제집</i><i class="on"><svg><use href="#i-users"></use></svg>친구</i></div></div>
+</div><span class="bd-pin" data-auto="" style="left: 322px; top: 97px;">1</span><span class="bd-pin" data-auto="" style="left: 359px; top: 232px;">2</span><span class="bd-pin" data-auto="" style="left: 359px; top: 360px;">3</span><span class="bd-pin" data-auto="" style="left: 9px; top: 478px;">4</span><span class="bd-pin" data-auto="" style="left: 359px; top: 623px;">5</span></div></div>
       <ol class="bd-notes">
         <li><b>설명이 한 가지만 약속해요.</b> "아는 사람끼리 겨뤄요." 모르는 사람과의 순위표는 이 탭에 없어요. 순위는 그 방, 그 도전장 안에만 있다는 원칙(16.1)을 첫 줄에서 말해요.</li>
         <li><b>탭의 주 단추는 방 만들기 하나예요.</b> 카드 모양은 지금과 같고, 아래 글자 단추에서 "친구에게 내기"를 빼고 "QR 찍기"를 넣었어요. 방에 들어가는 길 셋(만들기, 코드, QR)만 이 카드에 있어요.</li>
@@ -714,7 +741,7 @@ body { margin: 0; background: var(--bd-paper); color: var(--bd-ink); font-family
   </div>
   <div class="k-card k-gap">
     <div class="k-ct"><h4>도전장</h4></div>
-    <div class="k-how"><span class="k-howi">1</span><span>더 풀기에서 문제를 하나 풀어요</span></div>
+    <div class="k-how"><span class="k-howi">1</span><span>문제집에서 문제를 하나 풀어요</span></div>
     <div class="k-how"><span class="k-howi">2</span><span data-pin="1">도착 화면에서 <b>도전장 보내기</b>를 눌러요</span></div>
     <div class="k-how"><span class="k-howi">3</span><span>친구가 풀면 누가 이겼는지 여기에 떠요</span></div>
   </div>
@@ -723,10 +750,10 @@ body { margin: 0; background: var(--bd-paper); color: var(--bd-ink); font-family
     <p class="k-p">두 문서를 골라 직접 풀면, 그 문제로 친구에게 도전장을 보내거나 같이 달릴 수 있어요.</p>
     <div class="k-tbrow" style="justify-content:flex-start;margin:4px 0 -4px -16px"><span class="k-tb" data-pin="2" data-pin-at="right"><svg><use href="#i-pencil"></use></svg>문제 내기</span></div>
   </div>
-</div><div class="k-tabbar"><i><svg><use href="#i-house"></use></svg>오늘</i><i><svg><use href="#i-trophy"></use></svg>어제의 기록</i><i><svg><use href="#i-puzzle"></use></svg>더 풀기</i><i class="on"><svg><use href="#i-users"></use></svg>친구</i></div></div>
+</div><div class="k-tabbar"><i><svg><use href="#i-house"></use></svg>오늘</i><i><svg><use href="#i-trophy"></use></svg>어제의 기록</i><i><svg><use href="#i-puzzle"></use></svg>문제집</i><i class="on"><svg><use href="#i-users"></use></svg>친구</i></div></div>
 </div><span class="bd-pin" data-auto="" style="left: 307px; top: 449px;">1</span><span class="bd-pin" data-auto="" style="left: 132px; top: 662px;">2</span></div></div>
       <ol class="bd-notes">
-        <li><b>빈 카드 대신 도전장이 오가는 길을 세 줄로 보여 줘요.</b> 도전장은 문제를 푼 뒤에만 생겨서, 처음 온 사람은 어디서 시작하는지 몰라요. 첫 줄이 더 풀기 탭을 가리켜요.</li>
+        <li><b>빈 카드 대신 도전장이 오가는 길을 세 줄로 보여 줘요.</b> 도전장은 문제를 푼 뒤에만 생겨서, 처음 온 사람은 어디서 시작하는지 몰라요. 첫 줄이 문제집 탭을 가리켜요.</li>
         <li><b>문제 내기는 글자 단추예요.</b> 처음 화면의 주 단추는 여전히 방 만들기 하나예요.</li>
       </ol></div>
     <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">도전장 보내기 시트</h3><div class="bd-frame-wrap"><div class="bd-frame phone" id="f-send-sheet"><div class="bd-status"><span>9:41</span><span class="island"></span><span class="bat"></span></div><div class="bd-screen" style="height:860px"><div class="k-scr"><div class="k-page" style="filter:none">
@@ -738,63 +765,84 @@ body { margin: 0; background: var(--bd-paper); color: var(--bd-ink); font-family
   <div class="k-ct" style="margin-bottom:2px"><h4>어떤 기록으로 보낼까요</h4></div>
   <p class="k-p" style="margin:0 0 4px" data-pin="1">풀어 본 문제만 보낼 수 있어요. 오늘의 문제는 빼요.</p>
   <ul class="k-rows">
-    <li class="k-row"><span class="k-badge">#28</span><div class="k-row-m"><div class="k-row-t">링클이 낸 문제<span class="k-chip normal">보통</span></div><div class="k-row-s">어제 · 4번 01:31 ·<span class="k-sqrow" style="display:inline-flex;vertical-align:-2px;margin-left:4px"><i class="k-sq sm s2"></i><i class="k-sq sm s3"></i><i class="k-sq sm s4"></i><i class="k-sq sm goal"><svg><use href="#i-flag"></use></svg></i></span></div></div><span class="k-row-r" data-pin="2"><svg><use href="#i-send"></use></svg></span></li>
-    <li class="k-row"><span class="k-badge">2일</span><div class="k-row-m"><div class="k-row-t">13번째 링클<span class="k-tag">지난 문제</span></div><div class="k-row-s">3일 전 · 5번 02:05 ·<span class="k-sqrow" style="display:inline-flex;vertical-align:-2px;margin-left:4px"><i class="k-sq sm s1"></i><i class="k-sq sm s2"></i><i class="k-sq sm s3"></i><i class="k-sq sm s4"></i><i class="k-sq sm goal"><svg><use href="#i-flag"></use></svg></i></span></div></div><span class="k-row-r"><svg><use href="#i-send"></use></svg></span></li>
+    <li class="k-row"><span class="k-badge k-lmark"><span class="k-brand">L</span></span><div class="k-row-m"><div class="k-row-t">링클 #28<span class="k-chip normal">보통</span></div><div class="k-row-s">오늘 · 4번 01:31 ·<span class="k-sqrow" style="display:inline-flex;vertical-align:-2px;margin-left:4px"><i class="k-sq sm s2"></i><i class="k-sq sm s3"></i><i class="k-sq sm s4"></i><i class="k-sq sm goal"><svg><use href="#i-flag"></use></svg></i></span></div></div><span class="k-row-r" data-pin="2"><svg><use href="#i-send"></use></svg></span></li>
+    <li class="k-row"><span class="k-badge">2<small>수</small></span><div class="k-row-m"><div class="k-row-t">12월 2일 문제<span class="k-chip normal">보통</span></div><div class="k-row-s">어제 · 5번 02:05 ·<span class="k-sqrow" style="display:inline-flex;vertical-align:-2px;margin-left:4px"><i class="k-sq sm s1"></i><i class="k-sq sm s2"></i><i class="k-sq sm s3"></i><i class="k-sq sm s4"></i><i class="k-sq sm goal"><svg><use href="#i-flag"></use></svg></i></span></div></div><span class="k-row-r"><svg><use href="#i-send"></use></svg></span></li>
     <li class="k-row"><span class="k-ava lg">미</span><div class="k-row-m"><div class="k-row-t">미어캣님의 문제<span class="k-chip easy">쉬움</span></div><div class="k-row-s">지난주 · 3번 00:58 ·<span class="k-sqrow" style="display:inline-flex;vertical-align:-2px;margin-left:4px"><i class="k-sq sm s3"></i><i class="k-sq sm s4"></i><i class="k-sq sm goal"><svg><use href="#i-flag"></use></svg></i></span></div></div><span class="k-row-r"><svg><use href="#i-send"></use></svg></span></li>
   </ul>
   <div class="k-hint" data-pin="3">같은 링크로 푼 사람끼리만 순위가 생겨요</div>
 </div></div>
 </div><span class="bd-pin" data-auto="" style="left: 326px; top: 622px;">1</span><span class="bd-pin" data-auto="" style="left: 319px; top: 671px;">2</span><span class="bd-pin" data-auto="" style="left: 314px; top: 877px;">3</span></div></div>
       <ol class="bd-notes">
-        <li><b>풀어 본 문제만 줄로 보여요.</b> 오늘의 문제는 1차에서 빼기로 했어요(16.7). 지난 문제, 링클이 낸, 사람들이 낸 문제가 최근 순으로 섞여요.</li>
+        <li><b>풀어 본 문제만 줄로 보여요.</b> 오늘의 문제는 1차에서 빼기로 했어요(16.7). 지난 문제, 링클 문제, 사람이 만든 문제가 최근 순으로 섞여요.</li>
         <li><b>줄을 누르면 바로 공유 창이 열려요.</b> 지금 도착 화면의 "도전장 보내기"와 같은 일(<code>sendChallenge</code>)이에요. 색 칸이 있어 어떤 판이었는지 알아봐요.</li>
         <li><b>무엇이 생기는지 한 줄로 말해요.</b> 같은 링크로 푼 사람끼리만 순위가 생긴다는 것.</li>
       </ol></div>
   </div>
 </section>
 
-<!-- ───── 05 · 더 풀기 탭 ───── -->
+<!-- ───── 05 · 문제집 ───── -->
 <section class="bd-chapter" id="s-more">
-  <div class="bd-kicker">05 · 더 풀기 탭</div>
-  <h2>혼자 하나 더 풀 문제는 한 탭에서 세 갈래로 골라요</h2>
-  <p class="bd-lead">지금 지난 문제 탭 자리예요. 위 전환으로 지난 문제, 링클이 낸, 사람들이 낸을 골라요. 지금 커뮤니티의 정렬 전환(최신, 인기, 어려운)은 목록 위 작은 정렬 단추로 내려서, 전환이 두 겹이 되지 않게 했어요. 줄의 제목은 "누가 냈는지"가 아니라 그 갈래에서 줄을 가르는 값으로 바꿨어요.</p>
+  <div class="bd-kicker">05 · 문제집 탭</div>
+  <h2>출제 방식은 갈래가 아니라 거르기 칩으로 골라요</h2>
+  <p class="bd-lead">지금 지난 문제 탭 자리에 문제집이 들어가요. 처음 시안은 출처로 위 전환 세 갈래를 만들었는데, 갈래 이름이 억지스러웠고 한 번에 한 갈래만 보였어요. 출제 방식으로 나누는 것은 맞지만, <b>나누는 대신 거른다</b>로 바꿨어요. 아무것도 안 켜면 모든 문제가 한 목록에 섞이고, 칩을 켜면 그 방식의 문제만 남아요. 칩 앞의 작은 표시는 목록 줄 앞 표시와 같아서 칩이 곧 범례예요.</p>
+  <div class="bd-grid3" style="margin-top:28px;margin-bottom:36px">
+    <div class="bd-card"><h3>지난 문제</h3><p class="bd-small bd-muted">날짜 꼬리표. 지나간 오늘의 문제. 제목은 "12월 2일 문제", 오른쪽에 그날 내 결과. 지금 지난 문제 탭이 하던 일 그대로예요.</p></div>
+    <div class="bd-card"><h3>자동 출제</h3><p class="bd-small bd-muted">파란 <b>L</b>. 링클의 문제 생성 도구가 길을 확인해 낸 문제. 제목은 "링클 #30", 오른쪽에 내 순위.</p></div>
+    <div class="bd-card"><h3>사용자 출제</h3><p class="bd-small bd-muted">동물 글자. 사람이 골라 직접 풀어 본 뒤 친구들이 풀어 보고 올라온 문제. 제목은 "여우님의 문제", 출제자의 이동 수를 함께 써요.</p></div>
+  </div>
   <div class="bd-row">
-    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">지금 · 지난 문제 탭</h3><div class="bd-frame-wrap"><div class="bd-frame phone"><div class="bd-status"><span>9:41</span><span class="island"></span><span class="bat"></span></div><div class="bd-screen" style="height:800px"><img src="shots/archive.png" alt=""></div></div></div></div>
-    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">시안 · 사람들이 낸</h3><div class="bd-frame-wrap"><div class="bd-frame phone" id="f-more-people"><div class="bd-status"><span>9:41</span><span class="island"></span><span class="bat"></span></div><div class="bd-screen" style="height:800px"><div class="k-scr"><div class="k-page">
-  <div class="k-head"><div class="k-h1">더 풀기</div><div class="k-desc" data-pin="1">연속 기록에 들지 않는 문제들이에요.</div></div>
-  <div class="k-seg"><b>지난 문제</b><b>링클이 낸</b><b class="on" data-pin="2" data-pin-at="top" data-pin-dy="-8">사람들이 낸</b></div>
-  <div class="k-listhead"><span>친구들이 먼저 풀어 본 문제만 올라와요</span><span class="k-sort">최신순<svg><use href="#i-chevron-down"></use></svg></span></div>
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">처음 · 아무것도 안 켬</h3><div class="bd-frame-wrap"><div class="bd-frame phone" id="f-book"><div class="bd-status"><span>9:41</span><span class="island"></span><span class="bat"></span></div><div class="bd-screen" style="height:800px"><div class="k-scr"><div class="k-page">
+  <div class="k-head"><div class="k-h1">문제집</div><div class="k-desc">연속 기록에 들지 않는 문제들이에요.</div></div>
+  <div class="k-chips" data-pin="1"><span class="k-fchip"><span class="k-mk d"><svg><use href="#i-calendar-days"></use></svg></span>지난 문제</span><span class="k-fchip"><span class="k-mk l k-brand">L</span>자동 출제</span><span class="k-fchip"><span class="k-mk a">여</span>사용자 출제</span></div>
+  <div class="k-listhead"><span class="k-tog" data-pin="2"><span class="k-box"></span>안 푼 것만</span><span style="display:flex;gap:6px"><span class="k-sort">난이도<svg><use href="#i-chevron-down"></use></svg></span><span class="k-sort">최신순<svg><use href="#i-chevron-down"></use></svg></span></span></div>
   <div class="k-card rows"><ul class="k-rows">
-    <li class="k-row"><span class="k-ava lg">여</span><div class="k-row-m"><div class="k-row-t"><span data-pin="3">여우님의 문제</span><span class="k-chip normal">보통</span></div><div class="k-row-s">14명 중 6명 도착 · 출제자 5번</div></div><span class="k-row-r"><svg><use href="#i-chevron-right"></use></svg></span></li>
-    <li class="k-row"><span class="k-ava lg">미</span><div class="k-row-m"><div class="k-row-t">미어캣님의 문제<span class="k-chip easy">쉬움</span></div><div class="k-row-s">37명 중 30명 도착 · 출제자 3번</div></div><span class="k-row-r" data-pin="4"><svg><use href="#i-check"></use></svg>3번</span></li>
+    <li class="k-row"><span class="k-badge k-lmark"><span class="k-brand">L</span></span><div class="k-row-m"><div class="k-row-t">링클 #30<span class="k-chip hard">어려움</span></div><div class="k-row-s">23명 중 9명 도착 · 가운데 5번</div></div><span class="k-row-r"><svg><use href="#i-chevron-right"></use></svg></span></li>
+    <li class="k-row"><span class="k-ava lg" data-pin="3" data-pin-at="left">여</span><div class="k-row-m"><div class="k-row-t">여우님의 문제<span class="k-chip normal">보통</span></div><div class="k-row-s">14명 중 6명 도착 · 출제자 5번</div></div><span class="k-row-r"><svg><use href="#i-chevron-right"></use></svg></span></li>
+    <li class="k-row"><span class="k-badge">2<small>수</small></span><div class="k-row-m"><div class="k-row-t">12월 2일 문제<span class="k-chip normal">보통</span></div><div class="k-row-s">지난 오늘의 문제 · 58명 도착</div></div><span class="k-row-r" data-pin="4"><svg style="color:var(--primary)"><use href="#i-check"></use></svg>5번</span></li>
+    <li class="k-row"><span class="k-badge k-lmark"><span class="k-brand">L</span></span><div class="k-row-m"><div class="k-row-t">링클 #28<span class="k-chip normal">보통</span></div><div class="k-row-s">41명 중 27명 도착 · 가운데 4번</div></div><span class="k-row-r">2위</span></li>
+    <li class="k-row"><span class="k-ava lg">미</span><div class="k-row-m"><div class="k-row-t">미어캣님의 문제<span class="k-chip easy">쉬움</span></div><div class="k-row-s">37명 중 30명 도착 · 출제자 3번</div></div><span class="k-row-r"><svg><use href="#i-chevron-right"></use></svg></span></li>
+    <li class="k-row"><span class="k-badge">1<small>화</small></span><div class="k-row-m"><div class="k-row-t">12월 1일 문제<span class="k-chip hard">어려움</span></div><div class="k-row-s">지난 오늘의 문제 · 71명 도착</div></div><span class="k-row-r"><svg><use href="#i-chevron-right"></use></svg></span></li>
+  </ul></div>
+</div><div class="k-tabbar"><i><svg><use href="#i-house"></use></svg>오늘</i><i><svg><use href="#i-trophy"></use></svg>어제의 기록</i><i class="on"><svg><use href="#i-puzzle"></use></svg>문제집</i><i><svg><use href="#i-users"></use></svg>친구</i></div></div>
+</div><span class="bd-pin" data-auto="" style="left: 168px; top: 178px;">1</span><span class="bd-pin" data-auto="" style="left: 108px; top: 184px;">2</span><span class="bd-pin" data-auto="" style="left: 9px; top: 315px;">3</span><span class="bd-pin" data-auto="" style="left: 359px; top: 383px;">4</span></div></div>
+      <ol class="bd-notes">
+        <li><b>출제 방식 칩 셋을 함께 켤 수 있어요.</b> 아무것도 안 켜면 전부예요. "전체" 칩은 두지 않아요. 켠 칩을 다시 누르면 꺼져요.</li>
+        <li><b>"안 푼 것만"과 난이도, 정렬은 한 줄 아래 작게.</b> 출제 방식이 가장 자주 쓰는 거르기라 위에 크게, 나머지는 보조로 내렸어요.</li>
+        <li><b>줄 앞 표시가 칩의 표시와 같아요.</b> 섞인 목록에서도 어떤 방식의 문제인지 한눈에 보여요.</li>
+        <li><b>푼 문제는 오른쪽에 내 결과.</b> 지난 문제는 체크와 이동 수, 자동 출제는 순위예요.</li>
+      </ol></div>
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">사용자 출제 + 안 푼 것만</h3><div class="bd-frame-wrap"><div class="bd-frame phone" id="f-book-user"><div class="bd-status"><span>9:41</span><span class="island"></span><span class="bat"></span></div><div class="bd-screen" style="height:800px"><div class="k-scr"><div class="k-page">
+  <div class="k-head"><div class="k-h1">문제집</div><div class="k-desc">연속 기록에 들지 않는 문제들이에요.</div></div>
+  <div class="k-chips"><span class="k-fchip"><span class="k-mk d"><svg><use href="#i-calendar-days"></use></svg></span>지난 문제</span><span class="k-fchip"><span class="k-mk l k-brand">L</span>자동 출제</span><span class="k-fchip on"><span class="k-mk a">여</span>사용자 출제</span></div>
+  <div class="k-listhead"><span class="k-tog on"><span class="k-box"><svg><use href="#i-check"></use></svg></span>안 푼 것만</span><span style="display:flex;gap:6px"><span class="k-sort">난이도<svg><use href="#i-chevron-down"></use></svg></span><span class="k-sort">인기순<svg><use href="#i-chevron-down"></use></svg></span></span></div>
+  <div class="k-count" data-pin="1">사용자 출제 · 안 푼 문제 8개</div>
+  <div class="k-card rows"><ul class="k-rows">
+    <li class="k-row"><span class="k-ava lg">미</span><div class="k-row-m"><div class="k-row-t">미어캣님의 문제<span class="k-chip easy">쉬움</span></div><div class="k-row-s">37명 중 30명 도착 · 출제자 3번</div></div><span class="k-row-r"><svg><use href="#i-chevron-right"></use></svg></span></li>
+    <li class="k-row"><span class="k-ava lg">여</span><div class="k-row-m"><div class="k-row-t">여우님의 문제<span class="k-chip normal">보통</span></div><div class="k-row-s">14명 중 6명 도착 · 출제자 5번</div></div><span class="k-row-r"><svg><use href="#i-chevron-right"></use></svg></span></li>
     <li class="k-row"><span class="k-ava lg">치</span><div class="k-row-m"><div class="k-row-t">치타님의 문제<span class="k-chip hard">어려움</span></div><div class="k-row-s">19명 중 4명 도착 · 출제자 6번</div></div><span class="k-row-r"><svg><use href="#i-chevron-right"></use></svg></span></li>
     <li class="k-row"><span class="k-ava lg">부</span><div class="k-row-m"><div class="k-row-t">부엉이님의 문제<span class="k-chip normal">보통</span></div><div class="k-row-s">11명 중 7명 도착 · 출제자 4번</div></div><span class="k-row-r"><svg><use href="#i-chevron-right"></use></svg></span></li>
     <li class="k-row"><span class="k-ava lg">라</span><div class="k-row-m"><div class="k-row-t">라쿤님의 문제<span class="k-chip easy">쉬움</span></div><div class="k-row-s">9명 중 8명 도착 · 출제자 3번</div></div><span class="k-row-r"><svg><use href="#i-chevron-right"></use></svg></span></li>
   </ul></div>
-</div><div class="k-tabbar"><i><svg><use href="#i-house"></use></svg>오늘</i><i><svg><use href="#i-trophy"></use></svg>어제의 기록</i><i class="on"><svg><use href="#i-puzzle"></use></svg>더 풀기</i><i><svg><use href="#i-users"></use></svg>친구</i></div></div>
-</div><span class="bd-pin" data-auto="" style="left: 116px; top: 68px;">1</span><span class="bd-pin" data-auto="" style="left: 298px; top: 100px;">2</span><span class="bd-pin" data-auto="" style="left: 9px; top: 250px;">3</span><span class="bd-pin" data-auto="" style="left: 359px; top: 329px;">4</span></div></div>
+  <div class="k-tbrow" style="margin-top:4px"><span class="k-tb" data-pin="2"><svg><use href="#i-pencil"></use></svg>나도 문제 내기</span></div>
+</div><div class="k-tabbar"><i><svg><use href="#i-house"></use></svg>오늘</i><i><svg><use href="#i-trophy"></use></svg>어제의 기록</i><i class="on"><svg><use href="#i-puzzle"></use></svg>문제집</i><i><svg><use href="#i-users"></use></svg>친구</i></div></div>
+</div><span class="bd-pin" data-auto="" style="left: 175px; top: 215px;">1</span><span class="bd-pin" data-auto="" style="left: 184px; top: 638px;">2</span></div></div>
       <ol class="bd-notes">
-        <li><b>탭 설명은 한 가지만 말해요.</b> 연속 기록에 들지 않는다는 것. 세 갈래 모두 같아서 목록마다 되풀이하지 않고 여기서 한 번만 말해요.</li>
-        <li><b>세 갈래가 위 전환 하나에 있어요.</b> 처음 열면 지난 문제가 보여요(지금 지난 문제 탭을 쓰던 사람이 그대로 찾게). 마지막에 고른 갈래를 기억해요.</li>
-        <li><b>사람이 낸 문제는 동물 표시와 짧은 이름으로 나눠요.</b> "수줍은 미어캣 9051님의 …"이 잘리던 자리를 "미어캣님의 문제"로 줄였어요. 친구 탭, 도전장과 같은 표시라 같은 사람인지 알아봐요. 출제자의 이동 수를 함께 써요(16.4).</li>
-        <li><b>내가 푼 문제는 오른쪽에 내 결과가 붙어요.</b> 지금 지난 문제 탭의 체크 표시와 같은 자리예요.</li>
+        <li><b>무엇으로 걸렀는지 한 줄로 말해요.</b> 켠 칩과 남은 문제 수. 정렬은 거른 뒤에도 그대로 쓸 수 있어요(최신, 인기, 어려운).</li>
+        <li><b>사용자 출제만 볼 때는 목록 끝에 "나도 문제 내기".</b> 친구 탭의 출제 화면으로 가요. 만든 문제가 여기 올라온다는 걸 자연스럽게 알려요.</li>
       </ol></div>
-    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">시안 · 링클이 낸</h3><div class="bd-frame-wrap"><div class="bd-frame phone" id="f-more-linkle"><div class="bd-status"><span>9:41</span><span class="island"></span><span class="bat"></span></div><div class="bd-screen" style="height:800px"><div class="k-scr"><div class="k-page">
-  <div class="k-head"><div class="k-h1">더 풀기</div><div class="k-desc">연속 기록에 들지 않는 문제들이에요.</div></div>
-  <div class="k-seg"><b>지난 문제</b><b class="on">링클이 낸</b><b>사람들이 낸</b></div>
-  <div class="k-listhead"><span>문제마다 처음 도전한 기록으로 순위를 매겨요</span><span class="k-sort">최신순<svg><use href="#i-chevron-down"></use></svg></span></div>
-  <div class="k-card rows"><ul class="k-rows">
-    <li class="k-row"><span class="k-badge">#30</span><div class="k-row-m" data-pin="1"><div class="k-row-t"><span>23명 중 9명 도착</span><span class="k-chip hard">어려움</span></div><div class="k-row-s">가운데 5번</div></div><span class="k-row-r"><svg><use href="#i-chevron-right"></use></svg></span></li>
-    <li class="k-row"><span class="k-badge">#28</span><div class="k-row-m"><div class="k-row-t">41명 중 27명 도착<span class="k-chip normal">보통</span></div><div class="k-row-s">가운데 4번</div></div><span class="k-row-r" data-pin="2">2위</span></li>
-    <li class="k-row"><span class="k-badge">#27</span><div class="k-row-m"><div class="k-row-t">57명 중 49명 도착<span class="k-chip easy">쉬움</span></div><div class="k-row-s">가운데 3번</div></div><span class="k-row-r">7위</span></li>
-    <li class="k-row"><span class="k-badge">#25</span><div class="k-row-m"><div class="k-row-t">66명 중 38명 도착<span class="k-chip normal">보통</span></div><div class="k-row-s">가운데 5번</div></div><span class="k-row-r"><svg><use href="#i-chevron-right"></use></svg></span></li>
-    <li class="k-row"><span class="k-badge">#24</span><div class="k-row-m"><div class="k-row-t">72명 중 25명 도착<span class="k-chip hard">어려움</span></div><div class="k-row-s">가운데 6번</div></div><span class="k-row-r"><svg><use href="#i-chevron-right"></use></svg></span></li>
-  </ul></div>
-</div><div class="k-tabbar"><i><svg><use href="#i-house"></use></svg>오늘</i><i><svg><use href="#i-trophy"></use></svg>어제의 기록</i><i class="on"><svg><use href="#i-puzzle"></use></svg>더 풀기</i><i><svg><use href="#i-users"></use></svg>친구</i></div></div>
-</div><span class="bd-pin" data-auto="" style="left: 269px; top: 260px;">1</span><span class="bd-pin" data-auto="" style="left: 359px; top: 329px;">2</span></div></div>
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">걸러서 남은 문제가 없을 때</h3><div class="bd-frame-wrap"><div class="bd-frame phone" id="f-book-empty"><div class="bd-status"><span>9:41</span><span class="island"></span><span class="bat"></span></div><div class="bd-screen" style="height:800px"><div class="k-scr"><div class="k-page">
+  <div class="k-head"><div class="k-h1">문제집</div><div class="k-desc">연속 기록에 들지 않는 문제들이에요.</div></div>
+  <div class="k-chips"><span class="k-fchip on"><span class="k-mk d"><svg><use href="#i-calendar-days"></use></svg></span>지난 문제</span><span class="k-fchip"><span class="k-mk l k-brand">L</span>자동 출제</span><span class="k-fchip"><span class="k-mk a">여</span>사용자 출제</span></div>
+  <div class="k-listhead"><span class="k-tog on"><span class="k-box"><svg><use href="#i-check"></use></svg></span>안 푼 것만</span><span style="display:flex;gap:6px"><span class="k-sort on">어려움<svg><use href="#i-chevron-down"></use></svg></span><span class="k-sort">최신순<svg><use href="#i-chevron-down"></use></svg></span></span></div>
+  <div class="k-card k-gap" style="padding:28px 20px 16px">
+    <div class="k-empty"><h4 data-pin="1">어려운 지난 문제를 다 풀었어요</h4><p>12문제를 모두 풀었어요. 거르기를 풀면 다시 풀거나 다른 문제를 볼 수 있어요.</p></div>
+    <div class="k-tbrow" style="margin-bottom:-8px"><span class="k-tb" data-pin="2">거르기 모두 풀기</span></div>
+  </div>
+</div><div class="k-tabbar"><i><svg><use href="#i-house"></use></svg>오늘</i><i><svg><use href="#i-trophy"></use></svg>어제의 기록</i><i class="on"><svg><use href="#i-puzzle"></use></svg>문제집</i><i><svg><use href="#i-users"></use></svg>친구</i></div></div>
+</div><span class="bd-pin" data-auto="" style="left: 184px; top: 230px;">1</span><span class="bd-pin" data-auto="" style="left: 184px; top: 383px;">2</span></div></div>
       <ol class="bd-notes">
-        <li><b>"링클이 낸 문제"를 줄마다 쓰지 않아요.</b> 갈래 이름이 이미 말해요. 대신 도착 인원을 제목으로 올려, 줄마다 다른 값이 보이게 했어요.</li>
-        <li><b>내 순위가 오른쪽에 붙어요.</b> 지금과 같아요. 이 갈래에만 순위표가 있다는 것을 목록 위 한 줄로 말해요.</li>
+        <li><b>빈 목록 대신 왜 비었는지 말해요.</b> 켠 거르기를 그대로 문장으로("어려운 지난 문제를 다 풀었어요").</li>
+        <li><b>할 일은 하나, 거르기 모두 풀기.</b></li>
       </ol></div>
   </div>
 </section>
@@ -806,10 +854,10 @@ body { margin: 0; background: var(--bd-paper); color: var(--bd-ink); font-family
   <p class="bd-lead">탭을 나누면 "이 문제로 친구와 겨루고 싶다"가 두 탭 사이에 끼어요. 그 다리를 문제 카드에 놓아요. 주 단추 "혼자 풀기" 아래에 같은 높이의 두 번째 단추를 두고, 누르면 이 문제가 골라진 방이 바로 생겨요. 끝까지 풀면 도착 화면에서 도전장을 보내는 길은 지금 그대로예요.</p>
   <div class="bd-row">
     <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">지금 · 커뮤니티 문제 카드</h3><div class="bd-frame-wrap"><div class="bd-frame phone"><div class="bd-status"><span>9:41</span><span class="island"></span><span class="bat"></span></div><div class="bd-screen" style="height:800px"><img src="shots/intro.png" alt=""></div></div></div></div>
-    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">시안 · 더 풀기 문제 카드</h3><div class="bd-frame-wrap"><div class="bd-frame phone" id="f-intro"><div class="bd-status"><span>9:41</span><span class="island"></span><span class="bat"></span></div><div class="bd-screen" style="height:800px"><div class="k-scr"><div class="k-page">
-  <div class="k-back"><svg><use href="#i-chevron-left"></use></svg>더 풀기</div>
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">시안 · 문제집 문제 카드</h3><div class="bd-frame-wrap"><div class="bd-frame phone" id="f-intro"><div class="bd-status"><span>9:41</span><span class="island"></span><span class="bat"></span></div><div class="bd-screen" style="height:800px"><div class="k-scr"><div class="k-page">
+  <div class="k-back"><svg><use href="#i-chevron-left"></use></svg>문제집</div>
   <div class="k-card lift">
-    <div style="display:flex;align-items:center;gap:6px"><span class="k-kicker">링클이 낸 문제</span><span class="k-chip hard">어려움</span><span class="k-brand" style="margin-left:auto;font-size:20px;line-height:24px;color:var(--primary)">#30</span></div>
+    <div style="display:flex;align-items:center;gap:6px"><span class="k-kicker">링클</span><span class="k-chip hard">어려움</span><span class="k-brand" style="margin-left:auto;font-size:20px;line-height:24px;color:var(--primary)">#30</span></div>
     <div class="k-title" style="margin-top:2px"><span data-pin="1">23명 중 9명이 도착했어요</span></div>
     <div class="k-route" style="margin-top:16px"><span class="k-slot"><svg><use href="#i-lock"></use></svg>출발 문서</span><svg><use href="#i-arrow-right"></use></svg><span class="k-slot"><svg><use href="#i-lock"></use></svg>목표 문서</span></div>
     <dl class="k-tiles" style="margin:12px 0 16px"><div class="k-tile soft"><dt>도전</dt><dd>23<small>명</small></dd></div><div class="k-tile soft"><dt>클리어율</dt><dd>39<small>%</small></dd></div><div class="k-tile soft"><dt>가운데</dt><dd>5<small>번</small></dd></div></dl>
@@ -826,9 +874,9 @@ body { margin: 0; background: var(--bd-paper); color: var(--bd-ink); font-family
     </ol>
   </div>
 </div></div>
-</div><span class="bd-pin" data-auto="" style="left: 9px; top: 150px;">1</span><span class="bd-pin" data-auto="" style="left: 359px; top: 414px;">2</span><span class="bd-pin" data-auto="" style="left: 184px; top: 507px;">3</span></div></div>
+</div><span class="bd-pin" data-auto="" style="left: 143px; top: 117px;">1</span><span class="bd-pin" data-auto="" style="left: 359px; top: 414px;">2</span><span class="bd-pin" data-auto="" style="left: 184px; top: 507px;">3</span></div></div>
       <ol class="bd-notes">
-        <li><b>제목은 하나의 이름만 써요.</b> "링클 커뮤니티 #30"과 "링클이 낸 문제"가 겹치던 것을, 위 꼬리(누가 냈나)와 번호, 큰 제목(몇 명이 도착했나)으로 나눴어요.</li>
+        <li><b>제목은 하나의 이름만 써요.</b> "링클 커뮤니티 #30"과 "링클이 낸 문제"가 겹치던 것을, 위 꼬리 "링클"과 번호, 큰 제목(몇 명이 도착했나)으로 나눴어요. 목록 줄의 이름 "링클 #30"과 같아요.</li>
         <li><b>"친구와 이 문제로 달리기"가 두 번째 단추예요.</b> 주 단추와 같은 높이 56, 흰 바탕에 파란 테두리예요. 누르면 이 문제가 골라진 대기실로 가요. 대기실에서 문제를 다시 찾지 않아요.</li>
         <li><b>순위에 무엇이 들어가는지 한 줄로 말해요.</b> 같이 달리기에서 처음 푼 판도 순위표의 첫 도전이 된다는 것(지금 대기실 안내와 같아요).</li>
       </ol></div>
@@ -841,8 +889,8 @@ body { margin: 0; background: var(--bd-paper); color: var(--bd-ink); font-family
   <h2>새 표는 없고, 이 기기의 기록 하나와 API 두 개가 늘어요</h2>
   <div class="bd-grid2">
     <div class="bd-card"><h3>주소</h3><table class="bd-table"><tbody><tr><th>지금</th><th>시안</th></tr>
-      <tr><td><code>/archive</code></td><td><code>/more</code> (지난 문제). 예전 주소는 옮겨 줘요</td></tr>
-      <tr><td><code>/community</code></td><td><code>/more?from=linkle</code> · <code>?from=people</code>. 예전 주소는 링클이 낸으로</td></tr>
+      <tr><td><code>/archive</code></td><td><code>/book</code>. 예전 주소는 옮겨 줘요</td></tr>
+      <tr><td><code>/community</code></td><td><code>/book</code>. 거르기는 주소 뒤 <code>?from=past,auto,user&amp;level=hard&amp;unsolved=1</code>. 예전 <code>/archive</code>는 <code>?from=past</code>로, <code>/community</code>는 <code>?from=auto,user</code>로</td></tr>
       <tr><td>(없음)</td><td><code>/friends</code></td></tr>
       <tr><td><code>/community/mine</code>, <code>/community/new</code></td><td><code>/friends/mine</code>, <code>/friends/new</code></td></tr>
       <tr><td><code>/archive/:id</code>, <code>/community/:id</code>, <code>/c/:code</code>, <code>/room/:code</code></td><td>그대로. 공유 문구와 도전장 링크가 이미 밖에 나가 있어요</td></tr>
@@ -852,7 +900,7 @@ body { margin: 0; background: var(--bd-paper); color: var(--bd-ink); font-family
       <tr><td>보낸 도전장의 결과</td><td><code>GET /api/challenges?codes=A,B,C</code> → 코드마다 도전한 사람 수, 가장 빠른 사람, 나를 넘은 사람. 지금 <code>GET /api/challenges/:code</code>를 여러 개 묶은 것</td></tr>
       <tr><td>이 문제로 방 만들기</td><td><code>POST /api/rooms</code> 본문에 <code>{ source, puzzleId }</code>. 방이 생길 때 설정을 미리 채워요</td></tr>
       <tr><td>보낼 수 있는 기록</td><td>지금 <code>others</code>(이 기기의 끝난 판 80개)에서 골라요. 서버 요청 없음</td></tr>
-      <tr><td>사람들이 낸만 보기</td><td><code>GET /api/community?kind=official|community</code>. 지금은 둘이 섞여서 와요</td></tr>
+      <tr><td>한 목록</td><td><code>GET /api/book?from=&amp;level=&amp;unsolved=&amp;sort=&amp;playerId=</code>. 지난 문제와 자동 · 사용자 출제를 한 쪽 나누기로. 안 푼 것은 서버의 <code>runs</code>로 거르고, 지난 문제의 난이도는 이미 <code>puzzles.difficulty</code>에 있어요</td></tr>
     </tbody></table></div>
   </div>
 </section>
@@ -886,11 +934,11 @@ body { margin: 0; background: var(--bd-paper); color: var(--bd-ink); font-family
   <h2>구현할 때 지킬 것</h2>
   <div class="bd-grid2">
     <div class="bd-card"><h3>화면 말 대응표</h3><table class="bd-table"><tbody><tr><th>내부 말</th><th>화면</th></tr>
-      <tr><td>archive</td><td>지난 문제</td></tr><tr><td>kind = official</td><td>링클이 낸 (문제)</td></tr><tr><td>kind = community</td><td>사람들이 낸 / ○○님의 문제</td></tr><tr><td>kind = random</td><td>같이 달리기에서 나온 문제 (더 풀기 목록에는 없음)</td></tr><tr><td>status = unlisted</td><td>친구에게 낸 문제 (내가 낸 문제에만)</td></tr><tr><td>inbox / sent</td><td>도전장 (받은 것과 보낸 것을 나누는 말 없이 문장으로)</td></tr><tr><td>community (탭)</td><td>쓰지 않아요. 더 풀기, 친구</td></tr>
+      <tr><td>kind = daily (지난 것)</td><td>칩 "지난 문제" · 줄 "12월 2일 문제"</td></tr><tr><td>kind = official</td><td>칩 "자동 출제" · 줄 "링클 #30"</td></tr><tr><td>kind = community</td><td>칩 "사용자 출제" · 줄 "여우님의 문제"</td></tr><tr><td>kind = random</td><td>같이 달리기에서 나온 문제 (더 풀기 목록에는 없음)</td></tr><tr><td>status = unlisted</td><td>친구에게 낸 문제 (내가 낸 문제에만)</td></tr><tr><td>inbox / sent</td><td>도전장 (받은 것과 보낸 것을 나누는 말 없이 문장으로)</td></tr><tr><td>community (탭)</td><td>쓰지 않아요. 문제집, 친구</td></tr>
     </tbody></table></div>
     <div class="bd-card"><h3>규칙</h3>
-      <div class="bd-rule"><span class="no">1</span><div><b>탭마다 주 단추는 하나.</b> 친구는 방 만들기, 더 풀기는 없음(줄을 누름), 문제 카드는 혼자 풀기.</div></div>
-      <div class="bd-rule"><span class="no">2</span><div><b>모르는 사람과의 순위는 더 풀기에만.</b> 친구 탭의 순위는 그 방, 그 도전장 안에서만(16.1).</div></div>
+      <div class="bd-rule"><span class="no">1</span><div><b>탭마다 주 단추는 하나.</b> 친구는 방 만들기, 문제집은 없음(줄을 누름), 문제 카드는 혼자 풀기.</div></div>
+      <div class="bd-rule"><span class="no">2</span><div><b>모르는 사람과의 순위는 문제집에만.</b> 친구 탭의 순위는 그 방, 그 도전장 안에서만(16.1).</div></div>
       <div class="bd-rule"><span class="no">3</span><div><b>사람은 동물 표시와 짧은 이름으로.</b> 목록에서 "수줍은 미어캣 9051" 전체를 쓰지 않아요. 전체 이름은 순위표에만.</div></div>
       <div class="bd-rule"><span class="no">4</span><div><b>목록에 출발·도착을 보이지 않아요.</b> 내가 낸 문제만 예외(내가 고른 문서라서). 12.2의 원칙 그대로예요.</div></div>
       <div class="bd-rule"><span class="no">5</span><div><b>예전 주소는 끊지 않아요.</b> <code>/archive</code>, <code>/community</code>는 옮겨 주고, 문제 · 도전장 · 방 주소는 그대로.</div></div>
@@ -924,19 +972,19 @@ body { margin: 0; background: var(--bd-paper); color: var(--bd-ink); font-family
   <h2>탭 나누기 → 보낸 도전장 → 문제 카드의 다리 순서로 올려요</h2>
   <div class="bd-grid2">
     <div class="bd-card"><h3>나눠 올릴 순서</h3>
-      <div class="bd-rule"><span class="no">1</span><div><b>탭 나누기</b> — <code>/more</code>(세 갈래 전환, 정렬 단추), <code>/friends</code>(지금 Friends · Inbox 카드를 옮김), 예전 주소 옮기기, 아래 탭 이름과 아이콘. 게임과 방 화면은 바뀌지 않아요.</div></div>
+      <div class="bd-rule"><span class="no">1</span><div><b>탭 나누기</b> — <code>/book</code>(출제 방식 칩, 안 푼 것만, 난이도, 정렬), <code>/friends</code>(지금 Friends · Inbox 카드를 옮김), 예전 주소 옮기기, 아래 탭 이름과 아이콘. 게임과 방 화면은 바뀌지 않아요.</div></div>
       <div class="bd-rule"><span class="no">2</span><div><b>내가 낸 문제를 친구 탭 안으로</b> — 카드와 "새로 내기". 출제 화면은 그대로예요.</div></div>
       <div class="bd-rule"><span class="no">3</span><div><b>보낸 도전장</b> — <code>linkle:sent:v1</code>, 묶음 조회 API, 결과 줄, 보내기 시트.</div></div>
       <div class="bd-rule"><span class="no">4</span><div><b>문제 카드의 다리</b> — <code>POST /api/rooms</code>에 문제를 미리 채우기, 두 번째 단추.</div></div>
-      <div class="bd-rule"><span class="no">5</span><div><b>목록 줄 다듬기</b> — 갈래별 제목, 동물 표시, <code>kind</code> 거르기.</div></div>
+      <div class="bd-rule"><span class="no">5</span><div><b>목록 줄 다듬기</b> — 이름 하나 제목, 날짜 · L · 동물 꼬리표, 한 목록 API.</div></div>
     </div>
     <div class="bd-card"><h3>정한 것과 남은 질문</h3>
       <div class="bd-rule"><span class="bd-decided">결정됨</span><div style="margin-left:8px"><b>아래 탭은 네 개</b> — 16.7(2026-11-23). 이 시안도 네 개예요</div></div>
       <div class="bd-rule"><span class="bd-decided">결정됨</span><div style="margin-left:8px"><b>오늘의 문제 도전장은 1차 제외</b> — 보내기 시트에도 없어요 (16.7)</div></div>
-      <div class="bd-rule q"><div><b>Q1 · 방향</b> — 탭을 나누는 A로 갈지. 16.7에서 "커뮤니티 탭 안"으로 정한 것을 바꾸는 일이에요. <i>시안은 A로 가정했어요.</i></div></div>
-      <div class="bd-rule q"><div><b>Q2 · 탭 이름</b> — "더 풀기"와 "친구". 후보: 문제 / 무한 / 지난 문제 유지, 친구 / 같이 / 대결. <i>시안은 더 풀기, 친구.</i></div></div>
-      <div class="bd-rule q"><div><b>Q3 · 더 풀기를 처음 열 때 보일 갈래</b> — 지난 문제 / 링클이 낸 / 사람들이 낸. <i>시안은 지난 문제(지금 탭을 쓰던 사람이 그대로 찾게), 그다음부터는 마지막에 고른 갈래.</i></div></div>
-      <div class="bd-rule q"><div><b>Q4 · 보낸 도전장을 얼마나 남길지</b> — <i>시안은 받은 것과 같이 20개, 결과는 새로 생긴 것만 위로.</i></div></div>
+            <div class="bd-rule"><span class="bd-decided">결정됨</span><div style="margin-left:8px"><b>방향과 탭 이름</b> — 방향 A, 혼자 푸는 탭은 "문제집" (2026-11-26)</div></div>
+      <div class="bd-rule"><span class="bd-decided">결정됨</span><div style="margin-left:8px"><b>문제집 안</b> — 출제 방식으로 나누되 갈래가 아니라 거르기 칩으로 (2026-11-26)</div></div>
+<div class="bd-rule"><span class="bd-decided">결정됨</span><div style="margin-left:8px"><b>칩 이름</b> — 지난 문제 / 자동 출제 / 사용자 출제 (2026-11-26)</div></div>
+      <div class="bd-rule q"><div><b>Q1 · 보낸 도전장을 얼마나 남길지</b> — <i>시안은 받은 것과 같이 20개, 결과는 새로 생긴 것만 위로.</i></div></div>
     </div>
   </div>
 </section>

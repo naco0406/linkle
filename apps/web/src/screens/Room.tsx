@@ -36,7 +36,7 @@ import { useLoad } from '../game/useLoad'
 import { Card, Cta, TextButton } from '../ui/cards'
 import { Ava, EmojiSq, LevelSq, sendChallenge, useNow } from '../ui/Friends'
 import { DifficultyChip, Segmented } from '../ui/list'
-import { Spinner, Toast } from '../ui/parts'
+import { Sheet, Spinner, Toast } from '../ui/parts'
 import { QrScanner } from '../ui/QrScanner'
 import { copyText } from '../ui/share'
 import { Game } from './Game'
@@ -84,9 +84,9 @@ function Frame({ children, back = true }: { children: ReactNode; back?: boolean 
     <main className="mx-auto flex min-h-dvh w-full max-w-[440px] flex-col px-4 min-[360px]:px-5 pb-6 pt-[env(safe-area-inset-top)]">
       {back && (
         <header className="flex h-14 items-center">
-          <Link to="/community" className="press -ml-2 flex h-10 items-center gap-0.5 rounded-full pl-1 pr-3 text-[15px] font-medium text-ink">
+          <Link to="/friends" className="press -ml-2 flex h-10 items-center gap-0.5 rounded-full pl-1 pr-3 text-[15px] font-medium text-ink">
             <ChevronLeft className="h-5 w-5" aria-hidden />
-            커뮤니티
+            친구
           </Link>
         </header>
       )}
@@ -129,7 +129,7 @@ function InAppGate({ name, browser, steps, onOpen, onStay }: { name: string; bro
   )
 }
 
-const RULE_TEXT = (r: Rules) => `${r.source === 'random' ? `랜덤${r.difficulty ? ` ${{ easy: '쉬움', normal: '보통', hard: '어려움' }[r.difficulty]}` : ''} 문제` : r.source === 'mine' ? '방장이 낸 문제' : r.source === 'archive' ? '지난 문제' : '커뮤니티 문제'}, ${r.win === 'first' ? '먼저 도착하면 이겨요' : '적게 이동하면 이겨요'}`
+const RULE_TEXT = (r: Rules) => `${r.source === 'random' ? `랜덤${r.difficulty ? ` ${{ easy: '쉬움', normal: '보통', hard: '어려움' }[r.difficulty]}` : ''} 문제` : r.source === 'mine' ? '방장이 낸 문제' : r.source === 'archive' ? '지난 문제' : '문제집 문제'}, ${r.win === 'first' ? '먼저 도착하면 이겨요' : '적게 이동하면 이겨요'}`
 
 /** 링크로 온 사람이 들어가기 전에 보는 화면: 누구의 방인지, 규칙, 내 이름(Among Us의 참가 확인) */
 function JoinConfirm({ code, info, onJoin }: { code: string; info: Awaited<ReturnType<typeof getRoom>>; onJoin: () => void }) {
@@ -214,12 +214,12 @@ function RoomBody({ code, state, send }: { code: string; state: RoomState; send:
     } catch {
       // 지우지 못해도 자리는 비워진다
     }
-    navigate('/community')
+    navigate('/friends')
   }
 
   if (error === 'kicked') return <Frame><Notice title="방에서 나왔어요" body="방장이 방에서 내보냈어요." /></Frame>
   if (error === 'replaced' && state.phase === 'closed') return <Frame><Notice title="다른 곳에서 열었어요" body="다른 탭이나 기기에서 이 방에 들어왔어요. 그쪽에서 이어서 해 주세요." /></Frame>
-  if (error === 'full' && !room) return <FullRoom onNew={() => navigate('/community')} />
+  if (error === 'full' && !room) return <FullRoom onNew={() => navigate('/friends')} />
   if (error === 'version') return <Frame><Notice title="앱이 새로 나왔어요" body="새로고침하면 이어서 할 수 있어요." /></Frame>
   if (!room || !me) return <Frame><Connecting network={error === 'network'} /></Frame>
 
@@ -431,7 +431,7 @@ function Lobby({ code, state, me, send, onLeave }: { code: string; state: RoomSt
 }
 
 const pickedText = (p: NonNullable<RoomState['room']>['picked']) =>
-  !p ? '' : p.kind === 'daily' ? `지난 문제 #${p.number}` : p.kind === 'random' ? `랜덤 #${p.number}` : `커뮤니티 #${p.number}`
+  !p ? '' : p.kind === 'daily' ? `지난 문제 #${p.number}` : p.kind === 'random' ? `랜덤 #${p.number}` : p.kind === 'official' ? `링클 #${p.number}` : `사용자 출제 #${p.number}`
 
 function Pill({ onClick, icon, children }: { onClick: () => void; icon: ReactNode; children: ReactNode }) {
   return (
@@ -460,22 +460,6 @@ function SetRow({ label, value, onClick }: { label: string; value: string; onCli
   )
 }
 
-function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [onClose])
-  return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-[rgb(30_40_60/0.36)]" onClick={onClose}>
-      <div role="dialog" aria-modal="true" aria-label={title} className="max-h-[88dvh] w-full max-w-[440px] overflow-auto rounded-t-[24px] bg-white px-5 pb-[max(24px,env(safe-area-inset-bottom))] pt-2" onClick={e => e.stopPropagation()}>
-        <div className="mx-auto mb-3 h-[5px] w-9 rounded-full bg-[#d6dde7]" aria-hidden />
-        <h2 className="mb-1 text-[17px] font-bold leading-[25px] text-ink">{title}</h2>
-        {children}
-      </div>
-    </div>
-  )
-}
 
 function ChoiceSheet({ title, value, options, onPick, onClose }: { title: string; value: string; options: [string, string, string][]; onPick: (v: string) => void; onClose: () => void }) {
   return (
@@ -528,7 +512,7 @@ function PickSheet({ rules, onPick, onClose }: { rules: Rules; onPick: (r: Parti
           }}
         />
       </div>
-      {opt(<Users />, '커뮤니티 문제', '처음이면 순위표에도 올라요', rules.source === 'community', () => setStep('community'))}
+      {opt(<Users />, '자동 · 사용자 출제', '처음이면 순위표에도 올라요', rules.source === 'community', () => setStep('community'))}
       {opt(<Repeat />, '지난 문제', '지난 오늘의 문제를 번호로 골라요', rules.source === 'archive', () => setStep('archive'))}
       {opt(<Eye />, '내가 낸 문제', '나는 달리지 않고 지켜봐요', rules.source === 'mine', () => setStep('mine'))}
     </Sheet>
@@ -537,11 +521,11 @@ function PickSheet({ rules, onPick, onClose }: { rules: Rules; onPick: (r: Parti
 
 function PuzzleList({ kind, onBack, onPick, onClose }: { kind: Exclude<PickStep, 'top'>; onBack: () => void; onPick: (id: number) => void; onClose: () => void }) {
   const { data, error } = useLoad(`pick:${kind}`, async () => {
-    if (kind === 'community') return (await getCommunity('new', 0)).items.map(c => ({ id: c.id, title: c.kind === 'official' ? '링클이 낸 문제' : `${c.author}님의 문제`, sub: `#${c.number}, ${c.plays}명 도전`, diff: c.difficulty }))
+    if (kind === 'community') return (await getCommunity('new', 0)).items.map(c => ({ id: c.id, title: c.kind === 'official' ? `링클 #${c.number}` : `${c.author.split(' ').slice(-2, -1)[0] ?? c.author}님의 문제`, sub: `#${c.number}, ${c.plays}명 도전`, diff: c.difficulty }))
     if (kind === 'archive') return (await getArchive(null)).items.map(a => ({ id: a.id, title: `#${a.number}`, sub: `${a.date}, ${a.finished}명 도착`, diff: null }))
     return (await getMine()).items.filter((m: MineRow) => m.status !== 'draft').map(m => ({ id: m.id, title: `${m.start_title} → ${m.end_title}`, sub: `#${m.number}, 친구 ${m.plays}명 도전`, diff: null }))
   })
-  const title = kind === 'community' ? '커뮤니티 문제' : kind === 'archive' ? '지난 문제' : '내가 낸 문제'
+  const title = kind === 'community' ? '자동 · 사용자 출제' : kind === 'archive' ? '지난 문제' : '내가 낸 문제'
   return (
     <Sheet title={title} onClose={onClose}>
       <button onClick={onBack} className="press -ml-2 mb-1 flex h-9 items-center gap-0.5 rounded-full pl-1 pr-3 text-[14px] font-medium text-ink-2">
@@ -551,7 +535,7 @@ function PuzzleList({ kind, onBack, onPick, onClose }: { kind: Exclude<PickStep,
       {!data ? (
         error ? <p className="py-6 text-center text-ink-2">목록을 불러오지 못했어요.</p> : <Skeleton />
       ) : data.length === 0 ? (
-        <p className="py-6 text-center text-[15px] leading-[22px] text-ink-2">{kind === 'mine' ? '아직 낸 문제가 없어요. 커뮤니티의 "친구에게 내기"에서 만들어요.' : '고를 문제가 없어요.'}</p>
+        <p className="py-6 text-center text-[15px] leading-[22px] text-ink-2">{kind === 'mine' ? '아직 낸 문제가 없어요. 친구 탭의 "문제 내기"에서 만들어요.' : '고를 문제가 없어요.'}</p>
       ) : (
         <ul>
           {data.map(p => (

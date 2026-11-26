@@ -33,9 +33,9 @@ export function ChallengePage() {
     return () => setImmersive(false)
   }, [immersive, setImmersive])
 
-  // 열어 본 도전장은 커뮤니티의 "받은 도전장"에 남긴다
+  // 열어 본 도전장은 친구 탭의 도전장에 남긴다. 내가 보낸 것은 보낸 쪽에 이미 있다
   useEffect(() => {
-    if (data) remember({ code, puzzleId: data.puzzle.id, name: data.sender.name, kind: data.puzzle.kind, number: data.puzzle.number, ms: data.sender.ms, moves: data.sender.moves, at: Date.now() })
+    if (data && !data.board.some(r => r.me && r.sender)) remember({ code, puzzleId: data.puzzle.id, name: data.sender.name, kind: data.puzzle.kind, number: data.puzzle.number, ms: data.sender.ms, moves: data.sender.moves, at: Date.now() })
   }, [data, code])
 
   if (mine?.phase === 'playing') return <Game run={mine} slot={mine.puzzle.id} top={mine.ghost ? <GhostBar ghost={mine.ghost} startedAt={mine.startedAt} /> : undefined} />
@@ -43,9 +43,9 @@ export function ChallengePage() {
   return (
     <main className="mx-auto flex w-full max-w-[440px] flex-1 flex-col px-4 min-[360px]:px-5 pb-6 pt-[env(safe-area-inset-top)]">
       <header className="flex h-14 items-center">
-        <Link to="/community" className="press -ml-2 flex h-10 items-center gap-0.5 rounded-full pl-1 pr-3 text-[15px] font-medium text-ink">
+        <Link to="/friends" className="press -ml-2 flex h-10 items-center gap-0.5 rounded-full pl-1 pr-3 text-[15px] font-medium text-ink">
           <ChevronLeft className="h-5 w-5" aria-hidden />
-          커뮤니티
+          친구
         </Link>
       </header>
       {!data ? (

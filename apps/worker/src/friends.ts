@@ -140,6 +140,68 @@ export async function ghostFor(db: D1Database, code: string, puzzleId: number): 
   return ghostOf(s.name || nicknameOf(s.player_id), parse<MoveEvent[]>(s.events) ?? [], parse<string[]>(s.emoji), s.duration_ms)
 }
 
+/** 한 번에 결과를 물을 수 있는 보낸 도전장 수(기기에 남기는 수와 같다) */
+export const SENT_LIMIT = 20
+
+export type SentResult = {
+  code: string
+  puzzle: { id: number; kind: string; number: number; date: string | null }
+  /** 내가 보낸 판 */
+  mine: { ms: number; moves: number }
+  byAuthor: boolean
+  /** 나 말고 도착한 사람 수 */
+  finished: number
+  /** 내 기록을 넘은 사람 수와 그중 가장 잘한 사람 */
+  beaten: number
+  best: { name: string; ms: number; moves: number } | null
+}
+
+/**
+ * 보낸 도전장의 결과(설계 문서 17장). 기기에 남긴 코드들을 한 번에 묻는다.
+ * 서버에는 "누가 무엇을 보냈나" 목록을 두지 않는다. 코드를 아는 기기만 묻는다.
+ */
+export async function sentResults(db: D1Database, codes: string[]): Promise<SentResult[]> {
+  if (codes.length === 0) return []
+  const list = JSON.stringify(codes)
+  const [heads, takers] = await db.batch([
+    db
+      .prepare(
+        `SELECT c.code, c.player_id, p.id, p.kind, p.number, p.date, p.author_id, r.duration_ms, r.moves
+         FROM challenges c JOIN runs r ON r.id = c.run_id JOIN puzzles p ON p.id = c.puzzle_id
+         WHERE c.code IN (SELECT value FROM json_each(?1)) AND p.status IN ('published', 'unlisted')`,
+      )
+      .bind(list),
+    // 사람마다 가장 빠른 판 하나
+    db
+      .prepare(
+        `SELECT r.challenge AS code, r.player_id, COALESCE(pl.name, '') AS name, MIN(r.duration_ms) AS ms, r.moves
+         FROM runs r LEFT JOIN players pl ON pl.id = r.player_id
+         WHERE r.challenge IN (SELECT value FROM json_each(?1)) AND r.finished_at IS NOT NULL
+         GROUP BY r.challenge, r.player_id`,
+      )
+      .bind(list),
+  ])
+  type H = { code: string; player_id: string; id: number; kind: string; number: number; date: string | null; author_id: string | null; duration_ms: number; moves: number }
+  type T = { code: string; player_id: string; name: string; ms: number; moves: number }
+  const rows = (takers?.results ?? []) as T[]
+  return ((heads?.results ?? []) as H[]).map(h => {
+    const byAuthor = h.author_id === h.player_id
+    const better = (t: { ms: number; moves: number }, u: { ms: number; moves: number }) => (byAuthor ? t.moves - u.moves || t.ms - u.ms : t.ms - u.ms || t.moves - u.moves) < 0
+    const mine = { ms: h.duration_ms, moves: h.moves }
+    const others = rows.filter(t => t.code === h.code && t.player_id !== h.player_id).sort((a, b) => (better(a, b) ? -1 : better(b, a) ? 1 : 0))
+    const top = others[0]
+    return {
+      code: h.code,
+      puzzle: { id: h.id, kind: h.kind, number: h.number, date: h.date },
+      mine,
+      byAuthor,
+      finished: others.length,
+      beaten: others.filter(t => better(t, mine)).length,
+      best: top ? { name: top.name || nicknameOf(top.player_id), ms: top.ms, moves: top.moves } : null,
+    }
+  })
+}
+
 /** 이름 다시 뽑기. 이름은 기기 id와 salt로 정해진다 */
 export async function rename(db: D1Database, playerId: string, salt: number, now: number): Promise<string> {
   const name = nicknameOf(playerId, salt)

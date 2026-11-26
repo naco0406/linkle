@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { CalendarDays, House, Trophy, Users, type LucideIcon } from 'lucide-react'
+import { House, Puzzle, Trophy, Users, type LucideIcon } from 'lucide-react'
 import { NavLink, useLocation } from 'react-router'
 import './tabbar.css'
 
@@ -8,13 +8,17 @@ type Tab = { to: string; label: string; icon: LucideIcon }
 export const TABS: readonly Tab[] = [
   { to: '/', label: '오늘', icon: House },
   { to: '/yesterday', label: '어제의 기록', icon: Trophy },
-  { to: '/archive', label: '지난 문제', icon: CalendarDays },
-  { to: '/community', label: '커뮤니티', icon: Users },
+  { to: '/book', label: '문제집', icon: Puzzle },
+  { to: '/friends', label: '친구', icon: Users },
 ]
 
-/** 주소가 어느 탭에 속하는지. "/archive/12"도 지난 문제 탭이다 */
+/** 탭 주소 말고도 그 탭에 속하는 주소. 문제 한 판은 문제집, 도전장과 방은 친구 탭이다 */
+const ALSO: Record<string, string[]> = { '/book': ['/archive', '/community'], '/friends': ['/c', '/room'] }
+
+/** 주소가 어느 탭에 속하는지. "/archive/12"도 문제집 탭이다 */
 export function tabIndexOf(pathname: string): number {
-  return TABS.findIndex(t => (t.to === '/' ? pathname === '/' : pathname === t.to || pathname.startsWith(`${t.to}/`)))
+  const under = (base: string) => pathname === base || pathname.startsWith(`${base}/`)
+  return TABS.findIndex(t => (t.to === '/' ? pathname === '/' : under(t.to) || (ALSO[t.to] ?? []).some(under)))
 }
 
 /**

@@ -14,6 +14,8 @@ const PING = 'ping'
 const PONG = 'pong'
 
 export type RoomEnv = { DB: D1Database }
+/** 방을 만들 때 미리 고를 문제. playerId는 방을 만드는 사람(내가 낸 문제인지 확인한다) */
+export type RoomPreset = { source: 'community' | 'archive' | 'mine'; puzzleId: number; playerId: string }
 type Attachment = { seat: number | null; live?: Live }
 
 export class Room extends DurableObject<RoomEnv> {
@@ -86,10 +88,19 @@ export class Room extends DurableObject<RoomEnv> {
   }
 
   /** Worker가 부른다: 새 방 코드로 방을 만든다. 이미 쓰는 코드면 false */
-  async create(code: string): Promise<boolean> {
+  async create(code: string, preset: RoomPreset | null = null): Promise<boolean> {
     const existing = await this.load()
     if (existing) return false
     const saved = createSaved(code)
+    if (preset) {
+      const rules = { ...saved.rules, source: preset.source, puzzleId: preset.puzzleId }
+      const peeked = await this.deps().peek(rules, preset.playerId)
+      if (peeked) {
+        saved.rules = rules
+        saved.picked = peeked.card
+        saved.pickedAuthor = peeked.authorId
+      }
+    }
     await this.ctx.storage.put('room', saved)
     this.core = new RoomCore(saved, this.deps())
     await this.ctx.storage.setAlarm(Date.now() + IDLE_MS)

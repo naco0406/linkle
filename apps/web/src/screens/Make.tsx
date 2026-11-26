@@ -16,7 +16,7 @@ import { markCreated } from '../game/room'
 import { CardTitle, Notice, Skeleton } from './Yesterday'
 
 // 친구에게 내기(설계 문서 16.4). 고르기 → 직접 풀기 → 보내기.
-// 처음에는 링크가 있는 사람만 풀 수 있다(신고와 검수가 필요 없다). 친구들이 풀어 본 뒤 커뮤니티에 올릴 수 있다.
+// 처음에는 링크가 있는 사람만 풀 수 있다(신고와 검수가 필요 없다). 친구들이 풀어 본 뒤 문제집에 올릴 수 있다.
 
 /** 출제 화면들은 아래에 주 단추가 붙는다. 아래 탭을 치워 단추를 가리지 않게 한다 */
 function useNoTabs() {
@@ -55,7 +55,7 @@ function Steps({ at }: { at: 1 | 2 | 3 }) {
   )
 }
 
-/** /community/new: 출발과 도착 고르기. 고르면 서버가 확인하고 초안을 만든 뒤 바로 직접 풀기로 간다 */
+/** /friends/new: 출발과 도착 고르기. 고르면 서버가 확인하고 초안을 만든 뒤 바로 직접 풀기로 간다 */
 export function MakePage() {
   useNoTabs()
   const navigate = useNavigate()
@@ -70,7 +70,7 @@ export function MakePage() {
     setBusy(true)
     try {
       const { puzzleId } = await makePuzzle(start, end)
-      navigate(`/community/mine/${puzzleId}`)
+      navigate(`/friends/mine/${puzzleId}`)
     } catch (e) {
       setToast(e instanceof ApiError ? (MAKE_ERRORS[e.code] ?? '문제를 만들지 못했어요.') : '문제를 만들지 못했어요.')
       setBusy(false)
@@ -79,7 +79,7 @@ export function MakePage() {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-[440px] flex-col px-4 min-[360px]:px-5 pb-6 pt-[env(safe-area-inset-top)]">
       <header className="flex h-14 items-center">
-        <Link to="/community/mine" className="press -ml-2 flex h-10 items-center gap-0.5 rounded-full pl-1 pr-3 text-[15px] font-medium text-ink">
+        <Link to="/friends" className="press -ml-2 flex h-10 items-center gap-0.5 rounded-full pl-1 pr-3 text-[15px] font-medium text-ink">
           <ChevronLeft className="h-5 w-5" aria-hidden />
           내 문제함
         </Link>
@@ -105,7 +105,7 @@ export function MakePage() {
   )
 }
 
-/** /community/mine/:id: 내가 낸 문제 하나. 초안이면 직접 풀고, 풀었으면 도전장·방·올리기 */
+/** /friends/mine/:id: 내가 낸 문제 하나. 초안이면 직접 풀고, 풀었으면 도전장·방·올리기 */
 export function MinePuzzlePage() {
   const id = Number(useParams().id)
   const navigate = useNavigate()
@@ -121,7 +121,7 @@ export function MinePuzzlePage() {
   if (!data) return <ListPage title="내 문제" desc="">{error ? <Notice title="불러오지 못했어요" body="잠시 뒤에 다시 시도해 주세요." /> : <Skeleton />}</ListPage>
   if (!row) return <ListPage title="내 문제" desc=""><Notice title="문제를 찾을 수 없어요" body="이 기기에서 낸 문제만 보여요." /></ListPage>
   return <MineDetail row={row} reload={reload} onRoom={async () => {
-    const { code } = await createRoom()
+    const { code } = await createRoom(row ? { source: 'mine', puzzleId: row.id } : undefined)
     markCreated(code)
     navigate(`/room/${code}`)
   }} />
@@ -148,14 +148,14 @@ function MineDetail({ row, reload, onRoom }: { row: MineRow; reload: () => void;
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-[440px] flex-col px-4 min-[360px]:px-5 pb-6 pt-[env(safe-area-inset-top)]">
       <header className="flex h-14 items-center">
-        <Link to="/community/mine" className="press -ml-2 flex h-10 items-center gap-0.5 rounded-full pl-1 pr-3 text-[15px] font-medium text-ink">
+        <Link to="/friends" className="press -ml-2 flex h-10 items-center gap-0.5 rounded-full pl-1 pr-3 text-[15px] font-medium text-ink">
           <ChevronLeft className="h-5 w-5" aria-hidden />
           내 문제함
         </Link>
       </header>
       <Steps at={draft ? 2 : 3} />
       <Card lift>
-        <p className="text-[15px] font-semibold leading-[22px] text-primary">#{row.number}{draft ? ', 아직 직접 풀지 않았어요' : row.status === 'published' ? ', 커뮤니티에 올라감' : ', 링크가 있는 사람만'}</p>
+        <p className="text-[15px] font-semibold leading-[22px] text-primary">#{row.number}{draft ? ', 아직 직접 풀지 않았어요' : row.status === 'published' ? ', 문제집에 올라감' : ', 링크가 있는 사람만'}</p>
         <p className="mt-0.5 text-[22px] font-bold leading-[31px] text-ink">
           {row.start_title} → {row.end_title}
         </p>
@@ -193,24 +193,24 @@ function MineDetail({ row, reload, onRoom }: { row: MineRow; reload: () => void;
                 <span className="mr-2 inline-block h-2 w-2 rounded-full bg-primary align-middle" />
                 {row.canPublish ? (
                   <>
-                    친구들이 풀어 봤어요. <b className="font-semibold text-primary">커뮤니티에 올릴 수 있어요</b>
+                    친구들이 풀어 봤어요. <b className="font-semibold text-primary">문제집에 올릴 수 있어요</b>
                     <TextButton
                       className="-mb-2 -ml-4 mt-1 !flex"
                       onClick={async () => {
                         try {
                           await publishPuzzle(row.id)
-                          setToast('커뮤니티에 올렸어요.')
+                          setToast('문제집에 올렸어요. 사용자 출제에서 보여요.')
                           reload()
                         } catch {
                           setToast('올리지 못했어요.')
                         }
                       }}
                     >
-                      커뮤니티에 올리기
+                      문제집에 올리기
                     </TextButton>
                   </>
                 ) : (
-                  <>친구 5명 이상이 도전하고 20% 넘게 도착하면 커뮤니티에 올릴 수 있어요.</>
+                  <>친구 5명 이상이 도전하고 20% 넘게 도착하면 문제집에 올릴 수 있어요.</>
                 )}
               </div>
             )}
@@ -228,7 +228,7 @@ function MineDetail({ row, reload, onRoom }: { row: MineRow; reload: () => void;
   )
 }
 
-/** /community/mine: 내가 낸 문제들. 이 기기에만 남는다(로그인이 없다) */
+/** /friends/mine: 내가 낸 문제들. 이 기기에만 남는다(로그인이 없다) */
 export function MinePage() {
   useNoTabs()
   const navigate = useNavigate()
@@ -236,9 +236,9 @@ export function MinePage() {
   return (
     <ListPage title="내 문제함" desc="내가 낸 문제예요. 이 기기에만 남아요.">
       <div className="-mt-2 mb-3">
-        <Link to="/community" className="press -ml-2 inline-flex h-9 items-center gap-0.5 rounded-full pl-1 pr-3 text-[14px] font-medium text-ink-2">
+        <Link to="/friends" className="press -ml-2 inline-flex h-9 items-center gap-0.5 rounded-full pl-1 pr-3 text-[14px] font-medium text-ink-2">
           <ChevronLeft className="h-4 w-4" aria-hidden />
-          커뮤니티
+          친구
         </Link>
       </div>
       {!data ? (
@@ -258,7 +258,7 @@ export function MinePage() {
           <ul>
             {data.items.map(m => (
               <li key={m.id} className="border-t border-[#eef1f5] first:border-t-0">
-                <button onClick={() => navigate(`/community/mine/${m.id}`)} className="press -mx-2 flex min-h-[68px] w-[calc(100%+16px)] items-center gap-3 rounded-xl px-2 py-2.5 text-left">
+                <button onClick={() => navigate(`/friends/mine/${m.id}`)} className="press -mx-2 flex min-h-[68px] w-[calc(100%+16px)] items-center gap-3 rounded-xl px-2 py-2.5 text-left">
                   <Badge top={`#${m.number}`} />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[16px] font-semibold leading-[22px] text-ink">
@@ -268,7 +268,7 @@ export function MinePage() {
                       {m.status === 'draft' ? '아직 직접 풀지 않았어요' : `친구 ${m.plays}명 중 ${m.clears}명 도착${m.shorter ? `, 나보다 짧게 ${m.shorter}명` : ''}`}
                     </span>
                   </span>
-                  {m.status === 'published' ? <Eye className="h-[18px] w-[18px] flex-none text-primary" aria-label="커뮤니티에 올라감" /> : m.canPublish ? <span className="flex-none text-[13px] font-semibold text-primary">올릴 수 있어요</span> : null}
+                  {m.status === 'published' ? <Eye className="h-[18px] w-[18px] flex-none text-primary" aria-label="문제집에 올라감" /> : m.canPublish ? <span className="flex-none text-[13px] font-semibold text-primary">올릴 수 있어요</span> : null}
                 </button>
               </li>
             ))}
@@ -276,7 +276,7 @@ export function MinePage() {
         </Card>
       )}
       <div className="sticky bottom-0 mt-auto bg-gradient-to-t from-secondary from-70% to-transparent pb-4 pt-6">
-        <Cta onClick={() => navigate('/community/new')}>
+        <Cta onClick={() => navigate('/friends/new')}>
           <Plus className="h-5 w-5" strokeWidth={1.75} aria-hidden />새 문제 내기
         </Cta>
       </div>

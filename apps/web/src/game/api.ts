@@ -71,13 +71,28 @@ export function getYesterday(): Promise<Yesterday> {
 
 export type ArchiveItem = { id: number; number: number; date: string; finished: number }
 export type PuzzleCard = { id: number; kind: Puzzle['kind']; number: number; author: string; plays: number; clears: number; difficulty: 'easy' | 'normal' | 'hard' | null }
-export type PuzzleInfo = PuzzleCard & { date: string | null; medianMoves: number | null }
+export type PuzzleInfo = PuzzleCard & { date: string | null; medianMoves: number | null; status?: 'published' | 'unlisted' }
 export type BoardRow = { rank: number; name: string; moves: number; ms: number; verified: boolean; me: boolean }
 export type Board = { top: BoardRow[]; me: BoardRow | null; total: number }
 export type Page<T> = { items: T[]; next: number | null }
 export type CommunitySort = 'new' | 'popular' | 'hard'
 
 export const getArchive = (before: number | null) => call<Page<ArchiveItem>>(`/api/archive${before ? `?before=${before}` : ''}`)
+/** 문제집의 출제 방식: 지난 오늘의 문제, 자동 출제, 사용자 출제 */
+export type BookSource = 'past' | 'auto' | 'user'
+export type Level = 'easy' | 'normal' | 'hard'
+export type BookItem = PuzzleCard & { date: string | null; authorMoves: number | null }
+export type BookQuery = { from: BookSource[]; level: Level | null; unsolved: boolean; sort: CommunitySort }
+export const getBook = (q: BookQuery, offset: number) => {
+  const params = new URLSearchParams({ sort: q.sort, offset: String(offset) })
+  if (q.from.length) params.set('from', q.from.join(','))
+  if (q.level) params.set('level', q.level)
+  if (q.unsolved) {
+    params.set('unsolved', '1')
+    params.set('playerId', playerId())
+  }
+  return call<Page<BookItem>>(`/api/book?${params}`)
+}
 export const getCommunity = (sort: CommunitySort, offset: number) => call<Page<PuzzleCard>>(`/api/community?sort=${sort}&offset=${offset}`)
 export const getPuzzle = (id: number) => call<PuzzleInfo>(`/api/puzzles/${id}`)
 export const getBoard = (id: number) => call<Board>(`/api/puzzles/${id}/board?playerId=${playerId()}`)
@@ -104,6 +119,17 @@ export type Challenge = {
 
 /** 끝낸 판으로 도전장을 만든다. 같은 판이면 같은 코드가 온다 */
 export const makeChallenge = (runId: string) => call<{ code: string }>('/api/challenges', { playerId: playerId(), runId })
+export type SentResult = {
+  code: string
+  puzzle: { id: number; kind: Puzzle['kind']; number: number; date: string | null }
+  mine: { ms: number; moves: number }
+  byAuthor: boolean
+  finished: number
+  beaten: number
+  best: { name: string; ms: number; moves: number } | null
+}
+/** 보낸 도전장들의 결과 */
+export const getSent = (codes: string[]) => call<{ items: SentResult[] }>(`/api/challenges?codes=${codes.join(',')}`)
 export const getChallenge = (code: string) => call<Challenge>(`/api/challenges/${code}?playerId=${playerId()}`)
 export const renamePlayer = (salt: number) => call<{ name: string }>('/api/players/name', { playerId: playerId(), salt })
 
@@ -126,6 +152,8 @@ export const makePuzzle = (start: { id: number; title: string }, end: { id: numb
   call<{ puzzleId: number }>('/api/community/new', { playerId: playerId(), salt: playerSalt(), start, end })
 export const publishPuzzle = (id: number) => call<{ ok: true }>(`/api/puzzles/${id}/publish`, { playerId: playerId() })
 export const reportPuzzle = (id: number) => call<{ hidden: boolean }>(`/api/puzzles/${id}/report`, { playerId: playerId() })
-export const createRoom = () => call<{ code: string }>('/api/rooms', {})
+/** 방을 만든다. 문제를 주면 그 문제가 골라진 채로 생긴다(문제 카드의 "친구와 이 문제로 달리기") */
+export const createRoom = (preset?: { source: 'community' | 'archive' | 'mine'; puzzleId: number }) =>
+  call<{ code: string }>('/api/rooms', preset ? { ...preset, playerId: playerId() } : {})
 export type RoomInfo = { code: string; status: string; players: number; joinable: boolean; full: boolean; host: string | null; names: string[]; rules: Rules }
 export const getRoom = (code: string) => call<RoomInfo>(`/api/rooms/${code}`)

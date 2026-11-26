@@ -334,3 +334,29 @@
 .mv .nw { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 999px; font-size: 12px; line-height: 18px; font-weight: 650; color: #fff; background: #3366cc; vertical-align: 1px; }
 .bd-wire.ph .m > .blk { flex: none; }
 .bd-rule .bd-decided { white-space: nowrap; flex: none; align-self: flex-start; }
+/* 문제집 줄 앞 표시 — 날짜(지난 문제) · L(링클) · 동물(사람) */
+.k-badge small { display: block; font-size: 12px; line-height: 14px; font-weight: 600; color: var(--ink-2); }
+.k-lmark { background: var(--primary); color: #fff; }
+.k-lmark .k-brand { font-size: 24px; line-height: 1; }
+/* 거르기 칩 */
+.k-chips { display: flex; gap: 6px; margin-bottom: 12px; width: fit-content; }
+.k-fchip { height: 34px; padding: 0 14px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--line-blue); display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; color: var(--ink); }
+.k-fchip.on { background: var(--primary); color: #fff; box-shadow: none; }
+/* 출제 방식 칩 — 앞에 줄 앞 표시와 같은 작은 표시 */
+.k-fchip { gap: 6px; padding: 0 12px 0 6px; }
+.k-mk { width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; flex: none; font-size: 12px; font-weight: 700; }
+.k-mk svg { width: 14px !important; height: 14px !important; }
+.k-mk.d { background: var(--secondary); color: var(--primary); }
+.k-mk.l { background: var(--primary); color: #fff; font-size: 15px; font-weight: 400; }
+.k-mk.a { background: var(--secondary); color: var(--primary); border-radius: 50%; }
+.k-fchip.on .k-mk.d, .k-fchip.on .k-mk.a { background: rgb(255 255 255 / .2); color: #fff; }
+.k-fchip.on .k-mk.l { background: #fff; color: var(--primary); }
+/* 안 푼 것만 — 작은 체크 */
+.k-tog { display: inline-flex; align-items: center; gap: 6px; height: 32px; font-size: 13px; font-weight: 600; color: var(--ink); }
+.k-box { width: 18px; height: 18px; border-radius: 5px; box-shadow: inset 0 0 0 1.5px #b8c9e6; background: #fff; display: grid; place-items: center; color: #fff; }
+.k-tog.on .k-box { background: var(--primary); box-shadow: none; }
+.k-box svg { width: 12px !important; height: 12px !important; stroke-width: 3 !important; }
+.k-sort.on { background: var(--primary); color: #fff; }
+.k-sort.on svg { color: #fff; }
+.k-count { margin: -2px 4px 8px; font-size: 13px; line-height: 18px; color: var(--ink-2); width: fit-content; }
+.k-empty h4 { width: fit-content; margin: 0 auto; }

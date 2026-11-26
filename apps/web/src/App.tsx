@@ -1,13 +1,13 @@
 import { lazy, Suspense } from 'react'
-import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from 'react-router'
+import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation, useParams } from 'react-router'
 import { dailyRun, useGame, useImmersive } from './game/store'
 import { Arrival } from './screens/Arrival'
 import { Game } from './screens/Game'
 import { Me } from './screens/Me'
 import { Home } from './screens/Home'
 import { About } from './screens/About'
-import { Archive } from './screens/Archive'
-import { Community } from './screens/Community'
+import { Book } from './screens/Book'
+import { FriendsTab } from './screens/FriendsTab'
 import { PuzzlePage } from './screens/Puzzle'
 import { Yesterday } from './screens/Yesterday'
 import { ChallengePage } from './screens/Challenge'
@@ -16,7 +16,7 @@ import { TabBar } from './ui/TabBar'
 
 // 관리자 화면은 따로 받는다. 일반 방문자의 첫 화면을 무겁게 하지 않는다
 const Admin = lazy(() => import('./screens/Admin').then(m => ({ default: m.Admin })))
-// 같이 달리기 방과 출제 화면도 따로 받는다(QR 읽기, 룰렛 등). 커뮤니티에서 들어갈 때만 받는다
+// 같이 달리기 방과 출제 화면도 따로 받는다(QR 읽기, 룰렛 등). 친구 탭에서 들어갈 때만 받는다
 const RoomPage = lazy(() => import('./screens/Room').then(m => ({ default: m.RoomPage })))
 const MakePage = lazy(() => import('./screens/Make').then(m => ({ default: m.MakePage })))
 const MinePage = lazy(() => import('./screens/Make').then(m => ({ default: m.MinePage })))
@@ -43,7 +43,7 @@ function Shell() {
     const run = dailyRun(s)
     return run?.phase === 'playing' || (run?.phase === 'finished' && !s.seen.includes(run.runId))
   })
-  // 지난 문제·커뮤니티 화면은 게임 중이거나 막 도착했을 때 스스로 알린다
+  // 문제집·친구 화면은 게임 중이거나 막 도착했을 때 스스로 알린다
   const other = useImmersive(s => s.on)
   const { pathname } = useLocation()
   const tabs = !(daily && pathname === '/') && !other
@@ -55,6 +55,10 @@ function Shell() {
   )
 }
 
+function OldMine() {
+  return <Navigate to={`/friends/mine/${useParams().id ?? ''}`} replace />
+}
+
 export function App() {
   return (
     <BrowserRouter>
@@ -62,13 +66,19 @@ export function App() {
         <Route element={<Shell />}>
           <Route path="/" element={<Daily />} />
           <Route path="/yesterday" element={<Yesterday />} />
-          <Route path="/archive" element={<Archive />} />
+          <Route path="/book" element={<Book />} />
           <Route path="/archive/:id" element={<PuzzlePage key="archive" kind="archive" />} />
-          <Route path="/community" element={<Community />} />
-          <Route path="/community/new" element={later(<MakePage />)} />
-          <Route path="/community/mine" element={later(<MinePage />)} />
-          <Route path="/community/mine/:id" element={later(<MinePuzzlePage />)} />
           <Route path="/community/:id" element={<PuzzlePage key="community" kind="community" />} />
+          <Route path="/friends" element={<FriendsTab />} />
+          <Route path="/friends/new" element={later(<MakePage />)} />
+          <Route path="/friends/mine" element={later(<MinePage />)} />
+          <Route path="/friends/mine/:id" element={later(<MinePuzzlePage />)} />
+          {/* 예전 주소(2026-11-26까지의 지난 문제 · 커뮤니티 탭). 공유된 링크가 끊기지 않게 옮겨 준다 */}
+          <Route path="/archive" element={<Navigate to="/book?from=past" replace />} />
+          <Route path="/community" element={<Navigate to="/book?from=auto,user" replace />} />
+          <Route path="/community/new" element={<Navigate to="/friends/new" replace />} />
+          <Route path="/community/mine" element={<Navigate to="/friends/mine" replace />} />
+          <Route path="/community/mine/:id" element={<OldMine />} />
           <Route path="/c/:code" element={<ChallengePage />} />
           <Route path="/room/:code" element={later(<RoomPage />)} />
           <Route path="/me" element={<Me />} />

@@ -56,7 +56,9 @@ export function Arrival({
       ? `${puzzle.number}번째 링클을 지난 문제로 풀었어요`
       : puzzle.kind === 'random'
         ? `링클 랜덤 ${puzzle.number}번`
-        : `링클 커뮤니티 ${puzzle.number}번`
+        : puzzle.kind === 'official'
+          ? `링클 #${puzzle.number}`
+          : `사용자 출제 #${puzzle.number}`
   // 오늘의 문제가 아니면 "결과 공유"가 "도전장 보내기"가 된다(설계 문서 16.2). 서버가 판을 받은 뒤에 만들 수 있다
   const challengeable = !daily && !run.runId.startsWith(ADMIN_RUN_PREFIX)
   const ready = run.outbox === 'none'
