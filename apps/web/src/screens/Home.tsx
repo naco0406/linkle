@@ -9,6 +9,7 @@ import { useEmoji } from '../game/useEmoji'
 import { Card, Countdown, Cta, formatDateKo, HowTo, kindOfEmoji, Parts, Route, Sq } from '../ui/cards'
 import { Help, Spinner, Toast } from '../ui/parts'
 import { shareRun } from '../ui/share'
+import { MeButton } from '../ui/MeButton'
 import { StreakCard, StreakChip } from '../ui/Streak'
 import { YesterdayPreview } from './Yesterday'
 
@@ -33,9 +34,10 @@ export function Home({ run }: { run: Run | null }) {
     <div className="mx-auto flex w-full max-w-[440px] flex-1 flex-col justify-center px-4 min-[360px]:px-5 pb-6">
       <header className="flex h-14 flex-none items-center justify-between">
         <StreakChip stats={stats} today={date} onClick={() => navigate('/me')} />
-        <button onClick={() => setHelp(true)} aria-label="게임 방법" className="press -mr-2 ml-auto grid h-10 w-10 place-items-center rounded-full text-ink">
+        <button onClick={() => setHelp(true)} aria-label="게임 방법" className="press ml-auto mr-1 grid h-10 w-10 place-items-center rounded-full text-ink">
           <CircleHelp className="h-6 w-6" strokeWidth={1.75} />
         </button>
+        <MeButton />
       </header>
 
       <div className="pb-5 pt-1 text-center">
@@ -72,10 +74,6 @@ export function Home({ run }: { run: Run | null }) {
         </div>
       )}
 
-      {/* 위키백과 글의 출처와 라이선스 */}
-      <Link to="/about" className="press mx-auto mt-6 flex h-10 items-center rounded-full px-4 text-[13px] font-medium text-ink-2">
-        출처와 라이선스
-      </Link>
 
       {help && <Help onClose={() => setHelp(false)} />}
       {toast && <Toast message={toast} onDone={clearToast} />}

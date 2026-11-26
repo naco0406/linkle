@@ -1,3 +1,4 @@
+import { create } from 'zustand'
 import { nicknameOf } from '@linkle/core'
 /** 익명 기기 id를 저장하는 키. 로그인이 없으므로 이 값이 "같은 사람"의 기준이다 */
 export const PLAYER_KEY = 'linkle:player:v1'
@@ -49,7 +50,21 @@ export function rerollSalt(): number {
   } catch {
     // 저장하지 못해도 이번 화면에서는 새 이름을 쓴다
   }
+  nameStore.setState({ name: nicknameOf(playerId(), salt) })
   return salt
+}
+
+/** 화면에 보이는 내 이름. 이름을 다시 뽑거나 다른 탭이 바꾸면 따라 바뀐다("나" 단추, 내 페이지) */
+const nameStore = create<{ name: string | null }>(() => ({ name: null }))
+
+export function useMyName(): string {
+  return nameStore(s => s.name) ?? myName()
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('storage', e => {
+    if (e.key === PLAYER_KEY) nameStore.setState({ name: myName() })
+  })
 }
 
 function newUuid(): string {

@@ -5,6 +5,7 @@ import { binMoves, formatClock, formatDurationShort, type DailyRecord, type Yest
 import { useStats } from '../game/stats'
 import { useYesterday } from '../game/yesterday'
 import { wikiUrl } from '../ui/license'
+import { TabHeader } from '../ui/list'
 import { Card, formatDateKo, kindOfEmoji, Parts, PathStep, Route, StatTile, TextButton } from '../ui/cards'
 
 /**
@@ -15,10 +16,7 @@ export function Yesterday() {
   const { data, error, retry } = useYesterday()
   return (
     <main className="mx-auto flex w-full max-w-[440px] flex-1 flex-col px-4 min-[360px]:px-5 pb-6 pt-[env(safe-area-inset-top)]">
-      <header className="pb-4 pt-5">
-        <h1 className="text-[22px] font-bold leading-[31px] text-ink">어제의 기록</h1>
-        <p className="h-[22px] text-[15px] leading-[22px] text-ink-2">{data && data.status !== 'none' ? `${formatDateKo(data.date)}, ${data.number}번째 링클` : ''}</p>
-      </header>
+      <TabHeader title="어제의 기록" desc={data && data.status !== 'none' ? `${formatDateKo(data.date)}, ${data.number}번째 링클` : ''} />
       {data === null ? (
         error ? (
           <Notice title="기록을 불러오지 못했어요" body="잠시 뒤에 다시 시도해 주세요.">

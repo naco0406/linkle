@@ -1,22 +1,25 @@
-import { useMemo, useState } from 'react'
-import { ChevronLeft, ChevronRight, Share, SquarePlus } from 'lucide-react'
-import { Link } from 'react-router'
-import { addMonths, averageMoves, bestsOf, formatClock, formatDurationShort, kstDate, monthGrid, nicknameOf, streakOn, type Stats } from '@linkle/core'
-import { playerId } from '../game/player'
+import { useMemo, useState, type ReactNode } from 'react'
+import { BookOpen, ChevronLeft, ChevronRight, RefreshCw, Share, Smartphone, SquarePlus } from 'lucide-react'
+import { Link, useNavigate } from 'react-router'
+import { addMonths, animalOf, averageMoves, bestsOf, formatClock, formatDurationShort, kstDate, monthGrid, streakOn, type Stats } from '@linkle/core'
+import { renamePlayer } from '../game/api'
+import { rerollSalt, useMyName } from '../game/player'
 import { useInstall } from '../game/pwa'
 import { useStats } from '../game/stats'
 import { now, useGame } from '../game/store'
-import { Card, Cta, formatDateKo, StatTile } from '../ui/cards'
+import { Card, formatDateKo, StatTile } from '../ui/cards'
+import { Sheet } from '../ui/parts'
 import { Flame, streakLine } from '../ui/Streak'
 import { Distribution } from './Yesterday'
 
 /**
- * 내 기록 (/me). 오늘의 문제만 센다. 로그인이 없으므로 모두 이 기기에 저장된 것이다.
+ * 내 페이지 (/me). 네 탭 머리의 "나" 단추로 들어온다(설계 문서 18.6, 시안 docs/design/login).
+ *   머리: 내 동물 원, 이름(순위표 · 도전장 · 같이 달리기에 보이는 이름), 지금 상태, 이름 다시 뽑기
  *   연속 기록과 달력: 푼 날을 파랑으로, 이어진 날은 옅은 띠로 잇는다. 푼 날을 누르면 그날의 결과가 보인다
  *   숫자: 푼 날, 최고 연속, 평균 이동, 가장 적은 이동, 가장 빠른 도착
  *   이동 횟수 분포
- *   이 기기 안내와 홈 화면에 추가
- * 랭킹이나 다른 사람과의 비교는 두지 않는다(설계 문서 8장과 같은 이유).
+ *   링클 목록: 홈 화면에 추가, 출처와 라이선스
+ * 기록은 오늘의 문제만 센다. 랭킹이나 다른 사람과의 비교는 두지 않는다(설계 문서 8장과 같은 이유).
  */
 export function Me() {
   const stats = useStats(s => s.stats)
@@ -26,17 +29,66 @@ export function Me() {
   return (
     <main className="mx-auto flex w-full max-w-[440px] flex-1 flex-col px-4 min-[360px]:px-5 pb-6 pt-[env(safe-area-inset-top)]">
       <header className="flex h-14 items-center">
-        <Link to="/" className="press -ml-2 flex h-10 items-center gap-0.5 rounded-full pl-1 pr-3 text-[15px] font-medium text-ink">
-          <ChevronLeft className="h-5 w-5" aria-hidden />홈
-        </Link>
+        <Back />
       </header>
-      <h1 className="pb-4 text-[22px] font-bold leading-[31px] text-ink">내 기록</h1>
+      <Identity />
 
       <div className="flex flex-col gap-3">
         {empty ? <Empty /> : <Records stats={stats} today={today} />}
-        <Device />
       </div>
+      <LinkleList />
     </main>
+  )
+}
+
+/** 뒤로. 어느 탭에서든 들어오므로 온 곳으로 돌아간다. 주소로 바로 열었으면 홈으로 */
+function Back() {
+  const navigate = useNavigate()
+  // react-router가 history.state.idx에 이 앱 안에서 몇 번째 화면인지 적는다. 0이면 이 앱의 첫 화면이다
+  const inApp = typeof window !== 'undefined' && ((window.history.state as { idx?: number } | null)?.idx ?? 0) > 0
+  return (
+    <button onClick={() => (inApp ? navigate(-1) : navigate('/'))} className="press -ml-2 flex h-10 items-center gap-0.5 rounded-full pl-1 pr-3 text-[15px] font-medium text-ink">
+      <ChevronLeft className="h-5 w-5" aria-hidden />
+      {inApp ? '뒤로' : '홈'}
+    </button>
+  )
+}
+
+/** 머리: 내 동물 원과 이름이 화면 제목이다. 그 아래 한 줄이 지금 상태, 오른쪽이 이름 다시 뽑기 */
+function Identity() {
+  const name = useMyName()
+  const [busy, setBusy] = useState(false)
+  const reroll = () => {
+    if (busy) return
+    setBusy(true)
+    const salt = rerollSalt()
+    // 서버의 이름(순위표 · 도전장)은 따로 알린다. 실패해도 이 기기의 이름은 바뀐다. 판을 새로 시작할 때 다시 맞춘다
+    void renamePlayer(salt)
+      .catch(() => {})
+      .finally(() => setBusy(false))
+  }
+  return (
+    <section className="flex items-center gap-3.5 pb-5 pt-1" aria-label="나">
+      <span aria-hidden className="grid h-[60px] w-[60px] flex-none place-items-center rounded-full bg-white text-[24px] font-bold text-primary">
+        {animalOf(name)}
+      </span>
+      <div className="min-w-0 flex-1">
+        <h1 className="truncate text-[22px] font-bold leading-[30px] text-ink">{name}</h1>
+        <p className="mt-0.5 flex items-center gap-1.5 text-[14px] leading-5 text-ink-2">
+          <Smartphone className="h-4 w-4 flex-none" strokeWidth={1.75} aria-hidden />
+          기록이 이 기기에만 있어요
+        </p>
+      </div>
+      <button
+        onClick={reroll}
+        disabled={busy}
+        aria-label="이름 다시 뽑기"
+        className="press mt-[3px] flex h-8 flex-none items-center gap-1 self-start rounded-full bg-white px-3 text-[13px] font-semibold text-ink-2 disabled:opacity-60"
+      >
+        <RefreshCw className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
+        이름
+      </button>
+    </section>
   )
 }
 
@@ -215,47 +267,78 @@ function shift(d: string, n: number): string {
   return t.toISOString().slice(0, 10)
 }
 
-/** 이 기기에만 남는다는 안내와 홈 화면에 추가 */
-function Device() {
+/** 맨 아래 링클 목록: 홈 화면에 추가(할 수 있을 때만), 출처와 라이선스 */
+function LinkleList() {
   const { mode, install } = useInstall()
-  const name = useMemo(() => nicknameOf(playerId()), [])
+  const [howTo, setHowTo] = useState(false)
+  const canInstall = mode === 'prompt' || mode === 'ios'
   return (
-    <Card aria-label="이 기기">
-      <h2 className="text-[17px] font-bold leading-[25px] text-ink">기록은 이 기기에 있어요</h2>
-      <p className="mt-1 text-[15px] leading-[23px] text-ink-2">링클은 로그인이 없어서 기록이 이 브라우저에만 저장돼요. 브라우저 데이터를 지우거나 다른 기기에서 열면 처음부터 시작해요.</p>
-      <div className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-secondary px-4 py-2.5 text-[14px] leading-[22px]">
-        <span className="flex-none text-ink-2">순위표 이름</span>
-        <span className="truncate font-semibold text-ink">{name}</span>
-      </div>
+    <section className="mt-5" aria-label="링클">
+      <h2 className="mb-2 px-1 text-[14px] font-semibold leading-5 text-ink-2">링클</h2>
+      <Card className="!p-0">
+        <ul className="py-1">
+          {canInstall && (
+            <ListItem icon={<SquarePlus className="h-5 w-5" strokeWidth={1.75} aria-hidden />} onClick={() => (mode === 'prompt' ? void install() : setHowTo(true))}>
+              홈 화면에 추가
+            </ListItem>
+          )}
+          <ListItem icon={<BookOpen className="h-5 w-5" strokeWidth={1.75} aria-hidden />} to="/about">
+            출처와 라이선스
+          </ListItem>
+        </ul>
+      </Card>
+      {canInstall && <p className="mt-2 px-1 text-[13px] leading-5 text-ink-2">홈 화면에 두면 앱처럼 바로 열리고, 기록도 더 오래 남아요.</p>}
+      {howTo && <IosInstall onClose={() => setHowTo(false)} />}
+    </section>
+  )
+}
 
-      {mode === 'prompt' && (
-        <>
-          <p className="mt-4 text-[15px] leading-[23px] text-ink-2">홈 화면에 두면 앱처럼 바로 열리고, 기록도 더 오래 남아요.</p>
-          <Cta onClick={() => void install()} className="mt-3">
-            <SquarePlus className="h-5 w-5" strokeWidth={1.75} aria-hidden />
-            홈 화면에 추가
-          </Cta>
-        </>
+function ListItem({ icon, children, to, onClick }: { icon: ReactNode; children: ReactNode; to?: string; onClick?: () => void }) {
+  const inner = (
+    <>
+      <span className="flex-none text-ink-2">{icon}</span>
+      <span className="min-w-0 flex-1 truncate text-left">{children}</span>
+      <ChevronRight className="h-[18px] w-[18px] flex-none text-[#b3bcc6]" aria-hidden />
+    </>
+  )
+  const cls = 'press flex h-[52px] w-full items-center gap-3 px-5 text-[16px] text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary'
+  return (
+    <li className="border-t border-[#eef1f5] first:border-t-0">
+      {to ? (
+        <Link to={to} className={cls}>
+          {inner}
+        </Link>
+      ) : (
+        <button onClick={onClick} className={cls}>
+          {inner}
+        </button>
       )}
-      {mode === 'ios' && (
-        <div className="mt-4">
-          <p className="text-[15px] leading-[23px] text-ink-2">홈 화면에 두면 앱처럼 바로 열리고, 기록도 더 오래 남아요.</p>
-          <ol className="mt-3 grid gap-2 text-[15px] leading-[22px] text-ink">
-            <li className="flex items-center gap-3">
-              <span className="grid h-9 w-9 flex-none place-items-center rounded-full bg-secondary text-primary">
-                <Share className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden />
-              </span>
-              사파리의 공유 버튼을 눌러요
-            </li>
-            <li className="flex items-center gap-3">
-              <span className="grid h-9 w-9 flex-none place-items-center rounded-full bg-secondary text-primary">
-                <SquarePlus className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden />
-              </span>
-              &lsquo;홈 화면에 추가&rsquo;를 골라요
-            </li>
-          </ol>
-        </div>
-      )}
-    </Card>
+    </li>
+  )
+}
+
+/** 아이폰 사파리는 설치 창을 띄울 수 없어 공유 메뉴에서 추가하는 방법을 알려 준다 */
+function IosInstall({ onClose }: { onClose: () => void }) {
+  return (
+    <Sheet title="홈 화면에 추가" onClose={onClose}>
+      <p className="text-[15px] leading-[23px] text-ink-2">홈 화면에 두면 앱처럼 바로 열리고, 기록도 더 오래 남아요.</p>
+      <ol className="mt-4 grid gap-3 text-[15px] leading-[22px] text-ink">
+        <li className="flex items-center gap-3">
+          <span className="grid h-9 w-9 flex-none place-items-center rounded-full bg-secondary text-primary">
+            <Share className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden />
+          </span>
+          사파리의 공유 버튼을 눌러요
+        </li>
+        <li className="flex items-center gap-3">
+          <span className="grid h-9 w-9 flex-none place-items-center rounded-full bg-secondary text-primary">
+            <SquarePlus className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden />
+          </span>
+          &lsquo;홈 화면에 추가&rsquo;를 골라요
+        </li>
+      </ol>
+      <button onClick={onClose} className="press mt-6 h-14 w-full rounded-full bg-primary text-[17px] font-semibold text-white">
+        알겠어요
+      </button>
+    </Sheet>
   )
 }

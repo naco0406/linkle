@@ -1,17 +1,29 @@
 import type { ReactNode } from 'react'
 import { ChevronRight } from 'lucide-react'
 import { Link } from 'react-router'
+import { MeButton } from './MeButton'
 
-/** 목록 화면의 틀: 왼쪽 정렬 제목과 한 줄 설명. 홈과 같은 폭(440)으로 가운데에 둔다 */
+/** 목록 화면의 틀: 왼쪽 정렬 제목과 한 줄 설명, 오른쪽 "나" 단추. 홈과 같은 폭(440)으로 가운데에 둔다 */
 export function ListPage({ title, desc, children }: { title: string; desc: ReactNode; children: ReactNode }) {
   return (
     <main className="mx-auto flex w-full max-w-[440px] flex-1 flex-col px-4 min-[360px]:px-5 pb-6 pt-[env(safe-area-inset-top)]">
-      <header className="pb-4 pt-5">
-        <h1 className="text-[22px] font-bold leading-[31px] text-ink">{title}</h1>
-        <p className="mt-0.5 text-[15px] leading-[22px] text-ink-2">{desc}</p>
-      </header>
+      <TabHeader title={title} desc={desc} />
       {children}
     </main>
+  )
+}
+
+/**
+ * 탭 화면의 머리: 제목과 한 줄 설명, 오른쪽에 "나" 단추(설계 문서 18.6).
+ * 단추는 제목 줄 가운데에 맞추고, 설명은 단추 아래까지 넓게 쓴다(좁은 화면에서 설명이 두 줄로 꺾이지 않게)
+ */
+export function TabHeader({ title, desc }: { title: string; desc: ReactNode }) {
+  return (
+    <header className="relative pb-4 pt-5">
+      <h1 className="truncate pr-12 text-[22px] font-bold leading-[31px] text-ink">{title}</h1>
+      <p className="mt-0.5 min-h-[22px] text-[15px] leading-[22px] text-ink-2">{desc}</p>
+      <MeButton className="absolute right-0 top-[15px]" />
+    </header>
   )
 }
 
