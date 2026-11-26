@@ -1,0 +1,16 @@
+challenge
+ghost
+Durable
+seat
+token
+host
+spectator
+unlisted
+run
+worker
+sub
+idp
+state
+nonce
+OIDC
+playerId

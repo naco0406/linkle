@@ -1,0 +1,326 @@
+<!-- bd:icons --><!-- /bd:icons -->
+
+<nav class="bd-nav"><div class="bd-nav-inner"><b>링클 카카오 로그인 시안</b>
+  <a href="#start">출발점</a><a href="#flow">흐름</a><a href="#s-entry">들어가는 곳</a><a href="#s-wait">로그인 도중</a><a href="#s-merge">기록이 두 개</a><a href="#s-after">끝난 뒤</a><a href="#s-leave">나가기 · 끊기</a><a href="#s-privacy">처리방침</a><a href="#scope">1차 범위</a><a href="#spec">규격</a><a href="#rules">규칙</a><a href="#refs">레퍼런스</a><a href="#next">순서 · 질문</a>
+</div></nav>
+
+<main class="bd-wrap">
+
+<section class="bd-hero">
+  <div class="bd-kicker">링클 · 카카오 로그인 화면 시안 v1 · 2026-11-26 · 기준: login-kakao 브랜치(main 4673d30) · 설계 문서 18장</div>
+  <h1>로그인은 문이 아니라 금고예요. 안 열어도 다 쓸 수 있어요</h1>
+  <p class="bd-lead">링클의 기록은 지금 브라우저 한 곳에만 있어요. 데이터를 지우거나 휴대폰을 바꾸면 연속 기록이 사라져요. 이 시안은 naco.im 로그인 허브(<code>auth.naco.im</code>)에 붙는 <b>카카오 로그인을 "기록 지키기"에만</b> 쓰는 화면을 그려요. 로그인 벽은 없고, 두 기기에 기록이 따로 있으면 묻고 하나로 합쳐요. 화면은 지금 앱의 실측 값으로 만든 키트로 그렸어요. <b>아직 구현 전</b>이고, 이름과 숫자는 예시예요.</p>
+  <div class="bd-grid3" style="margin-top:48px">
+    <div class="bd-card"><span class="bd-decided">결정됨</span><h3 style="margin-top:10px">고를 수 있는 로그인</h3><p class="bd-small bd-muted">로그인 없이 지금처럼 다 써요. 내 기록의 "기록은 이 기기에 있어요" 카드가 로그인 카드가 되고, 연속 3일째에 한 번만 권해요.</p></div>
+    <div class="bd-card"><span class="bd-decided">결정됨</span><h3 style="margin-top:10px">기록이 둘이면 묻고 합치기</h3><p class="bd-small bd-muted">이 기기와 카카오 쪽에 모두 기록이 있으면 "이 기기의 기록을 카카오 기록에 합칠까요?"라고 묻고, 합친 뒤의 숫자를 미리 보여 줘요.</p></div>
+    <div class="bd-card"><span class="bd-decided">결정됨</span><h3 style="margin-top:10px">나가기와 처리방침</h3><p class="bd-small bd-muted">잠깐 쓴 기기를 위한 "이 기기에서 나가기"를 둬요. 처리방침은 새 주소 <code>/privacy</code>에 둬요.</p></div>
+  </div>
+</section>
+
+<!-- ───── 01 · 출발점 ───── -->
+<section class="bd-chapter" id="start">
+  <div class="bd-kicker">01 · 출발점</div>
+  <h2>지금은 "기록은 이 기기에 있어요"라고 알려 주기만 해요</h2>
+  <p class="bd-lead">지금 앱을 가짜 API로 띄워 찍었어요(19일 풀고 9일 연속인 사람). 내 기록 맨 아래 카드가 기록이 이 브라우저에만 있다고 알려 주지만, 지킬 방법은 없어요. 처리방침은 없고 <code>/about</code>에 위키백과 출처만 있어요.</p>
+  <div class="bd-shots" style="grid-template-columns:repeat(2,390px);justify-content:start;gap:40px">
+    <figure><div class="bd-shotbox"><img class="bd-shot" src="shots/me-bottom.png" data-pins="shots/pins.json#me-bottom" alt="내 기록 아래쪽"></div><figcaption class="bd-cap">내 기록, 아래로 내린 모습 (1 · 2)</figcaption></figure>
+    <figure><div class="bd-shotbox"><img class="bd-shot" src="shots/about.png" data-pins="shots/pins.json#about" alt="출처와 라이선스"></div><figcaption class="bd-cap">출처와 라이선스 (3)</figcaption></figure>
+  </div>
+  <ol class="bd-diag">
+    <li><b>이 카드가 로그인 카드가 돼요.</b> 지금은 "기기를 바꾸면 처음부터 시작해요"로 끝나요. 문제를 말해 놓고 할 수 있는 일이 없어요. <span class="bd-src">screens/Me.tsx — Device</span></li>
+    <li><b>순위표 이름은 카드 안에 남겨요.</b> 로그인 뒤에는 이 이름이 카카오 쪽 플레이어의 이름으로 바뀔 수 있어서, 바뀐 것이 보이는 자리가 필요해요. <span class="bd-src">Me.tsx — nicknameOf(playerId())</span></li>
+    <li><b>처리방침으로 가는 길이 여기에 생겨요.</b> 지금 이 화면은 위키백과 글의 출처만 말해요. 로그인을 붙이면 무엇을 받는지 적은 곳이 따로 있어야 해요. <span class="bd-src">screens/About.tsx</span></li>
+  </ol>
+  <div class="bd-grid2" style="margin-top:40px">
+    <div class="bd-card"><h3>지금의 우회 경로</h3>
+      <div class="bd-rule"><span class="no">1</span><div><b>홈 화면에 추가해서 오래 남기기.</b> 내 기록 카드가 권하는 유일한 방법이에요. 기기를 바꾸면 소용없어요.</div></div>
+      <div class="bd-rule"><span class="no">2</span><div><b>노트북과 휴대폰에서 번갈아 풀기.</b> 두 곳에 따로 쌓여서, 매일 풀어도 양쪽 다 연속이 끊겨 보여요.</div></div>
+      <div class="bd-rule"><span class="no">3</span><div><b>iOS 홈 화면 앱과 사파리.</b> 같은 휴대폰이어도 저장소가 따로라 서로 다른 기기처럼 기록이 갈려요(WebKit, 레퍼런스 7).</div></div>
+    </div>
+    <div class="bd-card"><h3>이미 있는 것 / 새로 필요한 것</h3>
+      <table class="bd-table"><tr><th>이미 있음</th><th>위치</th></tr>
+        <tr><td>로그인 허브, 링클 클라이언트 등록</td><td><code>auth-hub/src/clients.ts</code> (<code>linkle-web</code>, <code>linkle-dev</code>)</td></tr>
+        <tr><td>기기 id, 이름 숫자(salt)</td><td><code>game/player.ts</code>, <code>players.salt</code></td></tr>
+        <tr><td>서버의 판 기록(오늘의 문제 포함)</td><td><code>runs</code> — 내 기록을 다시 만들 재료</td></tr>
+        <tr><td>카드, 시트, 알림, 연속 축하 화면</td><td><code>ui/cards.tsx</code>, <code>ui/parts.tsx</code> <code>Sheet</code>, <code>ui/Streak.tsx</code></td></tr>
+        <tr><th>새로 필요</th><th></th></tr>
+        <tr><td>연결 표, 로그인 도중 표</td><td><code>identities</code>, <code>auth_states</code> (18.8)</td></tr>
+        <tr><td>로그인 · 결과 묻기 · 합치기 API</td><td><code>/api/auth/*</code> (18.7)</td></tr>
+        <tr><td>기록 다시 만들기</td><td><code>GET /api/me/records</code> + 날짜순으로 <code>recordDaily</code></td></tr>
+        <tr><td>처리방침 화면</td><td><code>/privacy</code></td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ───── 02 · 흐름 ───── -->
+<section class="bd-chapter" id="flow">
+  <div class="bd-kicker">02 · 흐름</div>
+  <h2>카카오 로그인 한 번이 네 갈래로 끝나요</h2>
+  <p class="bd-lead">로그인은 늘 같은 길(내 기록 → 카카오 창 → 돌아오기)을 지나요. 갈래는 서버가 정해요. 이 카카오를 처음 보는지, 다른 기기에 이어져 있는지, 이 기기에도 기록이 있는지. 링클은 결과를 창 이동으로 받지 않고 <b>서버에 물어서</b> 받아요. iOS 홈 화면 앱은 로그인 창과 저장소가 달라서예요(허브 설계 5.3절).</p>
+  <div class="fl">
+    <div class="fl-lane"><div class="fl-name">공통<span>로그인 도중</span></div><div class="fl-row">
+      <div class="fl-n"><i>①</i><b>내 기록</b><span>카카오 로그인</span></div><div class="fl-a">→</div>
+      <div class="fl-n key"><i>②</i><b>기다리기 시트</b><span>2초마다 · 돌아오면 바로 물음</span></div><div class="fl-a">→</div>
+      <div class="fl-n"><i>③</i><b>카카오 창</b><span>auth.naco.im → 카카오</span></div><div class="fl-a">→</div>
+      <div class="fl-n"><i>④</i><b>다 됐어요 한 장</b><span>창을 닫아요</span></div>
+    </div></div>
+    <div class="fl-lane"><div class="fl-name">처음 보는 카카오<span>linked</span></div><div class="fl-row">
+      <div class="fl-n"><b>이 기기에 이어요</b><span>기록 그대로</span></div><div class="fl-a">→</div>
+      <div class="fl-n"><i>⑦</i><b>지키는 중이에요</b><span>알림 한 줄</span></div>
+    </div></div>
+    <div class="fl-lane"><div class="fl-name">다른 기기의 카카오<span>이 기기엔 기록 없음</span></div><div class="fl-row">
+      <div class="fl-n"><b>카카오 쪽으로 갈아 끼움</b><span>묻지 않아요</span></div><div class="fl-a">→</div>
+      <div class="fl-n"><i>⑦</i><b>기록을 불러왔어요</b><span>서버 기록으로 다시 만듦</span></div>
+    </div></div>
+    <div class="fl-lane"><div class="fl-name">다른 기기의 카카오<span>양쪽 다 기록 있음</span></div><div class="fl-row">
+      <div class="fl-n key"><i>⑤</i><b>합칠까요?</b><span>이 기기 · 카카오 · 합치면</span></div><div class="fl-a">→</div>
+      <div class="fl-n"><b>합치기</b><span>이 기기 → 카카오</span></div><div class="fl-a">→</div>
+      <div class="fl-n"><i>⑦</i><b>기록을 합쳤어요</b><span>45일 · 18일 연속</span></div>
+      <div class="fl-loop">또는 합치지 않고 보기 → ⑧에서 되돌림</div>
+    </div></div>
+    <div class="fl-lane"><div class="fl-name">그 뒤<span>지키는 중</span></div><div class="fl-row">
+      <div class="fl-n"><i>⑧</i><b>이 기기에서 나가기</b><span>로그인 전으로</span></div>
+      <div class="fl-n" style="margin-left:12px"><i>⑨</i><b>연결 끊기</b><span>연결 정보만 지움</span></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ───── 03 · 들어가는 곳 ───── -->
+<section class="bd-chapter" id="s-entry">
+  <div class="bd-kicker">03 · 흐름 ① 들어가는 곳</div>
+  <h2>알려 주기만 하던 카드가 지킬 방법을 함께 줘요</h2>
+  <p class="bd-lead">지금 카드는 "기기를 바꾸면 처음부터"라는 나쁜 소식으로 끝나요. 같은 자리, 같은 크기의 카드에 노란 카카오 단추를 넣어요. 카드 제목이 "기록 지키기"를 말하고, 단추는 카카오 가이드대로 "카카오 로그인"이라고만 써요.</p>
+  <div class="bd-row">
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">지금 · 내 기록 아래쪽</h3><!--IMG:me-bottom:800--></div>
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">시안 · 로그인 전</h3><!--P:me-login:800-->
+      <ol class="bd-notes">
+        <li><b>제목이 질문이에요: "기록을 지켜 둘까요?"</b> 해야 하는 일이 아니라 고를 수 있는 일이라는 것을 첫 줄에서 말해요. 바로 아래 "지금은 이 브라우저에만 있어요"가 지금 상태예요.</li>
+        <li><b>단추는 카카오 가이드 그대로예요.</b> 노란 바탕, 말풍선 심볼, "카카오 로그인", 모서리 12. 가이드가 허용하는 문구가 "카카오 로그인"과 "로그인"뿐이라 "기록 지키기"는 제목이 맡아요. 다른 기기에서 지켜 둔 기록을 불러올 때도 같은 단추예요.</li>
+        <li><b>무엇을 받지 않는지를 단추 바로 아래에 써요.</b> 로그인을 망설이는 이유는 대개 "무엇을 가져가나"예요. 처리방침으로 가는 길도 여기에 둬요.</li>
+      </ol></div>
+  </div>
+  <div class="bd-row">
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">연속 3일째 · 축하 화면에 한 번</h3><!--P:cel-nudge:800-->
+      <ol class="bd-notes">
+        <li><b>3일째 축하 화면의 이번 주 칸 아래에 한 줄을 넣어요.</b> 연속 일수가 늘면 도착 화면보다 이 축하 화면이 먼저 떠요(<code>Arrival.tsx</code>의 <code>StreakCelebration</code>). 지킬 기록이 생겼다고 느끼는 순간이에요. "지키기"는 카카오 창을 바로 열지 않고 내 기록으로 가요. 노란 단추는 한 곳에만 둬요. 닫든 안 닫든 이 한 번뿐이고(<code>linkle:nudge:v1</code>), 로그인한 사람에게는 처음부터 없어요.</li>
+      </ol></div>
+  </div>
+</section>
+
+<!-- ───── 04 · 로그인 도중 ───── -->
+<section class="bd-chapter" id="s-wait">
+  <div class="bd-kicker">04 · 흐름 ②③④ 로그인 도중</div>
+  <h2>로그인은 새 창에서, 결과는 링클이 알아서 받아 와요</h2>
+  <p class="bd-lead">카카오 단추를 누르면 새 창이 열리고, 링클에는 기다리는 시트가 떠요. 로그인이 끝나면 그 창은 "다 됐어요" 한 장만 보이고, 링클은 서버에 물어 결과를 받아요. iOS 홈 화면 앱에서 카카오 창이 따로 열려도, 사람이 할 일은 창을 닫고 돌아오는 것뿐이에요.</p>
+  <div class="bd-row">
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">링클 · 기다리기 시트</h3><!--P:wait:800-->
+      <ol class="bd-notes">
+        <li><b>노란 원이 돌고, 제목이 할 일을 말해요.</b> 카카오 창에서 일이 일어나고 있다는 것을 카카오 색으로 말해요. 링클은 2초마다, 그리고 이 화면으로 돌아온 순간 서버에 물어요.</li>
+        <li><b>세 걸음을 보여 줘요.</b> 홈 화면 앱에서는 카카오 창이 앱 밖에서 열려서 "돌아오기"가 낯설어요. 마지막 걸음이 "그 창을 닫고 돌아오기"예요.</li>
+        <li><b>창이 안 열렸을 때 다시 열기.</b> 팝업이 막혔거나 창을 실수로 닫은 경우예요. 같은 로그인(10분)을 다시 열어요.</li>
+      </ol></div>
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">카카오 창 끝 · 다 됐어요</h3><!--P:callback:800-->
+      <ol class="bd-notes">
+        <li><b>앱 밖 창이에요.</b> iOS 홈 화면 앱이면 이 창이 왼쪽 위 "완료"로 닫혀요. 링클 서버가 이 한 장을 내고 창을 닫으려고 해 봐요(<code>window.close()</code>).</li>
+        <li><b>링클로 가는 링크를 두지 않아요.</b> iOS에서는 그 링크가 홈 화면 앱이 아니라 사파리의 링클(다른 저장소, 다른 플레이어)을 열어요. 닫으라고만 해요.</li>
+      </ol></div>
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">카카오에서 그만뒀을 때</h3><!--P0:callback-cancel-->
+      <ol class="bd-notes">
+        <li><b>링클은 아무 말 없이 원래 화면으로 돌아가요.</b> 그만둔 사람에게 오류처럼 보이지 않게, 시트만 닫혀요.</li>
+      </ol></div>
+  </div>
+</section>
+
+<!-- ───── 05 · 기록이 두 개 ───── -->
+<section class="bd-chapter" id="s-merge">
+  <div class="bd-kicker">05 · 흐름 ⑤ 기록이 두 개</div>
+  <h2>합치기 전에 합친 뒤의 숫자를 먼저 보여 줘요</h2>
+  <p class="bd-lead">노트북(이 기기)에서 19일, 휴대폰(카카오)에서 31일을 풀었어요. 따로 보면 노트북은 9일 연속, 휴대폰은 끊겼어요. 합치면 두 기기에서 푼 날이 이어져 18일 연속이 돼요. 이 숫자를 보여 주고 물어요. 합친 기록은 다시 나눌 수 없어서, 고르기 전에 무엇이 생기는지 알아야 해요.</p>
+  <div class="bd-row">
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">시안 · 합칠까요</h3><!--P:merge:860-->
+      <ol class="bd-notes">
+        <li><b>묻는 말이 곧 하는 일이에요: "이 기기의 기록을 카카오 기록에 합칠까요?"</b> 방향은 늘 이 기기 → 카카오예요. 카카오 쪽 번호는 다른 기기들이 이미 쓰고 있어서예요.</li>
+        <li><b>세 칸 표: 이 기기 · 카카오 · 합치면.</b> 합치면 칸만 흰 바탕과 파란 숫자로 띄워요. 푼 날은 겹친 5일을 한 번만 세요(19 + 31 − 5 = 45). 연속은 두 쪽의 푼 날을 합쳐 다시 세요. 이름은 카카오 쪽 것을 써요.</li>
+        <li><b>"합치면 되돌릴 수 없어요"를 단추 바로 위에.</b> 누구의 기기인지 짐작하지 않고, 되돌릴 수 없다는 사실만 말해요. 되돌리기 기능 대신 이 한 줄과 위의 숫자로 한 번 멈추게 해요.</li>
+        <li><b>단추 둘: 합치기, 합치지 않고 카카오 기록 보기.</b> 이 기기의 기록은 접어 두고 카카오 쪽 기록을 보여 줘요. 나중에 "이 기기에서 나가기"를 누르면 접어 둔 기록이 돌아와요. 그만두려면 시트를 내리면 돼요.</li>
+      </ol></div>
+    <div class="bd-cell" style="max-width:520px">
+      <div class="bd-card" style="margin-top:44px"><h3>같은 날을 두 기기에서 풀었으면</h3>
+        <p class="bd-small" style="margin:0">문제마다 순위에 드는 판은 하나예요(<code>runs_ranked_once</code>). 둘 중 <b>끝낸 판</b>을, 둘 다 끝냈으면 <b>먼저 끝낸 판</b>을 남기고 다른 하나는 순위에서 내려요. 오늘의 문제는 "그날 처음 푼 기록", 문제집 순위표는 "첫 도전"이라 이 규칙이 둘 다에 맞아요. 지난 어제의 기록 집계는 다시 계산하지 않아요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── 06 · 끝난 뒤 ───── -->
+<section class="bd-chapter" id="s-after">
+  <div class="bd-kicker">06 · 흐름 ⑦ 끝난 뒤</div>
+  <h2>로그인 카드는 "지키는 중이에요" 카드로 바뀌어요</h2>
+  <p class="bd-lead">결과는 화면 위 알림 한 줄로 말하고, 카드가 바뀐 상태를 계속 보여 줘요. 숫자 칸과 이동 횟수는 합친 기록으로 다시 그려져요. 끝난 뒤의 할 일(나가기, 끊기)은 카드 아래 회색 글자 단추로 작게 둬요.</p>
+  <div class="bd-row">
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">합친 뒤</h3><!--P:linked:800-->
+      <ol class="bd-notes">
+        <li><b>알림이 숫자로 말해요: "기록을 합쳤어요 45일 · 18일 연속".</b> 합친 보람이 바로 보여요.</li>
+        <li><b>파란 방패와 카카오 표시, 언제부터인지.</b> 로그인한 서비스 이름은 링클이 받는 몇 안 되는 값이에요(<code>idp</code>). 카카오 말고 다른 로그인이 붙어도 이 자리에서 나뉘어요.</li>
+        <li><b>나가기와 끊기는 같은 무게의 회색 글자 단추.</b> 자주 쓰는 일이 아니고, 둘 다 확인 시트를 한 번 거쳐요(⑧ · ⑨).</li>
+      </ol></div>
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">다른 기기에서 불러왔을 때</h3><!--P:restored:800-->
+      <ol class="bd-notes">
+        <li><b>이 기기에 기록이 없으면 묻지 않고 불러와요.</b> 새 휴대폰을 산 사람이에요. 서버의 판 기록으로 달력과 숫자를 다시 만들어요.</li>
+      </ol></div>
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">로그인하지 못했을 때</h3><!--P:error:800-->
+      <ol class="bd-notes">
+        <li><b>이유를 나누지 않고 한 줄로.</b> 허브가 멈췄든, 10분이 지났든 사람이 할 일은 같아요(잠시 뒤 다시). 로그인 카드는 그대로예요.</li>
+      </ol></div>
+  </div>
+</section>
+
+<!-- ───── 07 · 나가기 · 끊기 ───── -->
+<section class="bd-chapter" id="s-leave">
+  <div class="bd-kicker">07 · 흐름 ⑧⑨ 나가기와 연결 끊기</div>
+  <h2>나가기는 이 기기만, 끊기는 카카오 연결만 바꿔요</h2>
+  <p class="bd-lead">둘 다 기록을 지우지 않아요. 나가기는 이 기기를 로그인하기 전으로 돌리고, 끊기는 카카오와의 연결을 지워요(카카오 운영정책이 요구하는 탈퇴 메뉴가 이것이에요). 서로 헷갈리지 않게 시트마다 "무엇이 남는지"를 첫 문장에 써요.</p>
+  <div class="bd-row">
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">이 기기에서 나가기</h3><!--P:leave-sheet:800-->
+      <ol class="bd-notes">
+        <li><b>남는 것부터: "기록은 카카오에 그대로 있어요".</b> 합치지 않고 들어왔던 기기면 접어 둔 이 기기의 기록이 돌아오고, 아니면 새 익명 플레이어로 시작해요. 서버에는 알리지 않아요.</li>
+        <li><b>언제 쓰는지 한 줄.</b> 남의 기기나 공용 기기처럼 잠깐 쓴 경우예요. 이 단추가 없으면 그 기기는 계속 내 플레이어예요.</li>
+      </ol></div>
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">카카오 연결 끊기</h3><!--P:unlink-sheet:800-->
+      <ol class="bd-notes">
+        <li><b>잃는 것을 먼저: "다른 기기에서 불러올 수 없어요".</b> 이 기기의 기록은 그대로라는 것을 같은 문단에 써요. 그래서 단추만 빨강이에요.</li>
+        <li><b>지우는 것은 연결 정보 한 줄.</b> <code>identities</code>의 <code>(iss, sub, idp)</code>예요. 기록은 익명 번호에 남아요.</li>
+      </ol></div>
+  </div>
+</section>
+
+<!-- ───── 08 · 처리방침 ───── -->
+<section class="bd-chapter" id="s-privacy">
+  <div class="bd-kicker">08 · 처리방침</div>
+  <h2>처리방침은 "어디에 무엇을 두는지" 한 장이에요</h2>
+  <p class="bd-lead">새 주소 <code>/privacy</code>예요. 로그인 카드의 "처리방침"과 출처 화면에서 이어 줘요. 링클이 원래 기기와 서버에 두던 것도 이번에 함께 적어요. 허브의 처리방침(<code>auth.naco.im/privacy</code>)을 링크해요.</p>
+  <div class="bd-row">
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">시안 · /privacy</h3><!--P:privacy:800-->
+      <ol class="bd-notes">
+        <li><b>이 기기, 서버, 로그인 순서로.</b> 로그인하지 않는 대부분의 사람에게 해당하는 것이 먼저예요.</li>
+        <li><b>로그인 문단은 허브 설계 7.6절의 문장 그대로.</b> "링클 전용 번호와 로그인한 서비스 이름뿐". 받지 않는 것(이름 · 이메일 · 사진)을 같은 줄에 써요.</li>
+      </ol></div>
+  </div>
+</section>
+
+<!-- ───── 09 · 1차 범위 ───── -->
+<section class="bd-chapter" id="scope">
+  <div class="bd-kicker">09 · 1차 범위와 데이터</div>
+  <h2>1차는 카카오 하나, 합치기까지 넣고 알림 웹훅은 미뤄요</h2>
+  <div class="bd-grid2">
+    <div class="bd-card"><h3>넣을 것 / 미룰 것</h3><table class="bd-table"><tr><th>넣을 것</th><th>미룰 것과 이유</th></tr>
+      <tr><td>카카오 로그인, 연결 · 불러오기 · 합치기</td><td>구글 · 애플 — 허브가 아직 카카오만 해요(H3 · H5)</td></tr>
+      <tr><td>내 기록 카드, 축하 화면의 한 줄, 시트 넷</td><td>카카오 쪽에서 끊었을 때의 알림 — 허브 H6(웹훅)이 생기면</td></tr>
+      <tr><td>이 기기에서 나가기, 연결 끊기</td><td>로그인한 플레이어에 서명한 쿠키 — 익명 id를 아는 사람이 행세하는 문제는 지금도 같아요(18.10)</td></tr>
+      <tr><td><code>/privacy</code></td><td>합친 것 되돌리기 — 묻는 화면의 숫자와 경고로 막아요</td></tr>
+    </table></div>
+    <div class="bd-card"><h3>화면이 쓰는 값</h3><table class="bd-table"><tr><th>값</th><th>어디서</th></tr>
+      <tr><td>지키는 중인지, 언제부터</td><td>새 <code>GET /api/auth/me</code> → <code>{ linked: { idp, since } }</code>. 기기에도 <code>linked</code>를 둬 바로 그려요</td></tr>
+      <tr><td>합칠까요의 세 칸</td><td>새 <code>GET /api/auth/result</code>의 <code>merge</code> 결과 <code>{ here, kakao, merged }</code> 각각 <code>{ name, days, streak, made }</code></td></tr>
+      <tr><td>불러온 뒤의 달력 · 숫자</td><td>새 <code>GET /api/me/records</code> → 오늘의 문제 <code>{ date, moves, ms }[]</code>. 지금 <code>runs</code>에 있어요</td></tr>
+      <tr><td>순위표 이름</td><td>지금 <code>players.name</code> · <code>salt</code>. 합치면 카카오 쪽 이름</td></tr>
+      <tr><td>축하 화면의 한 줄을 보였나</td><td>새 <code>linkle:nudge:v1</code></td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- ───── 10 · 규격 ───── -->
+<section class="bd-chapter" id="spec">
+  <div class="bd-kicker">10 · 시각 규격</div>
+  <h2>새 색은 카카오 노랑 하나, 나머지는 있는 조각이에요</h2>
+  <div class="bd-grid2">
+    <div class="bd-card"><h3>지금 그대로 쓰는 것</h3><table class="bd-table"><tr><th>조각</th><th>값 · 출처</th></tr>
+      <tr><td>카드</td><td>흰 바탕 · 모서리 20 · 제목 17/700 · <code>Card</code></td></tr>
+      <tr><td>주 단추, 두 번째 단추</td><td>높이 56 · 17/600 · <code>Cta</code>. 두 번째는 옅은 파랑 바탕(문제집 시안의 것)</td></tr>
+      <tr><td>아래 시트</td><td>모서리 24 · <code>ui/parts.tsx</code> <code>Sheet</code></td></tr>
+      <tr><td>알림 한 줄</td><td>잉크 바탕 알약 40 · 도착 화면의 <code>toast</code></td></tr>
+      <tr><td>순위표 이름 칸</td><td>옅은 파랑 바탕 · 모서리 12 · 지금 <code>Device</code> 카드의 것</td></tr>
+    </table></div>
+    <div class="bd-card"><h3>새로 필요한 조각</h3><table class="bd-table"><tr><th>조각</th><th>값 · 이유</th></tr>
+      <tr><td>카카오 로그인 단추</td><td>바탕 <code>#FEE500</code> · 심볼 <code>#000</code> · 글자 <code>#000</code> 85% · 모서리 12 · 높이 52 · 심볼은 글자와 함께 가운데. 카카오 디자인 가이드의 규정이라 링클 색으로 바꾸지 않아요</td></tr>
+      <tr><td>방패 원</td><td>44 원 · 지키기 전 옅은 파랑 / 지키는 중 주 색. lucide <code>Shield</code> · <code>ShieldCheck</code></td></tr>
+      <tr><td>세 칸 비교표</td><td>옅은 파랑 바탕 모서리 16 · 줄 40 · "합치면" 칸만 흰 바탕과 주 색 700</td></tr>
+      <tr><td>경고 한 줄</td><td>바탕 <code>#fdf3d8</code> · 글자 <code>#6b4d00</code> · 난이도 "보통" 칩과 같은 색 계열</td></tr>
+      <tr><td>끊기 단추</td><td>주 단추 모양 · 바탕 <code>#d64541</code>. 링클에서 처음 쓰는 빨강 단추라 이 시트에만</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- ───── 11 · 규칙 ───── -->
+<section class="bd-chapter" id="rules">
+  <div class="bd-kicker">11 · 설계 규칙</div>
+  <h2>구현할 때 지킬 것</h2>
+  <div class="bd-grid2">
+    <div class="bd-card"><h3>화면 말 대응표</h3><table class="bd-table"><tr><th>내부 말</th><th>화면</th></tr>
+      <tr><td>login, sign in</td><td>"카카오 로그인"(단추만), 그 밖에는 "기록 지키기", "지키는 중"</td></tr>
+      <tr><td>linked</td><td>카카오로 지키는 중이에요</td></tr>
+      <tr><td>restored</td><td>카카오 기록을 불러왔어요</td></tr>
+      <tr><td>merge</td><td>합치기, 기록을 합쳤어요</td></tr>
+      <tr><td>switch (합치지 않음)</td><td>합치지 않고 카카오 기록 보기</td></tr>
+      <tr><td>logout (이 기기)</td><td>이 기기에서 나가기 — "로그아웃"은 쓰지 않아요. 세션이 없어서 뜻이 달라요</td></tr>
+      <tr><td>unlink, identity 삭제</td><td>연결 끊기</td></tr>
+      <tr><td>sub, idp, state</td><td>쓰지 않아요. 처리방침에서만 "링클 전용 번호", "로그인한 서비스 이름"</td></tr>
+    </table></div>
+    <div class="bd-card"><h3>규칙</h3>
+      <div class="bd-rule"><span class="no">1</span><div><b>로그인을 요구하는 화면은 없어요.</b> 문제 풀기, 순위표, 도전장, 같이 달리기 모두 그대로예요. Apple HIG "Delay sign-in for as long as possible"(레퍼런스 6).</div></div>
+      <div class="bd-rule"><span class="no">2</span><div><b>노란 단추는 한 곳에만.</b> 내 기록 카드뿐이에요. 다른 자리는 그리로 가는 길만 알려요.</div></div>
+      <div class="bd-rule"><span class="no">3</span><div><b>결과는 서버에 물어서 받아요.</b> 창 이동(리다이렉트)으로 받은 값을 믿지 않아요. 물을 때는 기기에만 있는 비밀을 함께 보내요(18.2).</div></div>
+      <div class="bd-rule"><span class="no">4</span><div><b>기록을 덮어쓰는 일은 묻지 않고 하지 않아요.</b> 이 기기에 기록이 있으면 늘 합칠까요를 거쳐요. Google Play 게임 저장 가이드 "shouldn't automatically overwrite any data"(레퍼런스 2).</div></div>
+      <div class="bd-rule"><span class="no">5</span><div><b>되돌릴 수 없는 일은 미리 숫자로.</b> 합치기 전에 합친 뒤의 푼 날과 연속을 보여 줘요.</div></div>
+      <div class="bd-rule"><span class="no">6</span><div><b>시트의 첫 문장은 "남는 것".</b> 나가기와 끊기 모두 기록은 지우지 않는다는 것을 먼저 말해요.</div></div>
+      <div class="bd-rule"><span class="no">7</span><div><b>권하는 말은 한 번.</b> 축하 화면의 한 줄은 연속 3일째 한 번뿐이고, 도착 화면마다 띄우지 않아요.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── 12 · 레퍼런스 ───── -->
+<section class="bd-chapter" id="refs">
+  <div class="bd-kicker">12 · 레퍼런스</div>
+  <h2>참고한 제품과 문서</h2>
+  <div class="bd-grid2 bd-refs">
+    <div class="bd-card"><h3>기기 기록과 계정 기록이 만날 때</h3><ul>
+      <li><a href="https://developer.android.com/games/pgs/savedgames">1 · Google Play 게임즈 서비스 · 저장된 게임</a> — <span class="bd-muted">게스트 기록이 있는데 계정에도 기록이 있으면 덮어쓰지 말고, 두 기록을 나란히(마지막 플레이, 플레이 시간) 보여 고르게 하라고 권해요. 나란히 보이기는 가져오고, 둘 중 하나만 고르는 것은 가져오지 않아요(링클은 날짜 단위라 합칠 수 있어요)</span></li>
+      <li><a href="https://github.com/monkeytypegame/monkeytype/blob/master/frontend/src/ts/components/modals/LastSignedOutResultModal.tsx">2 · Monkeytype · 로그인 전 결과 저장 창 (소스)</a> — <span class="bd-muted">로그인 직후 "Would you like to save it?"과 숫자 칸, 단추 둘. 저장하면 알림 한 줄. 로그인 직후 숫자로 묻기와 끝난 뒤 알림을 가져와요. 마지막 한 판만 옮기는 것은 가져오지 않아요</span></li>
+      <li><a href="https://firebase.google.com/docs/auth/web/account-linking">3 · Firebase Auth · 계정 연결</a> — <span class="bd-muted">익명 계정을 이미 다른 계정에 붙은 로그인과 이으려 하면 실패하고, 합치기는 앱이 정하라고 해요. 같은 날이 겹칠 때 규칙은 링클이 정했어요(05장)</span></li>
+      <li><a href="https://thenewyorktimeshelpcenter.helpjuice.com/24611727334932-Wordle">4 · NYT Games · Wordle 도움말</a> — <span class="bd-muted">로그인하면 통계가 계정에 저절로 이어진다고만 써요. 겹칠 때 어떻게 되는지는 원문에 없어요. 숫자 몇 개로 기록을 요약하는 방식은 가져오고, 묻지 않고 잇는 것은 가져오지 않아요</span></li>
+    </ul></div>
+    <div class="bd-card"><h3>로그인 자리와 규정</h3><ul>
+      <li><a href="https://developers.kakao.com/docs/ko/kakaologin/design-guide">5 · 카카오 로그인 디자인 가이드</a> — <span class="bd-muted">바탕 #FEE500, 심볼 #000(빼면 안 됨), 글자 #000 85%, 모서리 12, 문구 "카카오 로그인" / "로그인". 그대로 따라요</span></li>
+      <li><a href="https://developer.apple.com/design/human-interface-guidelines/managing-accounts">6 · Apple HIG · Managing accounts</a> — <span class="bd-muted">로그인을 늦추고, 계정의 이점을 짧게 쓰고, 지우는 길을 앱 안에 두라고 해요. 카드 제목과 연결 끊기가 여기서 왔어요</span></li>
+      <li><a href="https://webkit.org/blog/14787/webkit-features-in-safari-17-2/">7 · WebKit · Safari 17.2</a> — <span class="bd-muted">홈 화면에 추가할 때 쿠키만 한 번 복사하고 그 뒤로는 사파리와 아무것도 나누지 않아요. 그래서 결과를 서버에 묻고, 홈 화면 앱과 사파리를 서로 다른 기기로 보고 합칠까요가 뜨는 경우로 시험해요</span></li>
+      <li><a href="https://blog.duolingo.com/duolingo-101-how-to-learn-a-language-on-duolingo">8 · Duolingo 블로그</a> — <span class="bd-muted">계정 없이 배우고, 프로필을 만들면 진도가 저장되고 다른 기기에서 이어진다고만 말해요. 로그인의 이유를 이 두 가지로만 말하는 문구를 가져와요. 레슨마다 권하는 것은 가져오지 않아요</span></li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- ───── 13 · 순서 · 질문 ───── -->
+<section class="bd-chapter" id="next">
+  <div class="bd-kicker">13 · 나눠 올릴 순서와 열린 질문</div>
+  <h2>서버 → 화면 → 실기기 순서로 올려요</h2>
+  <div class="bd-grid2">
+    <div class="bd-card"><h3>나눠 올릴 순서</h3>
+      <div class="bd-rule"><span class="no">1</span><div><b>L1 · 설계</b> — <code>DESIGN.md</code> 18장과 이 시안.</div></div>
+      <div class="bd-rule"><span class="no">2</span><div><b>L2-a · 서버</b> — <code>0008_auth.sql</code>, <code>/api/auth/*</code>, 합치기, <code>merged_into</code> 따라가기. 허브 <code>/token</code>과 JWKS는 테스트에서 가짜로.</div></div>
+      <div class="bd-rule"><span class="no">3</span><div><b>L2-b · 화면</b> — 내 기록 카드, 시트 넷, 축하 화면의 한 줄, <code>/privacy</code>, 기기 저장소 갈아 끼우기와 나가기.</div></div>
+      <div class="bd-rule"><span class="no">4</span><div><b>확인</b> — 로컬 허브 가짜 로그인 한 바퀴 → 진짜 카카오 → iOS 홈 화면 앱 실기기(합칠까요가 뜨는지까지).</div></div>
+    </div>
+    <div class="bd-card"><h3>정한 것과 남은 질문</h3>
+      <div class="bd-rule"><span class="bd-decided">결정됨</span><div style="margin-left:8px"><b>고를 수 있는 로그인, 카카오 하나</b> — 로그인 벽 없음 (2026-11-26)</div></div>
+      <div class="bd-rule"><span class="bd-decided">결정됨</span><div style="margin-left:8px"><b>기록이 둘이면 묻고 합치기</b> (2026-11-26)</div></div>
+      <div class="bd-rule"><span class="bd-decided">결정됨</span><div style="margin-left:8px"><b>내 기록 + 연속 3일째 한 번</b>, 이 기기에서 나가기, <code>/privacy</code> (2026-11-26)</div></div>
+      <div class="bd-rule q"><div><b>Q1 · 3일째 권하는 줄의 자리</b> — <i>시안은 도착 화면이 아니라 그 앞에 뜨는 연속 축하 화면에 둬요. 3일째에는 늘 축하 화면이 먼저 떠서예요.</i></div></div>
+      <div class="bd-rule q"><div><b>Q2 · 합칠 때 이름</b> — <i>시안은 카카오 쪽 이름(파란 수달 4821)을 써요. 다른 기기들이 이미 그 이름으로 보이고 있어서예요.</i></div></div>
+      <div class="bd-rule q"><div><b>Q3 · 처리방침의 문의처</b> — <i>시안은 "링클 정보 화면의 연락처"라고 썼지만 지금 그런 연락처가 없어요. 메일 주소를 하나 정해 주세요.</i></div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="bd-foot">login-kakao 브랜치(main 4673d30) · 설계 문서 18장 · auth-hub 설계 5.1 · 5.3 · 7.6 · 2026-11-26. 화면 속 이름과 숫자는 예시예요.</footer>
+</main>
+</body></html>

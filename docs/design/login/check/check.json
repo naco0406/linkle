@@ -1,0 +1,16 @@
+{
+  "icons": [],
+  "tiny": [],
+  "overflow": [],
+  "pins": [
+    "f-wait: 핀 1 이 글자 · 아이콘에 닿아요(600px²) — data-pin-at 을 비우고 place_pins 를 다시",
+    "f-wait: 핀 3 이 글자 · 아이콘에 닿아요(360px²) — data-pin-at 을 비우고 place_pins 를 다시",
+    "f-merge: 핀 1 이 글자 · 아이콘에 닿아요(351px²) — data-pin-at 을 비우고 place_pins 를 다시"
+  ],
+  "images": [],
+  "terms": [],
+  "glyph": [],
+  "notes": {
+    "tinyInScreen": []
+  }
+}

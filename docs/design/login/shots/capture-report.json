@@ -1,0 +1,29 @@
+[
+  {
+    "name": "me",
+    "errors": [],
+    "unmocked": [],
+    "missingPins": [],
+    "blockedHosts": [
+      "www.googletagmanager.com"
+    ]
+  },
+  {
+    "name": "me-bottom",
+    "errors": [],
+    "unmocked": [],
+    "missingPins": [],
+    "blockedHosts": [
+      "www.googletagmanager.com"
+    ]
+  },
+  {
+    "name": "about",
+    "errors": [],
+    "unmocked": [],
+    "missingPins": [],
+    "blockedHosts": [
+      "www.googletagmanager.com"
+    ]
+  }
+]
