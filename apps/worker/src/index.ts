@@ -13,10 +13,11 @@ import { challengeInfo, createChallenge, createDraft, ghostFor, isChallengeCode,
 import { checkPair } from './pair.ts'
 import { isRoomCode, normalizeRoomCode, ROOM_CODE_LENGTH } from '@linkle/core'
 import type { Room, RoomPreset } from './room.ts'
+import { authRoute, cleanupAuth, effectivePlayer, mergedInto, type AuthEnv } from './auth.ts'
 
 export { Room } from './room.ts'
 
-interface Env {
+interface Env extends AuthEnv {
   ASSETS: Fetcher
   DB: D1Database
   /** 위키백과에 보내는 User-Agent. 연락처를 넣으면 요청 제한이 넉넉해진다(설계 문서 4.1). 비우면 기본값 */
@@ -63,6 +64,7 @@ export default {
         run('yesterday', dailyJob(env.DB, api, now))
           .then(() => run('older days', olderDayJob(env.DB, api, now)))
           .then(() => run('leaders', verifyLeaders(env.DB, api))),
+        run('auth', cleanupAuth(env.DB, now)),
       ]),
     )
   },
@@ -79,6 +81,8 @@ const PUZZLE_PATH = /^\/api\/puzzles\/(\d{1,9})(\/board)?$/
 function route(request: Request, path: string, env: Env): Promise<Response> | Response {
   if (path.startsWith('/api/admin/')) return admin(request, env, wikiApi(env.WIKI_USER_AGENT || DEFAULT_USER_AGENT), path)
   if (path === '/api/health') return json({ ok: true, serverNow: Date.now(), date: kstDate(Date.now()) })
+  // 카카오 로그인(설계 문서 18장)
+  if (path.startsWith('/api/auth/') || path === '/api/me/records') return authRoute(request, env, path)
   if (path === '/api/today') {
     allow(request, 'GET')
     return today(env)
@@ -188,7 +192,9 @@ async function yesterday(env: Env): Promise<Response> {
 
 /** 한 판을 시작한다. 출발·도착 문서가 나가는 유일한 곳이다 */
 async function start(request: Request, env: Env): Promise<Response> {
-  const body = unwrap(parseStartBody(await readJson(request, LIMITS.bodyBytes)))
+  const parsed = unwrap(parseStartBody(await readJson(request, LIMITS.bodyBytes)))
+  // 다른 플레이어에 합쳐진 기기(다른 탭, 늦게 온 요청)는 합친 쪽으로 판을 만든다(18.4)
+  const body = { ...parsed, playerId: await effectivePlayer(env.DB, parsed.playerId) }
   const now = Date.now()
   const date = kstDate(now)
   const stored = body.puzzleId === null ? await findDaily(env.DB, date) : await findPuzzle(env.DB, body.puzzleId)
@@ -208,7 +214,9 @@ async function finish(request: Request, env: Env, runId: string): Promise<Respon
   const body = unwrap(parseFinishBody(await readJson(request, LIMITS.bodyBytes)))
   const run = await findRunForFinish(env.DB, runId.toLowerCase())
   if (!run) throw new HttpError(404, 'run_not_found')
-  if (run.playerId !== body.playerId) throw new HttpError(403, 'not_owner')
+  // 합친 뒤 늦게 온 완료 제출은 합친 쪽의 판으로 받는다(18.4)
+  const owner = run.playerId === body.playerId ? body.playerId : await mergedInto(env.DB, body.playerId)
+  if (owner !== run.playerId) throw new HttpError(403, 'not_owner')
   if (run.finished) return json(run.puzzle.kind === 'daily' ? run.finished : { ...run.finished, rank: await rankOf(env.DB, runId.toLowerCase()) })
 
   const now = Date.now()
@@ -218,7 +226,7 @@ async function finish(request: Request, env: Env, runId: string): Promise<Respon
   const saved = await saveFinish(env.DB, { runId: runId.toLowerCase(), now, settled: settled.value, events: body.events, emoji: body.emoji })
   if (!saved) throw new HttpError(404, 'run_not_found')
   // 출제자가 초안을 풀어 도착했다: 그 길이 정답 예시가 되고, 링크가 있는 사람은 풀 수 있다(16.4)
-  if (run.status === 'draft' && run.authorId === body.playerId) await solveDraft(env.DB, run.puzzle.id, run.puzzle.start, body.events)
+  if (run.status === 'draft' && run.authorId === owner) await solveDraft(env.DB, run.puzzle.id, run.puzzle.start, body.events)
   // 커뮤니티 문제는 순위표의 자리도 알려 준다
   if (run.puzzle.kind !== 'daily') return json({ ...saved, rank: await rankOf(env.DB, runId.toLowerCase()) })
   return json(saved)
@@ -309,7 +317,7 @@ function playerOf(body: Record<string, unknown>): string {
 /** 끝낸 판으로 도전장을 만든다 */
 async function newChallenge(request: Request, env: Env): Promise<Response> {
   const body = await bodyOf(request)
-  const playerId = playerOf(body)
+  const playerId = await effectivePlayer(env.DB, playerOf(body))
   if (!isUuid(body.runId)) throw new HttpError(400, 'invalid_run')
   const r = await createChallenge(env.DB, body.runId.toLowerCase(), playerId, Date.now())
   if ('error' in r) throw new HttpError(r.error === 'run_not_found' ? 404 : r.error === 'not_owner' ? 403 : 409, r.error)
@@ -351,7 +359,7 @@ async function make(request: Request, env: Env): Promise<Response> {
     throw e
   }
   if (!checked.ok) throw new HttpError(422, checked.error)
-  const r = await createDraft(env.DB, { authorId: body.playerId, start: checked.start, end: checked.end, now: Date.now() })
+  const r = await createDraft(env.DB, { authorId: await effectivePlayer(env.DB, body.playerId), start: checked.start, end: checked.end, now: Date.now() })
   if ('error' in r) throw new HttpError(r.error === 'too_many' ? 429 : 409, r.error)
   return json({ puzzleId: r.id })
 }
@@ -364,7 +372,7 @@ async function mine(request: Request, env: Env): Promise<Response> {
 }
 
 async function puzzleAction(request: Request, env: Env, id: number, action: 'publish' | 'report'): Promise<Response> {
-  const playerId = playerOf(await bodyOf(request))
+  const playerId = await effectivePlayer(env.DB, playerOf(await bodyOf(request)))
   if (action === 'report') return json(await report(env.DB, id, playerId, Date.now()))
   const r = await publish(env.DB, id, playerId)
   if (r !== 'ok') throw new HttpError(r === 'not_found' ? 404 : 409, r)

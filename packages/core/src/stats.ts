@@ -53,6 +53,18 @@ export function recordDaily(stats: Stats, done: { date: string; moves: number; m
   }
 }
 
+export type DailyDone = { date: string; moves: number; ms: number }
+
+/**
+ * 날짜별 결과로 내 기록을 처음부터 다시 만든다(로그인으로 기록을 불러오거나 합칠 때, 설계 문서 18.4 · 18.5).
+ * 같은 날이 여럿이면 앞에 온 것을 쓴다. 넣는 쪽이 남길 판을 먼저 놓는다.
+ */
+export function statsFromDays(list: readonly DailyDone[]): Stats {
+  const first = new Map<string, DailyDone>()
+  for (const d of list) if (!first.has(d.date)) first.set(d.date, d)
+  return [...first.values()].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0)).reduce(recordDaily, emptyStats())
+}
+
 export type StreakState = {
   /** 지금 살아 있는 연속 일수. 어제도 오늘도 풀지 않았으면 0 */
   count: number

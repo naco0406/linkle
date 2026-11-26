@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addDays, addMonths, averageMoves, bestsOf, binMoves, monthGrid, emptyStats, moveDistribution, recordDaily, streakOn, weekOf, type Stats } from './index.ts'
+import { addDays, addMonths, averageMoves, bestsOf, binMoves, monthGrid, emptyStats, moveDistribution, recordDaily, statsFromDays, streakOn, weekOf, type Stats } from './index.ts'
 
 const play = (stats: Stats, ...days: [string, number][]) => days.reduce((s, [date, moves]) => recordDaily(s, { date, moves, ms: moves * 10_000 }), stats)
 
@@ -138,5 +138,29 @@ describe('달력', () => {
     expect(addMonths('2026-11', 1)).toBe('2026-12')
     expect(addMonths('2026-12', 1)).toBe('2027-01')
     expect(addMonths('2026-01', -1)).toBe('2025-12')
+  })
+})
+
+describe('기록 다시 만들기 (설계 문서 18.4)', () => {
+  const d = (date: string, moves = 4) => ({ date, moves, ms: moves * 10_000 })
+  it('순서가 섞여 와도 날짜순으로 접어 연속을 다시 센다', () => {
+    const s = statsFromDays([d('2026-11-12'), d('2026-11-10'), d('2026-11-11'), d('2026-11-14')])
+    expect(s.played).toBe(4)
+    expect(s.maxStreak).toBe(3)
+    expect(s.streak).toBe(1)
+    expect(s.lastDate).toBe('2026-11-14')
+  })
+  it('두 기기의 날을 합치면 끊겼던 연속이 이어진다', () => {
+    const laptop = [d('2026-11-09'), d('2026-11-11')]
+    const phone = [d('2026-11-10'), d('2026-11-12')]
+    expect(statsFromDays(laptop).maxStreak).toBe(1)
+    const merged = statsFromDays([...laptop, ...phone])
+    expect(merged.maxStreak).toBe(4)
+    expect(streakOn(merged, '2026-11-12').count).toBe(4)
+  })
+  it('같은 날이 둘이면 앞에 온 것을 쓴다', () => {
+    const s = statsFromDays([d('2026-11-10', 3), d('2026-11-10', 9)])
+    expect(s.played).toBe(1)
+    expect(s.recent['2026-11-10']?.moves).toBe(3)
   })
 })

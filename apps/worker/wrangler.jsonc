@@ -26,5 +26,12 @@
   // 같이 달리기 방(설계 문서 16.3.7). SQLite를 쓰는 Durable Object는 Workers Free 요금제에서 된다
   "durable_objects": { "bindings": [{ "name": "ROOM", "class_name": "Room" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
+  // 카카오 로그인(설계 문서 18장): naco.im 로그인 허브에 OIDC 로 붙는다. 로컬 허브(auth-hub `pnpm dev`). HUB_CLIENT_SECRET 은 .dev.vars 에. 진짜 카카오로 시험하려면 HUB_PROVIDER 를 kakao 로
+  "vars": {
+    "HUB_ISSUER": "http://localhost:8790",
+    "HUB_CLIENT_ID": "linkle-dev",
+    "HUB_REDIRECT_URI": "http://localhost:8801/api/auth/callback",
+    "HUB_PROVIDER": "mock"
+  },
   "observability": { "enabled": true }
 }
