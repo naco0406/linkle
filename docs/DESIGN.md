@@ -1631,7 +1631,7 @@ ALTER TABLE players ADD COLUMN merged_into TEXT;
 1. **L1** 이 절과 시안 보드.
 2. **L2-0 내 페이지** (2026-11-27 구현): 네 탭 머리의 "나"(`ui/MeButton.tsx`, 목록 탭은 `ui/list.tsx`의 `TabHeader`), 내 페이지 머리(동물 원 · 이름 · "기록이 이 기기에만 있어요" · 이름 다시 뽑기, `screens/Me.tsx`), 맨 아래 링클 목록(홈 화면에 추가는 할 수 있을 때만, 출처와 라이선스). 이름은 `game/player.ts`의 `useMyName`이 다시 뽑기와 다른 탭의 변경을 따라간다. 홈 맨 아래의 "출처와 라이선스"는 내 페이지로 옮겼다(도착 화면의 출처 문구는 그대로). 홈의 "불러오기 ›"와 처리방침 줄은 로그인과 함께 L2-b에서 넣는다.
 3. **L2-a 서버** (2026-11-27 구현): `migrations/0008_auth.sql`, `src/auth.ts`(시작 · 콜백 · 결과 · 합치기 · 연결 끊기 · `GET /api/auth/me` · `GET /api/me/records`), 매시 예약 작업이 지난 `auth_states`를 지운다. 판 시작 · 완료 · 도전장 · 출제 · 올리기 · 신고는 합쳐진 id를 합친 쪽으로 따라간다. 내 기록 다시 만들기는 `packages/core`의 `statsFromDays`.
-   - 테스트(`auth.test.ts`)는 Node 내장 SQLite에 실제 마이그레이션을 올리고(`test-d1.ts`), 허브는 RS256으로 서명하는 가짜로 바꾼다. 로컬 허브(`provider=mock`)로 처음 로그인 · 새 기기 불러오기 · 그만두기 · 합치기 · 연결 끊기를 한 바퀴 돌렸다.
+   - 테스트(`auth.test.ts`)는 Node 내장 SQLite에 실제 마이그레이션을 올리고(`test-d1.ts`), 허브는 RS256으로 서명하는 가짜로 바꾼다. 로컬 허브(`provider=mock`)로 처음 로그인 · 새 기기 불러오기 · 그만두기 · 합치기 · 연결 끊기를 한 바퀴 돌렸다. 이어서 로컬 허브의 진짜 카카오(`provider=kakao`, 공유 앱 "naco.im")로 로그인해 `linked`와 `idp: kakao`, 26글자 `sub`를 받았다(2026-11-27).
    - 결과는 한 번 내준 뒤에도 10분 동안 다시 물을 수 있다(응답을 놓친 기기를 위해). 합치기의 답도 두 번 와도 같은 결과다.
 4. **L2-b 로그인 화면**: 로그인 카드, 시트 넷, 카카오 연결 목록, 축하 화면의 한 줄, `/privacy`, 기기 저장소 갈아 끼우기와 나가기.
 5. **확인**: 로컬 허브(`provider=mock`)로 한 바퀴 → `provider=kakao` → iOS 홈 화면 앱 실기기.
