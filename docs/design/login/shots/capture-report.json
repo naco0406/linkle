@@ -18,6 +18,24 @@
     ]
   },
   {
+    "name": "home",
+    "errors": [],
+    "unmocked": [],
+    "missingPins": [],
+    "blockedHosts": [
+      "www.googletagmanager.com"
+    ]
+  },
+  {
+    "name": "home-new",
+    "errors": [],
+    "unmocked": [],
+    "missingPins": [],
+    "blockedHosts": [
+      "www.googletagmanager.com"
+    ]
+  },
+  {
     "name": "about",
     "errors": [],
     "unmocked": [],

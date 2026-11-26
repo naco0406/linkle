@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>링클 카카오 로그인 — 화면 시안 · 2026-11-26</title>
+<title>링클 카카오 로그인 — 화면 시안 v2 · 2026-11-27</title>
 <!-- 제품이 쓰는 글꼴을 그대로. 한국어 제품이면 보통 Pretendard -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -669,137 +669,279 @@ body { margin: 0; background: var(--bd-paper); color: var(--bd-ink); font-family
 .k-dist li.me i { background: var(--primary); color: #fff; }
 .k-dist i.z { background: #eef1f5; color: var(--ink-2); font-weight: 500; width: 26px; justify-content: center; padding: 0; }
 .k-tiles.two { grid-template-columns: repeat(2, 1fr); }
+
+/* ── 내 페이지 퍼널 ── */
+.k-me { width: 40px; height: 40px; border-radius: 50%; background: var(--primary); color: #fff; display: grid; place-items: center; font-size: 16px; font-weight: 700; flex: none; position: relative; box-shadow: 0 1px 2px rgb(30 50 90 / .06); }
+.k-me .b { position: absolute; right: -3px; bottom: -3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; color: var(--primary); display: grid; place-items: center; box-shadow: 0 0 0 2px var(--secondary); }
+.k-me .b svg { width: 11px !important; height: 11px !important; stroke-width: 2.6 !important; }
+.k-hhead { height: 56px; display: flex; align-items: center; gap: 4px; }
+.k-chip { }
+.k-schip { height: 36px; display: inline-flex; align-items: center; gap: 4px; padding: 0 14px 0 10px; border-radius: 999px; background: #fff; font-size: 15px; font-weight: 700; color: var(--primary); font-variant-numeric: tabular-nums; }
+.k-schip svg { width: 20px !important; height: 20px !important; fill: #e6eefc !important; }
+.k-logo-t { text-align: center; padding: 4px 0 20px; }
+.k-logo-t b { display: block; font-family: "Rhodium Libre", Georgia, serif; font-weight: 400; font-size: 52px; line-height: 56px; color: var(--primary); }
+.k-logo-t span { display: block; margin-top: 4px; font-size: 16px; line-height: 24px; color: var(--ink); }
+.k-head.withme { position: relative; padding-right: 52px; }
+.k-head.withme .k-me { position: absolute; right: 0; top: 16px; }
+/* 내 페이지 머리 */
+.k-id { display: flex; align-items: center; gap: 14px; padding: 4px 0 20px; }
+.k-id .k-ava { width: 60px; height: 60px; font-size: 24px; background: #fff; }
+.k-id .n { font-size: 22px; line-height: 30px; font-weight: 700; color: var(--ink); }
+.k-id .s { margin-top: 2px; display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; color: var(--ink-2); }
+.k-id .s svg { width: 16px !important; height: 16px !important; }
+.k-id .s.on { color: var(--primary); font-weight: 600; }
+.k-id .r { margin-left: auto; align-self: flex-start; margin-top: 10px; height: 32px; padding: 0 12px; border-radius: 999px; background: #fff; display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.k-id .r svg { width: 14px !important; height: 14px !important; }
+.k-cardt { font-size: 17px; line-height: 25px; font-weight: 700; color: var(--ink); }
+/* 연속 카드와 달력 */
+.k-stk { display: flex; align-items: center; gap: 16px; }
+.k-stk .f { width: 64px; height: 64px; border-radius: 50%; background: #e6eefc; display: grid; place-items: center; color: var(--primary); flex: none; }
+.k-stk .f svg { width: 36px !important; height: 36px !important; stroke-width: 1.6 !important; fill: #fff !important; }
+.k-stk .c { font-size: 26px; line-height: 34px; font-weight: 700; color: var(--ink); } .k-stk .c b { color: var(--primary); font-variant-numeric: tabular-nums; }
+.k-stk .l { font-size: 15px; line-height: 22px; color: var(--ink-2); }
+.k-calh { margin-top: 20px; padding-top: 16px; border-top: 1px solid #eef1f5; display: flex; align-items: center; justify-content: space-between; font-size: 17px; font-weight: 700; color: var(--ink); }
+.k-calh span { display: flex; gap: 8px; color: #c5ccd6; } .k-calh span svg:last-child { color: var(--ink); }
+.k-cal { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 4px; margin-top: 8px; text-align: center; }
+.k-cal > i { font-style: normal; font-size: 12px; line-height: 24px; color: var(--ink-2); font-weight: 500; }
+.k-cal > b { position: relative; height: 40px; display: grid; place-items: center; font-weight: 400; }
+.k-cal > b > em { position: relative; z-index: 1; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 14px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.k-cal > b.d > em { background: var(--primary); color: #fff; font-weight: 600; }
+.k-cal > b.t > em { color: var(--primary); font-weight: 600; box-shadow: inset 0 0 0 1.5px var(--primary); }
+.k-cal > b.f > em { color: #c5ccd6; }
+.k-cal > b.jl::before { content: ""; position: absolute; top: 3px; bottom: 3px; left: 0; right: 50%; background: #e6eefc; }
+.k-cal > b.jr::after { content: ""; position: absolute; top: 3px; bottom: 3px; left: 50%; right: 0; background: #e6eefc; }
+/* 목록 카드 */
+.k-list { list-style: none; margin: 0; padding: 4px 0; }
+.k-list li { height: 52px; display: flex; align-items: center; gap: 12px; padding: 0 20px; font-size: 16px; color: var(--ink); border-top: 1px solid #eef1f5; }
+.k-list li:first-child { border-top: 0; }
+.k-list li > svg:first-child { width: 20px !important; height: 20px !important; color: var(--ink-2); }
+.k-list li .v { margin-left: auto; font-size: 14px; color: var(--ink-2); display: flex; align-items: center; gap: 2px; }
+.k-list li .v svg { width: 18px !important; height: 18px !important; color: #b3bcc6; }
+.k-list li.red { color: #c0392b; } .k-list li.red > svg:first-child { color: #c0392b; }
+.k-sech { margin: 20px 4px 8px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink-2); }
+.k-card.flush { padding: 0; }
+
+.k-card .k-week.in { margin-top: 16px; padding: 0; }
 </style>
 </head>
 <body>
 <!-- bd:icons --><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></symbol>
+<symbol id="i-book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></symbol>
 <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></symbol>
 <symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></symbol>
 <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></symbol>
 <symbol id="i-circle-exclamation-point" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></symbol>
+<symbol id="i-circle-question-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5"></path><path d="M12 17h.01"></path></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"></path></symbol>
 <symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"></path></symbol>
 <symbol id="i-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></symbol>
 <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></symbol>
+<symbol id="i-log-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path></symbol>
+<symbol id="i-mouse-pointer-click" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4.1 12 6"></path><path d="m5.1 8-2.9-.8"></path><path d="m6 12-1.9 2"></path><path d="M7.2 2.2 8 5.1"></path><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"></path></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></symbol>
 <symbol id="i-puzzle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"></path></symbol>
+<symbol id="i-refresh-cw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></symbol>
+<symbol id="i-scan-qr-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12v4a1 1 0 0 1-1 1h-4"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M17 8V7"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M7 17h.01"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><rect x="7" y="7" width="5" height="5" rx="1"></rect></symbol>
+<symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path><path d="m21.854 2.147-10.94 10.939"></path></symbol>
 <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></symbol>
-<symbol id="i-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></symbol>
+<symbol id="i-smartphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></symbol>
+<symbol id="i-square-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M8 12h8"></path><path d="M12 8v8"></path></symbol>
 <symbol id="i-triangle-exclamation-point" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></symbol>
 <symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2"></path><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2"></path><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3"></path><path d="M4 22h16"></path><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"></path><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3"></path></symbol>
+<symbol id="i-unlink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18.84 12.25 1.72-1.71h-.02a5.004 5.004 0 0 0-.12-7.07 5.006 5.006 0 0 0-6.95 0l-1.72 1.71"></path><path d="m5.17 11.75-1.71 1.71a5.004 5.004 0 0 0 .12 7.07 5.006 5.006 0 0 0 6.95 0l1.71-1.71"></path><line x1="8" x2="8" y1="2" y2="5"></line><line x1="2" x2="5" y1="8" y2="8"></line><line x1="16" x2="16" y1="19" y2="22"></line><line x1="19" x2="22" y1="16" y2="16"></line></symbol>
 <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle></symbol>
 <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></symbol>
 </defs></svg><!-- /bd:icons -->
 
 <nav class="bd-nav"><div class="bd-nav-inner"><b>링클 카카오 로그인 시안</b>
-  <a href="#start">출발점</a><a href="#flow">흐름</a><a href="#s-entry">들어가는 곳</a><a href="#s-wait">로그인 도중</a><a href="#s-merge">기록이 두 개</a><a href="#s-after">끝난 뒤</a><a href="#s-leave">나가기 · 끊기</a><a href="#s-privacy">처리방침</a><a href="#scope">1차 범위</a><a href="#spec">규격</a><a href="#rules">규칙</a><a href="#refs">레퍼런스</a><a href="#next">순서 · 질문</a>
+  <a href="#start">출발점</a><a href="#dirs">방향</a><a href="#flow">흐름</a><a href="#s-entry">들어가는 길</a><a href="#s-me">내 페이지</a><a href="#s-wait">로그인 도중</a><a href="#s-merge">기록이 두 개</a><a href="#s-after">끝난 뒤</a><a href="#s-leave">나가기 · 끊기</a><a href="#s-privacy">처리방침</a><a href="#scope">1차 범위</a><a href="#spec">규격</a><a href="#rules">규칙</a><a href="#refs">레퍼런스</a><a href="#next">순서 · 질문</a>
 </div></nav>
 
 <main class="bd-wrap">
 
 <section class="bd-hero">
-  <div class="bd-kicker">링클 · 카카오 로그인 화면 시안 v1 · 2026-11-26 · 기준: login-kakao 브랜치(main 4673d30) · 설계 문서 18장</div>
-  <h1>로그인은 문이 아니라 금고예요. 안 열어도 다 쓸 수 있어요</h1>
-  <p class="bd-lead">링클의 기록은 지금 브라우저 한 곳에만 있어요. 데이터를 지우거나 휴대폰을 바꾸면 연속 기록이 사라져요. 이 시안은 naco.im 로그인 허브(<code>auth.naco.im</code>)에 붙는 <b>카카오 로그인을 "기록 지키기"에만</b> 쓰는 화면을 그려요. 로그인 벽은 없고, 두 기기에 기록이 따로 있으면 묻고 하나로 합쳐요. 화면은 지금 앱의 실측 값으로 만든 키트로 그렸어요. <b>아직 구현 전</b>이고, 이름과 숫자는 예시예요.</p>
+  <div class="bd-kicker">링클 · 카카오 로그인 화면 시안 v2 · 2026-11-27 · 기준: login-kakao 브랜치(main 4673d30) · 설계 문서 18장</div>
+  <h1>로그인보다 먼저, "내 페이지"로 가는 길을 만들어요</h1>
+  <p class="bd-lead">v1은 카카오 로그인을 내 기록 맨 아래에 뒀어요. 그런데 내 기록은 탭에 없고, 홈의 연속 칩으로만 들어가요. <b>한 번도 안 푼 사람에게는 그 칩조차 없어요.</b> 다른 기기에서 하던 기록을 불러오려는 사람이 바로 그 사람이에요. v2는 네 탭 머리 오른쪽에 늘 같은 "나" 단추를 두고, 내 기록을 이름 · 지키기 · 기록 · 설정이 모인 <b>내 페이지</b>로 바꿔요. 로그인 카드는 그 맨 위에 와요. 화면은 지금 앱의 실측 값으로 만든 키트로 그렸어요. <b>아직 구현 전</b>이고, 이름과 숫자는 예시예요.</p>
   <div class="bd-grid3" style="margin-top:48px">
-    <div class="bd-card"><span class="bd-decided">결정됨</span><h3 style="margin-top:10px">고를 수 있는 로그인</h3><p class="bd-small bd-muted">로그인 없이 지금처럼 다 써요. 내 기록의 "기록은 이 기기에 있어요" 카드가 로그인 카드가 되고, 연속 3일째에 한 번만 권해요.</p></div>
-    <div class="bd-card"><span class="bd-decided">결정됨</span><h3 style="margin-top:10px">기록이 둘이면 묻고 합치기</h3><p class="bd-small bd-muted">이 기기와 카카오 쪽에 모두 기록이 있으면 "이 기기의 기록을 카카오 기록에 합칠까요?"라고 묻고, 합친 뒤의 숫자를 미리 보여 줘요.</p></div>
-    <div class="bd-card"><span class="bd-decided">결정됨</span><h3 style="margin-top:10px">나가기와 처리방침</h3><p class="bd-small bd-muted">잠깐 쓴 기기를 위한 "이 기기에서 나가기"를 둬요. 처리방침은 새 주소 <code>/privacy</code>에 둬요.</p></div>
+    <div class="bd-card"><span class="bd-proposed">제안</span><h3 style="margin-top:10px">탭 머리의 "나" 단추</h3><p class="bd-small bd-muted">오늘 · 어제의 기록 · 문제집 · 친구 어디서든 오른쪽 위 같은 자리. 내 동물 글자가 들어가요. 아래 탭은 네 개 그대로예요.</p></div>
+    <div class="bd-card"><span class="bd-proposed">제안</span><h3 style="margin-top:10px">내 기록 → 내 페이지</h3><p class="bd-small bd-muted">맨 위에 내 이름과 상태, 그 아래 로그인 카드, 연속과 달력, 숫자, 맨 아래 카카오 연결과 링클 목록(홈 화면에 추가, 처리방침, 출처).</p></div>
+    <div class="bd-card"><span class="bd-decided">결정됨</span><h3 style="margin-top:10px">로그인은 고를 수 있게, 기록이 둘이면 합치기</h3><p class="bd-small bd-muted">로그인 벽은 없어요. 양쪽에 기록이 있으면 합친 뒤의 숫자를 보여 주고 물어요. 이 기기에서 나가기와 <code>/privacy</code>를 둬요.</p></div>
   </div>
 </section>
 
 <!-- ───── 01 · 출발점 ───── -->
 <section class="bd-chapter" id="start">
   <div class="bd-kicker">01 · 출발점</div>
-  <h2>지금은 "기록은 이 기기에 있어요"라고 알려 주기만 해요</h2>
-  <p class="bd-lead">지금 앱을 가짜 API로 띄워 찍었어요(19일 풀고 9일 연속인 사람). 내 기록 맨 아래 카드가 기록이 이 브라우저에만 있다고 알려 주지만, 지킬 방법은 없어요. 처리방침은 없고 <code>/about</code>에 위키백과 출처만 있어요.</p>
-  <div class="bd-shots" style="grid-template-columns:repeat(2,390px);justify-content:start;gap:40px">
-    <figure><div class="bd-shotbox"><img class="bd-shot" src="shots/me-bottom.png" data-pins="shots/pins.json#me-bottom" alt="내 기록 아래쪽"><span class="bd-pin" data-auto="" style="left: calc(30.5128% - 11px); top: calc(61.75% - 11px);">1</span><span class="bd-pin" data-auto="" style="left: calc(4.61538% - 11px); top: calc(86.125% - 11px);">2</span></div><figcaption class="bd-cap">내 기록, 아래로 내린 모습 (1 · 2)</figcaption></figure>
-    <figure><div class="bd-shotbox"><img class="bd-shot" src="shots/about.png" data-pins="shots/pins.json#about" alt="출처와 라이선스"><span class="bd-pin" data-auto="" style="left: calc(5.12821% - 11px); top: calc(38.875% - 11px);">3</span></div><figcaption class="bd-cap">출처와 라이선스 (3)</figcaption></figure>
+  <h2>내 기록으로 가는 길은 홈의 연속 칩 하나예요. 처음 온 사람에게는 그것도 없어요</h2>
+  <p class="bd-lead">지금 앱을 가짜 API로 띄워 찍었어요. 왼쪽은 19일 풀고 9일 연속인 사람, 가운데는 한 번도 안 푼 사람(새 휴대폰을 막 연 사람과 같아요), 오른쪽은 내 기록 맨 아래예요. 내 기록은 아래 탭에 없고, 홈에서만, 그것도 푼 적이 있을 때만 들어갈 수 있어요.</p>
+  <div class="bd-shots" style="grid-template-columns:repeat(3,1fr)">
+    <figure><div class="bd-shotbox"><img class="bd-shot" src="shots/home.png" data-pins="shots/pins.json#home" alt="홈, 기록 있음"><span class="bd-pin" data-auto="" style="left: calc(12.5641% - 11px); top: calc(8.25% - 11px);">1</span><span class="bd-pin" data-auto="" style="left: calc(65.641% - 11px); top: calc(85.375% - 11px);">2</span></div><figcaption class="bd-cap">홈 · 기록 있음 (1 · 2)</figcaption></figure>
+    <figure><div class="bd-shotbox"><img class="bd-shot" src="shots/home-new.png" data-pins="shots/pins.json#home-new" alt="홈, 처음"><span class="bd-pin" data-auto="" style="left: calc(81.5385% - 11px); top: calc(3.5% - 11px);">3</span></div><figcaption class="bd-cap">홈 · 처음 (3)</figcaption></figure>
+    <figure><div class="bd-shotbox"><img class="bd-shot" src="shots/me-bottom.png" data-pins="shots/pins.json#me-bottom" alt="내 기록 아래쪽"><span class="bd-pin" data-auto="" style="left: calc(30.5128% - 11px); top: calc(61.75% - 11px);">4</span></div><figcaption class="bd-cap">내 기록 · 맨 아래 (4)</figcaption></figure>
   </div>
   <ol class="bd-diag">
-    <li><b>이 카드가 로그인 카드가 돼요.</b> 지금은 "기기를 바꾸면 처음부터 시작해요"로 끝나요. 문제를 말해 놓고 할 수 있는 일이 없어요. <span class="bd-src">screens/Me.tsx — Device</span></li>
-    <li><b>순위표 이름은 카드 안에 남겨요.</b> 로그인 뒤에는 이 이름이 카카오 쪽 플레이어의 이름으로 바뀔 수 있어서, 바뀐 것이 보이는 자리가 필요해요. <span class="bd-src">Me.tsx — nicknameOf(playerId())</span></li>
-    <li><b>처리방침으로 가는 길이 여기에 생겨요.</b> 지금 이 화면은 위키백과 글의 출처만 말해요. 로그인을 붙이면 무엇을 받는지 적은 곳이 따로 있어야 해요. <span class="bd-src">screens/About.tsx</span></li>
+    <li><b>연속 칩이 내 기록으로 가는 유일한 머리 단추예요.</b> 불꽃과 숫자만 있어서 누르면 어디로 가는지 알려 주지 않아요. <span class="bd-src">screens/Home.tsx:35 — StreakChip onClick navigate('/me')</span></li>
+    <li><b>연속 카드의 "내 기록 ›"가 두 번째 길이에요.</b> 이것도 홈에만, 푼 적이 있을 때만 있어요. 어제의 기록 · 문제집 · 친구 탭에서는 내 기록으로 갈 수 없어요. <span class="bd-src">Home.tsx:66 — StreakCard · ui/Streak.tsx:125</span></li>
+    <li><b>처음 온 사람의 홈에는 길이 하나도 없어요.</b> 칩은 <code>played === 0</code>이면 그리지 않고, 연속 카드 자리에는 게임 방법이 와요. 다른 기기의 기록을 불러오려는 사람이 들어갈 문이 없어요. <span class="bd-src">Streak.tsx:106 — if (stats.played === 0) return null</span></li>
+    <li><b>내 이름과 설정 거리가 흩어져 있어요.</b> 순위표 이름은 내 기록 맨 아래에, 이름 바꾸기는 같이 달리기 대기실에만, 출처와 라이선스는 홈 맨 아래 작은 글자에 있어요. "내 것"을 모아 둔 곳이 없어요. <span class="bd-src">Me.tsx — Device · Room.tsx — rerollSalt · Home.tsx — /about</span></li>
   </ol>
-  <div class="bd-grid2" style="margin-top:40px">
-    <div class="bd-card"><h3>지금의 우회 경로</h3>
-      <div class="bd-rule"><span class="no">1</span><div><b>홈 화면에 추가해서 오래 남기기.</b> 내 기록 카드가 권하는 유일한 방법이에요. 기기를 바꾸면 소용없어요.</div></div>
-      <div class="bd-rule"><span class="no">2</span><div><b>노트북과 휴대폰에서 번갈아 풀기.</b> 두 곳에 따로 쌓여서, 매일 풀어도 양쪽 다 연속이 끊겨 보여요.</div></div>
-      <div class="bd-rule"><span class="no">3</span><div><b>iOS 홈 화면 앱과 사파리.</b> 같은 휴대폰이어도 저장소가 따로라 서로 다른 기기처럼 기록이 갈려요(WebKit, 레퍼런스 7).</div></div>
+</section>
+
+<!-- ───── 02 · 방향 ───── -->
+<section class="bd-chapter" id="dirs">
+  <div class="bd-kicker">02 · 방향</div>
+  <h2>내 페이지로 가는 문을 어디에 낼지가 갈림길이에요</h2>
+  <p class="bd-lead">셋을 그려 봤어요. <b>A를 추천해요.</b> 아래 탭 네 개(16.7, 17장에서 정한 것)를 지키면서도 어느 탭에서나, 처음 온 사람에게도 보여요.</p>
+  <div class="bd-grid3">
+    <div class="bd-card bd-dir pick">
+      <div class="bd-dir-head"><span class="bd-tag pick">A · 머리의 "나" 단추</span><span class="bd-proposed">추천</span></div>
+      <h3>네 탭 머리 오른쪽에 내 동물 글자</h3>
+      <div class="bd-wire ph"><div class="m">
+        <div class="blk key" style="min-height:24px"><span>탭 제목 · 오른쪽 위 "나"</span></div>
+        <div class="blk" style="height:72px"><span>오늘의 링클</span><div class="g-input" style="height:18px"></div></div>
+        <div class="blk" style="height:60px"><span>연속</span><div class="g-list"></div></div>
+        <div class="blk" style="margin-top:auto"><span>아래 탭 4개</span><div class="tab"><i class="on"></i><i></i><i></i><i></i></div></div>
+      </div></div>
+      <p class="bd-wire-cap"><b>핵심 한 수</b> · 어느 탭에서든 오른쪽 위 → 내 페이지 → 맨 위 로그인 카드</p>
+      <div class="bd-pc"><div><h4>좋은 점</h4><ul><li>아래 탭은 네 개 그대로예요</li><li>푼 적이 없어도 보여서 "불러오기"가 가능해요</li><li>내 이름이 늘 보여 순위표 · 같이 달리기의 나와 이어져요</li></ul></div><div><h4>대가</h4><ul><li>네 탭 머리를 모두 고쳐야 해요</li><li>작은 원이라 처음엔 눈에 덜 띄어요. 홈의 "불러오기 ›" 한 줄로 메워요</li></ul></div></div>
+      <p class="bd-prec">선례 · 많은 앱이 오른쪽 위 프로필 원을 쓰지만, 이번에 원문으로 확인한 제품은 없어요</p>
     </div>
-    <div class="bd-card"><h3>이미 있는 것 / 새로 필요한 것</h3>
-      <table class="bd-table"><tbody><tr><th>이미 있음</th><th>위치</th></tr>
-        <tr><td>로그인 허브, 링클 클라이언트 등록</td><td><code>auth-hub/src/clients.ts</code> (<code>linkle-web</code>, <code>linkle-dev</code>)</td></tr>
-        <tr><td>기기 id, 이름 숫자(salt)</td><td><code>game/player.ts</code>, <code>players.salt</code></td></tr>
-        <tr><td>서버의 판 기록(오늘의 문제 포함)</td><td><code>runs</code> — 내 기록을 다시 만들 재료</td></tr>
-        <tr><td>카드, 시트, 알림, 연속 축하 화면</td><td><code>ui/cards.tsx</code>, <code>ui/parts.tsx</code> <code>Sheet</code>, <code>ui/Streak.tsx</code></td></tr>
-        <tr><th>새로 필요</th><th></th></tr>
-        <tr><td>연결 표, 로그인 도중 표</td><td><code>identities</code>, <code>auth_states</code> (18.8)</td></tr>
-        <tr><td>로그인 · 결과 묻기 · 합치기 API</td><td><code>/api/auth/*</code> (18.7)</td></tr>
-        <tr><td>기록 다시 만들기</td><td><code>GET /api/me/records</code> + 날짜순으로 <code>recordDaily</code></td></tr>
-        <tr><td>처리방침 화면</td><td><code>/privacy</code></td></tr>
-      </tbody></table>
+    <div class="bd-card bd-dir">
+      <div class="bd-dir-head"><span class="bd-tag">B · 다섯째 탭 "나"</span></div>
+      <h3>아래 탭에 "나"를 더해요</h3>
+      <div class="bd-wire ph"><div class="m">
+        <div class="blk" style="min-height:24px"><span>탭 제목</span></div>
+        <div class="blk" style="height:72px"><span>오늘의 링클</span><div class="g-input" style="height:18px"></div></div>
+        <div class="blk" style="height:60px"><span>연속</span><div class="g-list"></div></div>
+        <div class="blk key" style="margin-top:auto"><span>아래 탭 5개</span><div class="tab" style="grid-template-columns:repeat(5,1fr)"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
+      </div></div>
+      <p class="bd-wire-cap"><b>핵심 한 수</b> · 아래 탭 "나" → 내 페이지</p>
+      <div class="bd-pc"><div><h4>좋은 점</h4><ul><li>가장 잘 보여요</li><li>내 페이지가 다른 탭과 같은 무게가 돼요</li></ul></div><div><h4>대가</h4><ul><li>아래 탭 네 개 결정(16.7 · 17장)을 바꿔요</li><li>다섯 칸은 320px에서 "어제의 기록"이 잘려요(친구와 겨루기 시안에서 잰 것)</li><li>하루 한 번 게임에 "나"가 탭 하나를 차지해요</li></ul></div></div>
+      <p class="bd-prec">선례 · 원문으로 확인하지 못했어요</p>
+    </div>
+    <div class="bd-card bd-dir">
+      <div class="bd-dir-head"><span class="bd-tag">C · 홈의 "나" 카드</span></div>
+      <h3>홈 아래쪽에 이름과 지키기 카드</h3>
+      <div class="bd-wire ph"><div class="m">
+        <div class="blk" style="min-height:24px"><span>연속 칩</span></div>
+        <div class="blk" style="height:72px"><span>오늘의 링클</span><div class="g-input" style="height:18px"></div></div>
+        <div class="blk" style="height:60px"><span>연속</span><div class="g-list"></div></div>
+        <div class="blk key" style="height:44px"><span>나 · 이름 · 기록 지키기 ›</span></div>
+        <div class="blk" style="margin-top:auto"><span>아래 탭 4개</span><div class="tab"><i class="on"></i><i></i><i></i><i></i></div></div>
+      </div></div>
+      <p class="bd-wire-cap"><b>핵심 한 수</b> · 홈을 내리면 내 카드 → 내 페이지</p>
+      <div class="bd-pc"><div><h4>좋은 점</h4><ul><li>탭 머리를 건드리지 않아요</li><li>홈에서는 잘 보여요</li></ul></div><div><h4>대가</h4><ul><li>홈에서만 들어가요. 다른 탭에서는 여전히 길이 없어요</li><li>홈이 길어져 오늘의 링클에 대한 집중이 흐려져요</li></ul></div></div>
+      <p class="bd-prec">선례 · 원문으로 확인하지 못했어요</p>
     </div>
   </div>
 </section>
 
-<!-- ───── 02 · 흐름 ───── -->
+<!-- ───── 03 · 흐름 ───── -->
 <section class="bd-chapter" id="flow">
-  <div class="bd-kicker">02 · 흐름</div>
-  <h2>카카오 로그인 한 번이 네 갈래로 끝나요</h2>
-  <p class="bd-lead">로그인은 늘 같은 길(내 기록 → 카카오 창 → 돌아오기)을 지나요. 갈래는 서버가 정해요. 이 카카오를 처음 보는지, 다른 기기에 이어져 있는지, 이 기기에도 기록이 있는지. 링클은 결과를 창 이동으로 받지 않고 <b>서버에 물어서</b> 받아요. iOS 홈 화면 앱은 로그인 창과 저장소가 달라서예요(허브 설계 5.3절).</p>
+  <div class="bd-kicker">03 · 흐름</div>
+  <h2>어느 탭에서든 "나" → 내 페이지 맨 위에서 로그인이 시작돼요</h2>
+  <p class="bd-lead">로그인은 늘 같은 길(나 단추 → 내 페이지 → 카카오 창 → 돌아오기)을 지나요. 갈래는 서버가 정해요. 링클은 결과를 창 이동으로 받지 않고 <b>서버에 물어서</b> 받아요. iOS 홈 화면 앱은 로그인 창과 저장소가 달라서예요(허브 설계 5.3절).</p>
   <div class="fl">
-    <div class="fl-lane"><div class="fl-name">공통<span>로그인 도중</span></div><div class="fl-row">
-      <div class="fl-n"><i>①</i><b>내 기록</b><span>카카오 로그인</span></div><div class="fl-a">→</div>
-      <div class="fl-n key"><i>②</i><b>기다리기 시트</b><span>2초마다 · 돌아오면 바로 물음</span></div><div class="fl-a">→</div>
-      <div class="fl-n"><i>③</i><b>카카오 창</b><span>auth.naco.im → 카카오</span></div><div class="fl-a">→</div>
-      <div class="fl-n"><i>④</i><b>다 됐어요 한 장</b><span>창을 닫아요</span></div>
+    <div class="fl-lane"><div class="fl-name">들어가는 길<span>세 곳</span></div><div class="fl-row">
+      <div class="fl-n key"><i>①</i><b>"나" 단추</b><span>네 탭 머리 오른쪽</span></div>
+      <div class="fl-n" style="margin-left:12px"><b>홈 "불러오기 ›"</b><span>푼 적 없을 때</span></div>
+      <div class="fl-n" style="margin-left:12px"><b>3일째 "지키기 ›"</b><span>축하 화면</span></div><div class="fl-a">→</div>
+      <div class="fl-n key"><i>②</i><b>내 페이지</b><span>맨 위 로그인 카드</span></div>
     </div></div>
-    <div class="fl-lane"><div class="fl-name">처음 보는 카카오<span>linked</span></div><div class="fl-row">
-      <div class="fl-n"><b>이 기기에 이어요</b><span>기록 그대로</span></div><div class="fl-a">→</div>
-      <div class="fl-n"><i>⑦</i><b>지키는 중이에요</b><span>알림 한 줄</span></div>
+    <div class="fl-lane"><div class="fl-name">로그인 도중<span>공통</span></div><div class="fl-row">
+      <div class="fl-n"><i>③</i><b>기다리기 시트</b><span>2초마다 · 돌아오면 바로</span></div><div class="fl-a">→</div>
+      <div class="fl-n"><i>④</i><b>카카오 창</b><span>auth.naco.im → 카카오</span></div><div class="fl-a">→</div>
+      <div class="fl-n"><i>⑤</i><b>다 됐어요 한 장</b><span>창을 닫아요</span></div>
     </div></div>
-    <div class="fl-lane"><div class="fl-name">다른 기기의 카카오<span>이 기기엔 기록 없음</span></div><div class="fl-row">
-      <div class="fl-n"><b>카카오 쪽으로 갈아 끼움</b><span>묻지 않아요</span></div><div class="fl-a">→</div>
-      <div class="fl-n"><i>⑦</i><b>기록을 불러왔어요</b><span>서버 기록으로 다시 만듦</span></div>
+    <div class="fl-lane"><div class="fl-name">서버가 고른 갈래<span>네 가지</span></div><div class="fl-row">
+      <div class="fl-n"><b>처음 보는 카카오</b><span>이 기기에 이어요</span></div>
+      <div class="fl-n" style="margin-left:12px"><b>이 기기엔 기록 없음</b><span>카카오 쪽 불러오기</span></div>
+      <div class="fl-n key" style="margin-left:12px"><i>⑥</i><b>양쪽 다 기록</b><span>합칠까요?</span></div>
+      <div class="fl-n" style="margin-left:12px"><b>그만둠 · 오류</b><span>그대로</span></div><div class="fl-a">→</div>
+      <div class="fl-n"><i>⑦</i><b>내 페이지 머리</b><span>지키는 중이에요</span></div>
     </div></div>
-    <div class="fl-lane"><div class="fl-name">다른 기기의 카카오<span>양쪽 다 기록 있음</span></div><div class="fl-row">
-      <div class="fl-n key"><i>⑤</i><b>합칠까요?</b><span>이 기기 · 카카오 · 합치면</span></div><div class="fl-a">→</div>
-      <div class="fl-n"><b>합치기</b><span>이 기기 → 카카오</span></div><div class="fl-a">→</div>
-      <div class="fl-n"><i>⑦</i><b>기록을 합쳤어요</b><span>45일 · 18일 연속</span></div>
-      <div class="fl-loop">또는 합치지 않고 보기 → ⑧에서 되돌림</div>
-    </div></div>
-    <div class="fl-lane"><div class="fl-name">그 뒤<span>지키는 중</span></div><div class="fl-row">
+    <div class="fl-lane"><div class="fl-name">그 뒤<span>내 페이지 맨 아래</span></div><div class="fl-row">
       <div class="fl-n"><i>⑧</i><b>이 기기에서 나가기</b><span>로그인 전으로</span></div>
       <div class="fl-n" style="margin-left:12px"><i>⑨</i><b>연결 끊기</b><span>연결 정보만 지움</span></div>
     </div></div>
   </div>
 </section>
 
-<!-- ───── 03 · 들어가는 곳 ───── -->
+<!-- ───── 04 · 들어가는 길 ───── -->
 <section class="bd-chapter" id="s-entry">
-  <div class="bd-kicker">03 · 흐름 ① 들어가는 곳</div>
-  <h2>알려 주기만 하던 카드가 지킬 방법을 함께 줘요</h2>
-  <p class="bd-lead">지금 카드는 "기기를 바꾸면 처음부터"라는 나쁜 소식으로 끝나요. 같은 자리, 같은 크기의 카드에 노란 카카오 단추를 넣어요. 카드 제목이 "기록 지키기"를 말하고, 단추는 카카오 가이드대로 "카카오 로그인"이라고만 써요.</p>
+  <div class="bd-kicker">04 · 흐름 ① 들어가는 길</div>
+  <h2>어느 탭에서든 오른쪽 위 같은 자리에 "나"가 있어요</h2>
+  <p class="bd-lead">홈 머리에는 이미 왼쪽에 연속 칩, 오른쪽에 게임 방법이 있어요. 그 오른쪽 끝에 내 동물 글자 원을 더해요. 다른 탭은 제목 줄 오른쪽 같은 높이에 둬요. 처음 온 사람의 홈에는 "다른 기기에서 하던 기록이 있나요? 불러오기 ›" 한 줄을 더해요.</p>
   <div class="bd-row">
-    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">지금 · 내 기록 아래쪽</h3><div class="bd-frame-wrap"><div class="bd-frame phone"><div class="bd-status"><span>9:41</span><span class="island"></span><span class="bat"></span></div><div class="bd-screen" style="height:800px"><img src="shots/me-bottom.png" alt=""></div></div></div></div>
-    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">시안 · 로그인 전</h3><div class="bd-frame-wrap"><div class="bd-frame phone" id="f-me-login"><div class="bd-status"><span>9:41</span><span class="island"></span><span class="bat"></span></div><div class="bd-screen" style="height:800px"><div class="k-scr"><div class="k-page" style="padding-top:12px">
-  <div class="k-card"><div class="k-ct"><h4>이동 횟수</h4><span>19일</span></div><ol class="k-dist"><li><span>3번</span><span><i style="width:50%">3</i></span></li><li><span>4번</span><span><i style="width:100%">6</i></span></li><li><span>5번</span><span><i style="width:100%">6</i></span></li><li class="me"><span>6번</span><span><i style="width:50%">3</i></span></li><li><span>7번</span><span><i style="width:17%">1</i></span></li><li><span>8번</span><span><i class="z">0</i></span></li><li><span>9번+</span><span><i class="z">0</i></span></li></ol><p style="margin:12px 0 0;font-size:13px;line-height:18px;color:var(--ink-2)">파란 칸이 가장 최근에 푼 날의 이동 횟수예요.</p></div>
-  <div class="k-card k-gap">
-    <div class="k-linkrow"><span class="k-shield"><svg><use href="#i-shield"></use></svg></span><div><div class="t" data-pin="1">기록을 지켜 둘까요?</div><div class="s">지금은 이 브라우저에만 있어요</div></div></div>
-    <p class="k-p" style="margin-top:12px">카카오로 로그인해 두면 브라우저 데이터를 지우거나 휴대폰을 바꿔도 기록이 이어져요. 로그인하지 않아도 지금처럼 다 쓸 수 있어요.</p>
-    <div class="k-namebox"><span>순위표 이름</span><b>느긋한 수달 5031</b></div>
-    <button class="k-kakao" style="margin-top:16px" data-pin="2"><svg class="k-ksym" viewBox="0 0 24 24"><path d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.66 1.75 5 4.4 6.33l-1 3.66c-.09.33.28.6.57.4l4.37-2.9c.38.04.77.06 1.16.06 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5z"></path></svg>카카오 로그인</button>
-    <div class="k-legal" data-pin="3">이름 · 이메일은 받지 않아요 · <u>처리방침</u></div>
-  </div>
-</div><div class="k-tabbar"><i><svg><use href="#i-house"></use></svg>오늘</i><i><svg><use href="#i-trophy"></use></svg>어제의 기록</i><i><svg><use href="#i-puzzle"></use></svg>문제집</i><i><svg><use href="#i-users"></use></svg>친구</i></div></div>
-</div><span class="bd-pin" data-auto="" style="left: 152px; top: 356px;">1</span><span class="bd-pin" data-auto="" style="left: 359px; top: 596px;">2</span><span class="bd-pin" data-auto="" style="left: 184px; top: 669px;">3</span></div></div>
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">지금 · 홈</h3><div class="bd-frame-wrap"><div class="bd-frame phone"><div class="bd-status"><span>9:41</span><span class="island"></span><span class="bat"></span></div><div class="bd-screen" style="height:800px"><img src="shots/home.png" alt=""></div></div></div></div>
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">시안 · 홈</h3><div class="bd-frame-wrap"><div class="bd-frame phone" id="f-home-a"><div class="bd-status"><span>9:41</span><span class="island"></span><span class="bat"></span></div><div class="bd-screen" style="height:800px"><div class="k-scr"><div class="k-page">
+  <div class="k-hhead"><span class="k-schip" data-pin="2"><svg><use href="#i-flame"></use></svg>9</span><span class="k-icon" style="margin-left:auto"><svg><use href="#i-circle-question-mark"></use></svg></span><span class="k-me" data-pin="1">수</span></div>
+  <div class="k-logo-t"><b>Linkle</b><span>매일 위키피디아 탐험하기</span></div>
+  <div class="k-card lift"><div style="display:flex;justify-content:space-between"><span class="k-kicker">오늘의 링클</span><span class="k-kicker k-num" style="font-size:22px">#14</span></div><div class="k-title">11월 26일 목요일</div>
+    <div class="k-route" style="margin-top:16px"><span class="k-slot"><svg><use href="#i-lock"></use></svg>출발 문서</span><svg><use href="#i-arrow-right"></use></svg><span class="k-slot"><svg><use href="#i-lock"></use></svg>목표 문서</span></div>
+    <p style="margin:12px 0 0;text-align:center;font-size:15px;color:var(--ink-2)">지금까지 <b style="color:var(--ink)">61명</b>이 도착했어요</p>
+    <button class="k-cta" style="margin-top:12px">시작</button></div>
+  <div class="k-card k-gap"><div class="k-stk"><span class="f" style="width:56px;height:56px"><svg><use href="#i-flame"></use></svg></span><div><div class="c" style="font-size:22px"><b>9</b>일 연속</div><div class="l">오늘도 이어 갔어요</div></div><span class="k-kicker" style="margin-left:auto;align-self:flex-start;font-size:14px" data-pin="3" data-pin-at="left">내 기록 ›</span></div><div class="k-week in"><span>월<i class="d"><svg><use href="#i-check"></use></svg></i></span><span>화<i class="d"><svg><use href="#i-check"></use></svg></i></span><span>수<i class="d"><svg><use href="#i-check"></use></svg></i></span><span class="t">목<i class="d"><svg><use href="#i-check"></use></svg></i></span><span>금<i></i></span><span>토<i></i></span><span>일<i></i></span></div></div>
+</div><div class="k-tabbar"><i class="on"><svg><use href="#i-house"></use></svg>오늘</i><i><svg><use href="#i-trophy"></use></svg>어제의 기록</i><i><svg><use href="#i-puzzle"></use></svg>문제집</i><i><svg><use href="#i-users"></use></svg>친구</i></div></div>
+</div><span class="bd-pin" data-auto="" style="left: 38px; top: 99px;">2</span><span class="bd-pin" data-auto="" style="left: 339px; top: 101px;">1</span><span class="bd-pin" data-auto="" style="left: 271px; top: 497px;">3</span></div></div>
       <ol class="bd-notes">
-        <li><b>제목이 질문이에요: "기록을 지켜 둘까요?"</b> 해야 하는 일이 아니라 고를 수 있는 일이라는 것을 첫 줄에서 말해요. 바로 아래 "지금은 이 브라우저에만 있어요"가 지금 상태예요.</li>
-        <li><b>단추는 카카오 가이드 그대로예요.</b> 노란 바탕, 말풍선 심볼, "카카오 로그인", 모서리 12. 가이드가 허용하는 문구가 "카카오 로그인"과 "로그인"뿐이라 "기록 지키기"는 제목이 맡아요. 다른 기기에서 지켜 둔 기록을 불러올 때도 같은 단추예요.</li>
-        <li><b>무엇을 받지 않는지를 단추 바로 아래에 써요.</b> 로그인을 망설이는 이유는 대개 "무엇을 가져가나"예요. 처리방침으로 가는 길도 여기에 둬요.</li>
+        <li><b>머리 오른쪽 끝에 "나".</b> 내 이름(느긋한 수달 5031)의 동물 글자가 들어가요. 순위표, 도전장, 같이 달리기에서 나를 가리키는 표시와 같아요. 누르면 내 페이지.</li>
+        <li><b>연속 칩은 그대로 두고, 누르면 내 페이지의 달력으로 가요.</b> 칩은 "오늘 했나"를 보는 곳이고 "나"는 내 것을 모아 둔 곳이에요.</li>
+        <li><b>연속 카드의 "내 기록 ›"도 그대로예요.</b> 들어가는 곳은 내 페이지 하나로 모여요.</li>
       </ol></div>
   </div>
   <div class="bd-row">
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">지금 · 홈, 처음</h3><div class="bd-frame-wrap"><div class="bd-frame phone"><div class="bd-status"><span>9:41</span><span class="island"></span><span class="bat"></span></div><div class="bd-screen" style="height:800px"><img src="shots/home-new.png" alt=""></div></div></div></div>
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">시안 · 홈, 처음</h3><div class="bd-frame-wrap"><div class="bd-frame phone" id="f-home-new-a"><div class="bd-status"><span>9:41</span><span class="island"></span><span class="bat"></span></div><div class="bd-screen" style="height:800px"><div class="k-scr"><div class="k-page">
+  <div class="k-hhead"><span class="k-icon" style="margin-left:auto"><svg><use href="#i-circle-question-mark"></use></svg></span><span class="k-me" data-pin="1">수</span></div>
+  <div class="k-logo-t"><b>Linkle</b><span>매일 위키피디아 탐험하기</span></div>
+  <div class="k-card lift"><div style="display:flex;justify-content:space-between"><span class="k-kicker">오늘의 링클</span><span class="k-kicker k-num" style="font-size:22px">#14</span></div><div class="k-title">11월 26일 목요일</div>
+    <div class="k-route" style="margin-top:16px"><span class="k-slot"><svg><use href="#i-lock"></use></svg>출발 문서</span><svg><use href="#i-arrow-right"></use></svg><span class="k-slot"><svg><use href="#i-lock"></use></svg>목표 문서</span></div>
+    <p style="margin:12px 0 0;text-align:center;font-size:15px;color:var(--ink-2)">지금까지 <b style="color:var(--ink)">61명</b>이 도착했어요</p>
+    <button class="k-cta" style="margin-top:12px">시작</button></div>
+  <div class="k-card k-gap" style="padding:8px 20px"><ul class="k-rows">
+    <li class="k-row" style="min-height:60px"><span class="k-badge"><svg><use href="#i-mouse-pointer-click"></use></svg></span><div class="k-row-m"><div class="k-row-t">문서 속 링크만 눌러 이동해요</div><div class="k-row-s">파란 글자가 다음 문서로 가는 길이에요</div></div></li>
+    <li class="k-row" style="min-height:60px"><span class="k-badge fill"><svg><use href="#i-flag"></use></svg></span><div class="k-row-m"><div class="k-row-t">목표 문서에 도착하면 끝나요</div><div class="k-row-s">이동 횟수와 시간이 기록돼요</div></div></li>
+  </ul></div>
+  <p style="margin:12px 0 0;text-align:center;font-size:14px;line-height:20px;color:var(--ink-2)" data-pin="2">다른 기기에서 하던 기록이 있나요? <b style="color:var(--primary);font-weight:600">불러오기 ›</b></p>
+</div><div class="k-tabbar"><i class="on"><svg><use href="#i-house"></use></svg>오늘</i><i><svg><use href="#i-trophy"></use></svg>어제의 기록</i><i><svg><use href="#i-puzzle"></use></svg>문제집</i><i><svg><use href="#i-users"></use></svg>친구</i></div></div>
+</div><span class="bd-pin" data-auto="" style="left: 339px; top: 101px;">1</span><span class="bd-pin" data-auto="" style="left: 184px; top: 661px;">2</span></div></div>
+      <ol class="bd-notes">
+        <li><b>푼 적이 없어도 "나"가 있어요.</b> 지금은 이 사람에게 내 기록으로 가는 길이 하나도 없어요.</li>
+        <li><b>게임 방법 아래에 "불러오기 ›" 한 줄.</b> 새 휴대폰을 막 연 사람에게만 보여요(<code>played === 0</code>이고 로그인하지 않았을 때). 누르면 내 페이지의 불러오기 카드로 가요. 게임 방법은 세 줄에서 두 줄로 줄였어요.</li>
+      </ol></div>
+  </div>
+  <div class="bd-row">
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">다른 탭 · 친구</h3><div class="bd-frame-wrap"><div class="bd-frame phone" id="f-friends-me"><div class="bd-status"><span>9:41</span><span class="island"></span><span class="bat"></span></div><div class="bd-screen" style="height:800px"><div class="k-scr"><div class="k-page">
+  <div class="k-head withme"><div class="k-h1">친구</div><span class="k-me" data-pin="1">수</span><div class="k-desc">아는 사람끼리 겨뤄요. 순위는 그 판 안에만 있어요.</div></div>
+  <div class="k-card">
+    <div style="display:flex;align-items:center;gap:12px"><span class="k-badge fill"><svg><use href="#i-users"></use></svg></span><div class="k-row-m"><div class="k-row-t">같이 달리기</div><div class="k-row-s">2~8명이 같은 문제로 동시에 출발해요</div></div></div>
+    <div style="margin-top:16px"><button class="k-cta">방 만들기</button></div>
+    <div class="k-tbrow" style="margin-bottom:-12px"><span class="k-tb">코드로 들어가기</span><span class="k-tb"><svg><use href="#i-scan-qr-code"></use></svg>QR 찍기</span></div>
+  </div>
+  <div class="k-card rows k-gap" style="padding-top:16px">
+    <div class="k-ct" style="margin-bottom:0"><h4>도전장</h4><span class="k-link"><svg><use href="#i-send"></use></svg>보내기</span></div>
+    <ul class="k-rows">
+      <li class="k-row"><span class="k-ava lg">펭</span><div class="k-row-m"><div class="k-row-t">펭귄님의 도전장<span class="k-new">새로</span></div><div class="k-row-s">링클 #28 · 6번 02:12</div></div><span class="k-row-r">도전하기</span></li>
+      <li class="k-row"><span class="k-ava lg">여</span><div class="k-row-m"><div class="k-row-t"><span>여우님이 내 기록을 넘었어요</span></div><div class="k-row-s">링클 #27 · 01:48, 나는 02:05</div></div><span class="k-row-r">되받기</span></li>
+      <li class="k-row"><span class="k-ava lg me">수</span><div class="k-row-m"><div class="k-row-t">내 도전장 · 12월 2일 문제</div><div class="k-row-s">3명 도전, 아직 아무도 못 넘었어요</div></div><span class="k-row-r"><svg><use href="#i-chevron-right"></use></svg></span></li>
+    </ul>
+  </div>
+  <div class="k-card rows k-gap" style="padding-top:16px">
+    <div class="k-ct" style="margin-bottom:0"><h4>내가 낸 문제</h4><span class="k-link"><svg><use href="#i-plus"></use></svg>새로 내기</span></div>
+    <ul class="k-rows">
+      <li class="k-row"><span class="k-badge">#33</span><div class="k-row-m"><div class="k-row-t">떡볶이 → 인공위성</div><div class="k-row-s">친구 6명 중 4명 도착, 나보다 짧게 1명</div></div><span class="k-row-r">올리기</span></li>
+      <li class="k-row"><span class="k-badge">#32</span><div class="k-row-m"><div class="k-row-t">고양이 → 조선</div><div class="k-row-s">직접 풀어야 보낼 수 있어요</div></div><span class="k-row-r">풀기</span></li>
+    </ul>
+  </div>
+</div><div class="k-tabbar"><i><svg><use href="#i-house"></use></svg>오늘</i><i><svg><use href="#i-trophy"></use></svg>어제의 기록</i><i><svg><use href="#i-puzzle"></use></svg>문제집</i><i class="on"><svg><use href="#i-users"></use></svg>친구</i></div></div>
+
+</div><span class="bd-pin" data-auto="" style="left: 339px; top: 109px;">1</span></div></div>
+      <ol class="bd-notes">
+        <li><b>제목 줄 오른쪽, 홈과 같은 크기.</b> 어제의 기록과 문제집도 같은 자리예요. 탭을 옮겨도 "나"는 움직이지 않아요.</li>
+      </ol></div>
     <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">연속 3일째 · 축하 화면에 한 번</h3><div class="bd-frame-wrap"><div class="bd-frame phone" id="f-cel-nudge"><div class="bd-status"><span>9:41</span><span class="island"></span><span class="bat"></span></div><div class="bd-screen" style="height:800px"><div class="k-cel">
   <div class="k-cel-ring"><svg><use href="#i-flame"></use></svg></div>
   <div class="k-cel-n">3</div>
@@ -810,27 +952,68 @@ body { margin: 0; background: var(--bd-paper); color: var(--bd-ink); font-family
 </div>
 </div><span class="bd-pin" data-auto="" style="left: 184px; top: 639px;">1</span></div></div>
       <ol class="bd-notes">
-        <li><b>3일째 축하 화면의 이번 주 칸 아래에 한 줄을 넣어요.</b> 연속 일수가 늘면 도착 화면보다 이 축하 화면이 먼저 떠요(<code>Arrival.tsx</code>의 <code>StreakCelebration</code>). 지킬 기록이 생겼다고 느끼는 순간이에요. "지키기"는 카카오 창을 바로 열지 않고 내 기록으로 가요. 노란 단추는 한 곳에만 둬요. 닫든 안 닫든 이 한 번뿐이고(<code>linkle:nudge:v1</code>), 로그인한 사람에게는 처음부터 없어요.</li>
+        <li><b>3일째 축하 화면의 이번 주 칸 아래에 한 줄을 넣어요.</b> "지키기 ›"는 내 페이지 맨 위 카드로 가요. 연속 일수가 늘면 도착 화면보다 이 축하 화면이 먼저 떠요(<code>Arrival.tsx</code>의 <code>StreakCelebration</code>). 지킬 기록이 생겼다고 느끼는 순간이에요. 노란 단추는 한 곳에만 둬요. 닫든 안 닫든 이 한 번뿐이고(<code>linkle:nudge:v1</code>), 로그인한 사람에게는 처음부터 없어요.</li>
+      </ol></div>
+  </div>
+</section>
+
+<!-- ───── 05 · 내 페이지 ───── -->
+<section class="bd-chapter" id="s-me">
+  <div class="bd-kicker">05 · 흐름 ② 내 페이지</div>
+  <h2>내 기록이 "내 페이지"가 되고, 맨 위에서 나를 말해요</h2>
+  <p class="bd-lead">지금 내 기록은 "내 기록"이라는 제목 아래 연속 카드로 시작하고, 이 기기 이야기는 맨 아래에 있어요. 시안은 맨 위에 <b>내 이름과 지금 상태</b>(이 기기에만 있어요 / 카카오로 지키는 중이에요)를 두고, 그 바로 아래에 로그인 카드를 둬요. 기록은 그 아래로 이어지고, 맨 아래에는 카카오 연결과 링클 목록을 둬요.</p>
+  <div class="bd-row">
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">지금 · 내 기록 위쪽</h3><div class="bd-frame-wrap"><div class="bd-frame phone"><div class="bd-status"><span>9:41</span><span class="island"></span><span class="bat"></span></div><div class="bd-screen" style="height:800px"><img src="shots/me.png" alt=""></div></div></div></div>
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">시안 · 내 페이지, 로그인 전</h3><div class="bd-frame-wrap"><div class="bd-frame phone" id="f-me-top"><div class="bd-status"><span>9:41</span><span class="island"></span><span class="bat"></span></div><div class="bd-screen" style="height:800px"><div class="k-scr"><div class="k-page">
+  <div class="k-back"><svg><use href="#i-chevron-left"></use></svg>뒤로</div>
+  <div class="k-id"><span class="k-ava">수</span><div><div class="n" data-pin="1">느긋한 수달 5031</div><div class="s"><svg><use href="#i-smartphone"></use></svg>기록이 이 기기에만 있어요</div></div><span class="r" data-pin="3"><svg><use href="#i-refresh-cw"></use></svg>이름</span></div>
+  <div class="k-card lift"><div class="k-cardt" data-pin="2" data-pin-at="right" data-pin-dx="6" data-pin-dy="-6" style="display:inline-block">기록을 지켜 둘까요?</div>
+    <p class="k-p">카카오로 로그인해 두면 휴대폰을 바꾸거나 브라우저 데이터를 지워도 19일의 기록이 이어져요.</p>
+    <button class="k-kakao" style="margin-top:16px"><svg class="k-ksym" viewBox="0 0 24 24"><path d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.66 1.75 5 4.4 6.33l-1 3.66c-.09.33.28.6.57.4l4.37-2.9c.38.04.77.06 1.16.06 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5z"></path></svg>카카오 로그인</button>
+    <div class="k-legal">로그인하지 않아도 다 쓸 수 있어요 · <u>처리방침</u></div></div>
+  <div class="k-gap"></div><div class="k-card lift"><div class="k-stk"><span class="f"><svg><use href="#i-flame"></use></svg></span><div><div class="c"><b>9</b>일 연속</div><div class="l">오늘도 이어 갔어요</div></div></div>
+    <div class="k-calh">2026년 11월<span><svg><use href="#i-chevron-left"></use></svg><svg><use href="#i-chevron-right"></use></svg></span></div><div class="k-cal"><i>일</i><i>월</i><i>화</i><i>수</i><i>목</i><i>금</i><i>토</i><b class=""><em>1</em></b><b class="d jr"><em>2</em></b><b class="d jl"><em>3</em></b><b class=""><em>4</em></b><b class="d jr"><em>5</em></b><b class="d jl"><em>6</em></b><b class=""><em>7</em></b><b class=""><em>8</em></b><b class="d jr"><em>9</em></b><b class="d jl jr"><em>10</em></b><b class="d jl"><em>11</em></b><b class=""><em>12</em></b><b class="d jr"><em>13</em></b><b class="d jl"><em>14</em></b><b class=""><em>15</em></b><b class="d"><em>16</em></b><b class=""><em>17</em></b><b class="d jr"><em>18</em></b><b class="d jl jr"><em>19</em></b><b class="d jl jr"><em>20</em></b><b class="d jl"><em>21</em></b><b class="d jr"><em>22</em></b><b class="d jl jr"><em>23</em></b><b class="d jl jr"><em>24</em></b><b class="d jl jr"><em>25</em></b><b class="d jl"><em>26</em></b><b class="f"><em>27</em></b><b class="f"><em>28</em></b><b class="f"><em>29</em></b><b class="f"><em>30</em></b></div></div>
+</div><div class="k-tabbar"><i><svg><use href="#i-house"></use></svg>오늘</i><i><svg><use href="#i-trophy"></use></svg>어제의 기록</i><i><svg><use href="#i-puzzle"></use></svg>문제집</i><i><svg><use href="#i-users"></use></svg>친구</i></div></div>
+</div><span class="bd-pin" data-auto="" style="left: 162px; top: 73px;">1</span><span class="bd-pin" data-auto="" style="left: 327px; top: 77px;">3</span><span class="bd-pin" data-auto="" style="left: 190px; top: 193px;">2</span></div></div>
+      <ol class="bd-notes">
+        <li><b>이름이 제목이에요.</b> "내 기록"이라는 글자 대신 내 동물 원과 이름을 크게 둬요. 바로 아래 한 줄이 지금 상태예요: "기록이 이 기기에만 있어요".</li>
+        <li><b>로그인 카드가 맨 위로 왔어요.</b> 상태를 말한 바로 다음 줄에서 어떻게 지킬 수 있는지 말해요. 카카오 가이드대로 단추 문구는 "카카오 로그인", 제목이 "기록을 지켜 둘까요?"예요. 로그인 안 해도 다 쓸 수 있다는 말을 단추 아래에 둬요.</li>
+        <li><b>이름 바꾸기가 여기에도 생겨요.</b> 지금은 같이 달리기 대기실에서만 바꿀 수 있어요. 같은 일(<code>rerollSalt</code>)을 내 페이지에서도 해요.</li>
+      </ol></div>
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">시안 · 내 페이지, 처음</h3><div class="bd-frame-wrap"><div class="bd-frame phone" id="f-me-new"><div class="bd-status"><span>9:41</span><span class="island"></span><span class="bat"></span></div><div class="bd-screen" style="height:800px"><div class="k-scr"><div class="k-page">
+  <div class="k-back"><svg><use href="#i-chevron-left"></use></svg>뒤로</div>
+  <div class="k-id"><span class="k-ava">수</span><div><div class="n">느긋한 수달 5031</div><div class="s">아직 푼 문제가 없어요</div></div><span class="r"><svg><use href="#i-refresh-cw"></use></svg>이름</span></div>
+  <div class="k-card lift"><div class="k-cardt" data-pin="1" data-pin-at="right" style="display:inline-block">다른 기기에서 하던 기록이 있나요?</div>
+    <p class="k-p">카카오로 지켜 둔 기록이 있으면 로그인해서 불러와요. 달력과 연속 기록이 그대로 돌아와요.</p>
+    <button class="k-kakao" style="margin-top:16px"><svg class="k-ksym" viewBox="0 0 24 24"><path d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.66 1.75 5 4.4 6.33l-1 3.66c-.09.33.28.6.57.4l4.37-2.9c.38.04.77.06 1.16.06 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5z"></path></svg>카카오 로그인</button>
+    <div class="k-legal">이름 · 이메일은 받지 않아요 · <u>처리방침</u></div></div>
+  <div class="k-card k-gap"><div class="k-stk"><span class="f" style="background:#f1f4f8"><svg style="color:#9aa4b0"><use href="#i-flame"></use></svg></span><div><div class="c" style="font-size:18px;line-height:26px;display:inline-block" data-pin="2" data-pin-at="right" data-pin-dy="-8">처음이라면</div><div class="l">오늘의 링클을 풀면 연속 기록이 여기에 쌓여요.</div></div></div>
+    <button class="k-sec" style="margin-top:16px">오늘의 링클 풀기</button></div>
+</div><div class="k-tabbar"><i><svg><use href="#i-house"></use></svg>오늘</i><i><svg><use href="#i-trophy"></use></svg>어제의 기록</i><i><svg><use href="#i-puzzle"></use></svg>문제집</i><i><svg><use href="#i-users"></use></svg>친구</i></div></div>
+</div><span class="bd-pin" data-auto="" style="left: 280px; top: 205px;">1</span><span class="bd-pin" data-auto="" style="left: 207px; top: 423px;">2</span></div></div>
+      <ol class="bd-notes">
+        <li><b>푼 적이 없으면 카드가 "불러오기"로 말해요.</b> "다른 기기에서 하던 기록이 있나요?" 단추는 같은 카카오 로그인이에요. 지킬 기록이 없는 사람에게 "지켜 둘까요"는 맞지 않아요.</li>
+        <li><b>처음이라면 오늘의 링클로.</b> 지금의 빈 상태 카드를 그대로 두되, 주 단추는 카카오 단추와 겹치지 않게 두 번째 단추 모양으로 낮췄어요.</li>
       </ol></div>
   </div>
 </section>
 
 <!-- ───── 04 · 로그인 도중 ───── -->
 <section class="bd-chapter" id="s-wait">
-  <div class="bd-kicker">04 · 흐름 ②③④ 로그인 도중</div>
+  <div class="bd-kicker">06 · 흐름 ③④⑤ 로그인 도중</div>
   <h2>로그인은 새 창에서, 결과는 링클이 알아서 받아 와요</h2>
-  <p class="bd-lead">카카오 단추를 누르면 새 창이 열리고, 링클에는 기다리는 시트가 떠요. 로그인이 끝나면 그 창은 "다 됐어요" 한 장만 보이고, 링클은 서버에 물어 결과를 받아요. iOS 홈 화면 앱에서 카카오 창이 따로 열려도, 사람이 할 일은 창을 닫고 돌아오는 것뿐이에요.</p>
+  <p class="bd-lead">내 페이지의 카카오 단추를 누르면 새 창이 열리고, 링클에는 기다리는 시트가 떠요. 로그인이 끝나면 그 창은 "다 됐어요" 한 장만 보이고, 링클은 서버에 물어 결과를 받아요. iOS 홈 화면 앱에서 카카오 창이 따로 열려도, 사람이 할 일은 창을 닫고 돌아오는 것뿐이에요.</p>
   <div class="bd-row">
     <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">링클 · 기다리기 시트</h3><div class="bd-frame-wrap"><div class="bd-frame phone" id="f-wait"><div class="bd-status"><span>9:41</span><span class="island"></span><span class="bat"></span></div><div class="bd-screen" style="height:800px"><!-- 핀 검사 경고(f-wait 1 · 3)는 시트 뒤에 가려진 내 기록 화면의 글자를 세서 나와요. 보이는 그림에서는 핀이 아무것도 덮지 않아요(check/chapter-04 확인). -->
-<div class="k-scr"><div class="k-page" style="padding-top:12px">
-  <div class="k-card"><div class="k-ct"><h4>이동 횟수</h4><span>19일</span></div><ol class="k-dist"><li><span>3번</span><span><i style="width:50%">3</i></span></li><li><span>4번</span><span><i style="width:100%">6</i></span></li><li><span>5번</span><span><i style="width:100%">6</i></span></li><li class="me"><span>6번</span><span><i style="width:50%">3</i></span></li><li><span>7번</span><span><i style="width:17%">1</i></span></li><li><span>8번</span><span><i class="z">0</i></span></li><li><span>9번+</span><span><i class="z">0</i></span></li></ol><p style="margin:12px 0 0;font-size:13px;line-height:18px;color:var(--ink-2)">파란 칸이 가장 최근에 푼 날의 이동 횟수예요.</p></div>
-  <div class="k-card k-gap">
-    <div class="k-linkrow"><span class="k-shield"><svg><use href="#i-shield"></use></svg></span><div><div class="t">기록을 지켜 둘까요?</div><div class="s">지금은 이 브라우저에만 있어요</div></div></div>
-    <p class="k-p" style="margin-top:12px">카카오로 로그인해 두면 브라우저 데이터를 지우거나 휴대폰을 바꿔도 기록이 이어져요. 로그인하지 않아도 지금처럼 다 쓸 수 있어요.</p>
-    <div class="k-namebox"><span>순위표 이름</span><b>느긋한 수달 5031</b></div>
+<div class="k-scr"><div class="k-page">
+  <div class="k-back"><svg><use href="#i-chevron-left"></use></svg>뒤로</div>
+  <div class="k-id"><span class="k-ava">수</span><div><div class="n">느긋한 수달 5031</div><div class="s"><svg><use href="#i-smartphone"></use></svg>기록이 이 기기에만 있어요</div></div><span class="r"><svg><use href="#i-refresh-cw"></use></svg>이름</span></div>
+  <div class="k-card lift"><div class="k-cardt" style="display:inline-block">기록을 지켜 둘까요?</div>
+    <p class="k-p">카카오로 로그인해 두면 휴대폰을 바꾸거나 브라우저 데이터를 지워도 19일의 기록이 이어져요.</p>
     <button class="k-kakao" style="margin-top:16px"><svg class="k-ksym" viewBox="0 0 24 24"><path d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.66 1.75 5 4.4 6.33l-1 3.66c-.09.33.28.6.57.4l4.37-2.9c.38.04.77.06 1.16.06 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5z"></path></svg>카카오 로그인</button>
-    <div class="k-legal">이름 · 이메일은 받지 않아요 · <u>처리방침</u></div>
-  </div>
+    <div class="k-legal">로그인하지 않아도 다 쓸 수 있어요 · <u>처리방침</u></div></div>
+  <div class="k-gap"></div><div class="k-card lift"><div class="k-stk"><span class="f"><svg><use href="#i-flame"></use></svg></span><div><div class="c"><b>9</b>일 연속</div><div class="l">오늘도 이어 갔어요</div></div></div>
+    <div class="k-calh">2026년 11월<span><svg><use href="#i-chevron-left"></use></svg><svg><use href="#i-chevron-right"></use></svg></span></div><div class="k-cal"><i>일</i><i>월</i><i>화</i><i>수</i><i>목</i><i>금</i><i>토</i><b class=""><em>1</em></b><b class="d jr"><em>2</em></b><b class="d jl"><em>3</em></b><b class=""><em>4</em></b><b class="d jr"><em>5</em></b><b class="d jl"><em>6</em></b><b class=""><em>7</em></b><b class=""><em>8</em></b><b class="d jr"><em>9</em></b><b class="d jl jr"><em>10</em></b><b class="d jl"><em>11</em></b><b class=""><em>12</em></b><b class="d jr"><em>13</em></b><b class="d jl"><em>14</em></b><b class=""><em>15</em></b><b class="d"><em>16</em></b><b class=""><em>17</em></b><b class="d jr"><em>18</em></b><b class="d jl jr"><em>19</em></b><b class="d jl jr"><em>20</em></b><b class="d jl"><em>21</em></b><b class="d jr"><em>22</em></b><b class="d jl jr"><em>23</em></b><b class="d jl jr"><em>24</em></b><b class="d jl jr"><em>25</em></b><b class="d jl"><em>26</em></b><b class="f"><em>27</em></b><b class="f"><em>28</em></b><b class="f"><em>29</em></b><b class="f"><em>30</em></b></div></div>
 </div><div class="k-tabbar"><i><svg><use href="#i-house"></use></svg>오늘</i><i><svg><use href="#i-trophy"></use></svg>어제의 기록</i><i><svg><use href="#i-puzzle"></use></svg>문제집</i><i><svg><use href="#i-users"></use></svg>친구</i></div></div>
 <div class="k-scrim"></div>
 <div class="k-sheet"><div class="k-grab"></div>
@@ -866,20 +1049,20 @@ body { margin: 0; background: var(--bd-paper); color: var(--bd-ink); font-family
 
 <!-- ───── 05 · 기록이 두 개 ───── -->
 <section class="bd-chapter" id="s-merge">
-  <div class="bd-kicker">05 · 흐름 ⑤ 기록이 두 개</div>
+  <div class="bd-kicker">07 · 흐름 ⑥ 기록이 두 개</div>
   <h2>합치기 전에 합친 뒤의 숫자를 먼저 보여 줘요</h2>
   <p class="bd-lead">노트북(이 기기)에서 19일, 휴대폰(카카오)에서 31일을 풀었어요. 따로 보면 노트북은 9일 연속, 휴대폰은 끊겼어요. 합치면 두 기기에서 푼 날이 이어져 18일 연속이 돼요. 이 숫자를 보여 주고 물어요. 합친 기록은 다시 나눌 수 없어서, 고르기 전에 무엇이 생기는지 알아야 해요.</p>
   <div class="bd-row">
     <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">시안 · 합칠까요</h3><div class="bd-frame-wrap"><div class="bd-frame phone" id="f-merge"><div class="bd-status"><span>9:41</span><span class="island"></span><span class="bat"></span></div><div class="bd-screen" style="height:860px"><!-- 핀 검사 경고(f-merge 1)는 시트 뒤에 가려진 화면의 글자를 세서 나와요. 보이는 그림에서는 닿지 않아요(check/chapter-05 확인). -->
-<div class="k-scr"><div class="k-page" style="padding-top:12px">
-  <div class="k-card"><div class="k-ct"><h4>이동 횟수</h4><span>19일</span></div><ol class="k-dist"><li><span>3번</span><span><i style="width:50%">3</i></span></li><li><span>4번</span><span><i style="width:100%">6</i></span></li><li><span>5번</span><span><i style="width:100%">6</i></span></li><li class="me"><span>6번</span><span><i style="width:50%">3</i></span></li><li><span>7번</span><span><i style="width:17%">1</i></span></li><li><span>8번</span><span><i class="z">0</i></span></li><li><span>9번+</span><span><i class="z">0</i></span></li></ol><p style="margin:12px 0 0;font-size:13px;line-height:18px;color:var(--ink-2)">파란 칸이 가장 최근에 푼 날의 이동 횟수예요.</p></div>
-  <div class="k-card k-gap">
-    <div class="k-linkrow"><span class="k-shield"><svg><use href="#i-shield"></use></svg></span><div><div class="t">기록을 지켜 둘까요?</div><div class="s">지금은 이 브라우저에만 있어요</div></div></div>
-    <p class="k-p" style="margin-top:12px">카카오로 로그인해 두면 브라우저 데이터를 지우거나 휴대폰을 바꿔도 기록이 이어져요. 로그인하지 않아도 지금처럼 다 쓸 수 있어요.</p>
-    <div class="k-namebox"><span>순위표 이름</span><b>느긋한 수달 5031</b></div>
+<div class="k-scr"><div class="k-page">
+  <div class="k-back"><svg><use href="#i-chevron-left"></use></svg>뒤로</div>
+  <div class="k-id"><span class="k-ava">수</span><div><div class="n">느긋한 수달 5031</div><div class="s"><svg><use href="#i-smartphone"></use></svg>기록이 이 기기에만 있어요</div></div><span class="r"><svg><use href="#i-refresh-cw"></use></svg>이름</span></div>
+  <div class="k-card lift"><div class="k-cardt" style="display:inline-block">기록을 지켜 둘까요?</div>
+    <p class="k-p">카카오로 로그인해 두면 휴대폰을 바꾸거나 브라우저 데이터를 지워도 19일의 기록이 이어져요.</p>
     <button class="k-kakao" style="margin-top:16px"><svg class="k-ksym" viewBox="0 0 24 24"><path d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.66 1.75 5 4.4 6.33l-1 3.66c-.09.33.28.6.57.4l4.37-2.9c.38.04.77.06 1.16.06 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5z"></path></svg>카카오 로그인</button>
-    <div class="k-legal">이름 · 이메일은 받지 않아요 · <u>처리방침</u></div>
-  </div>
+    <div class="k-legal">로그인하지 않아도 다 쓸 수 있어요 · <u>처리방침</u></div></div>
+  <div class="k-gap"></div><div class="k-card lift"><div class="k-stk"><span class="f"><svg><use href="#i-flame"></use></svg></span><div><div class="c"><b>9</b>일 연속</div><div class="l">오늘도 이어 갔어요</div></div></div>
+    <div class="k-calh">2026년 11월<span><svg><use href="#i-chevron-left"></use></svg><svg><use href="#i-chevron-right"></use></svg></span></div><div class="k-cal"><i>일</i><i>월</i><i>화</i><i>수</i><i>목</i><i>금</i><i>토</i><b class=""><em>1</em></b><b class="d jr"><em>2</em></b><b class="d jl"><em>3</em></b><b class=""><em>4</em></b><b class="d jr"><em>5</em></b><b class="d jl"><em>6</em></b><b class=""><em>7</em></b><b class=""><em>8</em></b><b class="d jr"><em>9</em></b><b class="d jl jr"><em>10</em></b><b class="d jl"><em>11</em></b><b class=""><em>12</em></b><b class="d jr"><em>13</em></b><b class="d jl"><em>14</em></b><b class=""><em>15</em></b><b class="d"><em>16</em></b><b class=""><em>17</em></b><b class="d jr"><em>18</em></b><b class="d jl jr"><em>19</em></b><b class="d jl jr"><em>20</em></b><b class="d jl"><em>21</em></b><b class="d jr"><em>22</em></b><b class="d jl jr"><em>23</em></b><b class="d jl jr"><em>24</em></b><b class="d jl jr"><em>25</em></b><b class="d jl"><em>26</em></b><b class="f"><em>27</em></b><b class="f"><em>28</em></b><b class="f"><em>29</em></b><b class="f"><em>30</em></b></div></div>
 </div><div class="k-tabbar"><i><svg><use href="#i-house"></use></svg>오늘</i><i><svg><use href="#i-trophy"></use></svg>어제의 기록</i><i><svg><use href="#i-puzzle"></use></svg>문제집</i><i><svg><use href="#i-users"></use></svg>친구</i></div></div>
 <div class="k-scrim"></div>
 <div class="k-sheet"><div class="k-grab"></div>
@@ -910,58 +1093,61 @@ body { margin: 0; background: var(--bd-paper); color: var(--bd-ink); font-family
   </div>
 </section>
 
-<!-- ───── 06 · 끝난 뒤 ───── -->
+<!-- ───── 08 · 끝난 뒤 ───── -->
 <section class="bd-chapter" id="s-after">
-  <div class="bd-kicker">06 · 흐름 ⑦ 끝난 뒤</div>
-  <h2>로그인 카드는 "지키는 중이에요" 카드로 바뀌어요</h2>
-  <p class="bd-lead">결과는 화면 위 알림 한 줄로 말하고, 카드가 바뀐 상태를 계속 보여 줘요. 숫자 칸과 이동 횟수는 합친 기록으로 다시 그려져요. 끝난 뒤의 할 일(나가기, 끊기)은 카드 아래 회색 글자 단추로 작게 둬요.</p>
+  <div class="bd-kicker">08 · 흐름 ⑦ 끝난 뒤</div>
+  <h2>로그인 카드는 사라지고, 머리가 "카카오로 지키는 중이에요"라고 말해요</h2>
+  <p class="bd-lead">결과는 아래쪽 알림 한 줄로 말하고, 상태는 내 페이지 머리에 계속 남아요. 지키는 중에는 로그인 카드가 없어지고 연속 카드가 맨 위로 올라와요. 나가기와 끊기는 맨 아래 "카카오 연결" 목록에 있어요.</p>
   <div class="bd-row">
-    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">합친 뒤</h3><div class="bd-frame-wrap"><div class="bd-frame phone" id="f-linked"><div class="bd-status"><span>9:41</span><span class="island"></span><span class="bat"></span></div><div class="bd-screen" style="height:800px"><div class="k-scr"><div class="k-page" style="padding-top:12px">
-  <dl class="k-tiles two"><div class="k-tile"><dt>가장 적은 이동</dt><dd>3<small>번</small></dd></div><div class="k-tile"><dt>가장 빠른 도착</dt><dd>00:58</dd></div></dl>
-  <div class="k-card k-gap"><div class="k-ct"><h4>이동 횟수</h4><span>45일</span></div><ol class="k-dist"><li><span>3번</span><span><i style="width:50%">7</i></span></li><li><span>4번</span><span><i style="width:100%">14</i></span></li><li><span>5번</span><span><i style="width:93%">13</i></span></li><li class="me"><span>6번</span><span><i style="width:50%">7</i></span></li><li><span>7번</span><span><i style="width:21%">3</i></span></li><li><span>8번</span><span><i style="width:10%">1</i></span></li><li><span>9번+</span><span><i class="z">0</i></span></li></ol><p style="margin:12px 0 0;font-size:13px;line-height:18px;color:var(--ink-2)">파란 칸이 가장 최근에 푼 날의 이동 횟수예요.</p></div>
-  <div class="k-card k-gap">
-    <div class="k-linkrow"><span class="k-shield on"><svg><use href="#i-shield-check"></use></svg></span><div><div class="t" data-pin="2">카카오로 지키는 중이에요</div><div class="s"><span class="k-kdot"><svg class="k-ksym" viewBox="0 0 24 24"><path d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.66 1.75 5 4.4 6.33l-1 3.66c-.09.33.28.6.57.4l4.37-2.9c.38.04.77.06 1.16.06 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5z"></path></svg></span>11월 26일부터</div></div></div>
-    <p class="k-p" style="margin-top:12px">다른 기기에서도 카카오로 로그인하면 이 기록이 이어져요.</p>
-    <div class="k-namebox"><span>순위표 이름</span><b>파란 수달 4821</b></div>
-    <div class="k-tbline" data-pin="3"><span class="k-tb quiet">이 기기에서 나가기</span><span class="k-tb quiet">연결 끊기</span></div>
-  </div>
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">합친 뒤</h3><div class="bd-frame-wrap"><div class="bd-frame phone" id="f-me-merged"><div class="bd-status"><span>9:41</span><span class="island"></span><span class="bat"></span></div><div class="bd-screen" style="height:800px"><div class="k-scr"><div class="k-page">
+  <div class="k-back"><svg><use href="#i-chevron-left"></use></svg>뒤로</div>
+  <div class="k-id"><span class="k-ava">수</span><div><div class="n">파란 수달 4821</div><div class="s on" data-pin="2"><span class="k-kdot"><svg class="k-ksym" viewBox="0 0 24 24"><path d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.66 1.75 5 4.4 6.33l-1 3.66c-.09.33.28.6.57.4l4.37-2.9c.38.04.77.06 1.16.06 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5z"></path></svg></span>카카오로 지키는 중이에요</div></div><span class="r"><svg><use href="#i-refresh-cw"></use></svg>이름</span></div>
+  <div class="k-card lift"><div class="k-stk"><span class="f"><svg><use href="#i-flame"></use></svg></span><div><div class="c"><b>18</b>일 연속</div><div class="l">오늘도 이어 갔어요</div></div></div>
+    <div class="k-calh">2026년 11월<span><svg><use href="#i-chevron-left"></use></svg><svg><use href="#i-chevron-right"></use></svg></span></div><div class="k-cal"><i>일</i><i>월</i><i>화</i><i>수</i><i>목</i><i>금</i><i>토</i><b class=""><em>1</em></b><b class="d jr"><em>2</em></b><b class="d jl"><em>3</em></b><b class=""><em>4</em></b><b class="d jr"><em>5</em></b><b class="d jl"><em>6</em></b><b class=""><em>7</em></b><b class=""><em>8</em></b><b class="d jr"><em>9</em></b><b class="d jl jr"><em>10</em></b><b class="d jl jr"><em>11</em></b><b class="d jl jr"><em>12</em></b><b class="d jl jr"><em>13</em></b><b class="d jl"><em>14</em></b><b class="d jr"><em>15</em></b><b class="d jl jr"><em>16</em></b><b class="d jl jr"><em>17</em></b><b class="d jl jr"><em>18</em></b><b class="d jl jr"><em>19</em></b><b class="d jl jr"><em>20</em></b><b class="d jl"><em>21</em></b><b class="d jr"><em>22</em></b><b class="d jl jr"><em>23</em></b><b class="d jl jr"><em>24</em></b><b class="d jl jr"><em>25</em></b><b class="d jl"><em>26</em></b><b class="f"><em>27</em></b><b class="f"><em>28</em></b><b class="f"><em>29</em></b><b class="f"><em>30</em></b></div></div>
 </div>
-<div class="k-toast" style="bottom:96px" data-pin="1"><svg style="width:18px;height:18px"><use href="#i-check"></use></svg><b>기록을 합쳤어요</b>45일 · 18일 연속</div>
-<div class="k-tabbar"><i><svg><use href="#i-house"></use></svg>오늘</i><i><svg><use href="#i-trophy"></use></svg>어제의 기록</i><i><svg><use href="#i-puzzle"></use></svg>문제집</i><i><svg><use href="#i-users"></use></svg>친구</i></div></div>
-</div><span class="bd-pin" data-auto="" style="left: 274px; top: 466px;">2</span><span class="bd-pin" data-auto="" style="left: 359px; top: 643px;">3</span><span class="bd-pin" data-auto="" style="left: 328px; top: 717px;">1</span></div></div>
+  <dl class="k-tiles" style="margin-top:12px"><div class="k-tile"><dt>푼 날</dt><dd>45<small>일</small></dd></div><div class="k-tile"><dt>최고 연속</dt><dd>18<small>일</small></dd></div><div class="k-tile"><dt>평균 이동</dt><dd>4.5<small>번</small></dd></div></dl>
+<div class="k-toast" style="bottom:96px" data-pin="1"><svg style="width:18px;height:18px"><use href="#i-check"></use></svg><b>기록을 합쳤어요</b>45일 · 18일 연속</div><div class="k-tabbar"><i><svg><use href="#i-house"></use></svg>오늘</i><i><svg><use href="#i-trophy"></use></svg>어제의 기록</i><i><svg><use href="#i-puzzle"></use></svg>문제집</i><i><svg><use href="#i-users"></use></svg>친구</i></div></div>
+</div><span class="bd-pin" data-auto="" style="left: 164px; top: 167px;">2</span><span class="bd-pin" data-auto="" style="left: 184px; top: 757px;">1</span></div></div>
       <ol class="bd-notes">
-        <li><b>알림이 숫자로 말해요: "기록을 합쳤어요 45일 · 18일 연속".</b> 합친 보람이 바로 보여요.</li>
-        <li><b>파란 방패와 카카오 표시, 언제부터인지.</b> 로그인한 서비스 이름은 링클이 받는 몇 안 되는 값이에요(<code>idp</code>). 카카오 말고 다른 로그인이 붙어도 이 자리에서 나뉘어요.</li>
-        <li><b>나가기와 끊기는 같은 무게의 회색 글자 단추.</b> 자주 쓰는 일이 아니고, 둘 다 확인 시트를 한 번 거쳐요(⑧ · ⑨).</li>
+        <li><b>알림이 숫자로 말해요: "기록을 합쳤어요 45일 · 18일 연속".</b> 달력도 두 기기의 날이 이어진 모습으로 바뀌어 있어요(9일부터 26일까지).</li>
+        <li><b>상태 줄이 파랗게: 카카오 표시와 "카카오로 지키는 중이에요".</b> 이름은 카카오 쪽 플레이어의 것(파란 수달 4821)으로 바뀌었어요. "나" 단추에도 작은 체크가 붙어요.</li>
       </ol></div>
-    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">다른 기기에서 불러왔을 때</h3><div class="bd-frame-wrap"><div class="bd-frame phone" id="f-restored"><div class="bd-status"><span>9:41</span><span class="island"></span><span class="bat"></span></div><div class="bd-screen" style="height:800px"><div class="k-scr"><div class="k-page" style="padding-top:12px">
-  <dl class="k-tiles two"><div class="k-tile"><dt>가장 적은 이동</dt><dd>3<small>번</small></dd></div><div class="k-tile"><dt>가장 빠른 도착</dt><dd>01:02</dd></div></dl>
-  <div class="k-card k-gap"><div class="k-ct"><h4>이동 횟수</h4><span>31일</span></div><ol class="k-dist"><li><span>3번</span><span><i style="width:40%">4</i></span></li><li><span>4번</span><span><i style="width:100%">10</i></span></li><li><span>5번</span><span><i style="width:90%">9</i></span></li><li class="me"><span>6번</span><span><i style="width:50%">5</i></span></li><li><span>7번</span><span><i style="width:20%">2</i></span></li><li><span>8번</span><span><i style="width:10%">1</i></span></li><li><span>9번+</span><span><i class="z">0</i></span></li></ol><p style="margin:12px 0 0;font-size:13px;line-height:18px;color:var(--ink-2)">파란 칸이 가장 최근에 푼 날의 이동 횟수예요.</p></div>
-  <div class="k-card k-gap">
-    <div class="k-linkrow"><span class="k-shield on"><svg><use href="#i-shield-check"></use></svg></span><div><div class="t">카카오로 지키는 중이에요</div><div class="s"><span class="k-kdot"><svg class="k-ksym" viewBox="0 0 24 24"><path d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.66 1.75 5 4.4 6.33l-1 3.66c-.09.33.28.6.57.4l4.37-2.9c.38.04.77.06 1.16.06 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5z"></path></svg></span>11월 2일부터</div></div></div>
-    <p class="k-p" style="margin-top:12px">다른 기기에서도 카카오로 로그인하면 이 기록이 이어져요.</p>
-    <div class="k-namebox"><span>순위표 이름</span><b>파란 수달 4821</b></div>
-    <div class="k-tbline"><span class="k-tb quiet">이 기기에서 나가기</span><span class="k-tb quiet">연결 끊기</span></div>
-  </div>
-</div>
-<div class="k-toast" style="bottom:96px" data-pin="1"><svg style="width:18px;height:18px"><use href="#i-check"></use></svg><b>카카오 기록을 불러왔어요</b>31일</div>
-<div class="k-tabbar"><i><svg><use href="#i-house"></use></svg>오늘</i><i><svg><use href="#i-trophy"></use></svg>어제의 기록</i><i><svg><use href="#i-puzzle"></use></svg>문제집</i><i><svg><use href="#i-users"></use></svg>친구</i></div></div>
-</div><span class="bd-pin" data-auto="" style="left: 320px; top: 717px;">1</span></div></div>
-      <ol class="bd-notes">
-        <li><b>이 기기에 기록이 없으면 묻지 않고 불러와요.</b> 새 휴대폰을 산 사람이에요. 서버의 판 기록으로 달력과 숫자를 다시 만들어요.</li>
-      </ol></div>
-    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">로그인하지 못했을 때</h3><div class="bd-frame-wrap"><div class="bd-frame phone" id="f-error"><div class="bd-status"><span>9:41</span><span class="island"></span><span class="bat"></span></div><div class="bd-screen" style="height:800px"><div class="k-scr"><div class="k-page" style="padding-top:12px">
-  <div class="k-card"><div class="k-ct"><h4>이동 횟수</h4><span>19일</span></div><ol class="k-dist"><li><span>3번</span><span><i style="width:50%">3</i></span></li><li><span>4번</span><span><i style="width:100%">6</i></span></li><li><span>5번</span><span><i style="width:100%">6</i></span></li><li class="me"><span>6번</span><span><i style="width:50%">3</i></span></li><li><span>7번</span><span><i style="width:17%">1</i></span></li><li><span>8번</span><span><i class="z">0</i></span></li><li><span>9번+</span><span><i class="z">0</i></span></li></ol><p style="margin:12px 0 0;font-size:13px;line-height:18px;color:var(--ink-2)">파란 칸이 가장 최근에 푼 날의 이동 횟수예요.</p></div>
-  <div class="k-card k-gap">
-    <div class="k-linkrow"><span class="k-shield"><svg><use href="#i-shield"></use></svg></span><div><div class="t">기록을 지켜 둘까요?</div><div class="s">지금은 이 브라우저에만 있어요</div></div></div>
-    <p class="k-p" style="margin-top:12px">카카오로 로그인해 두면 브라우저 데이터를 지우거나 휴대폰을 바꿔도 기록이 이어져요. 로그인하지 않아도 지금처럼 다 쓸 수 있어요.</p>
-    <div class="k-namebox"><span>순위표 이름</span><b>느긋한 수달 5031</b></div>
-    <button class="k-kakao" style="margin-top:16px"><svg class="k-ksym" viewBox="0 0 24 24"><path d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.66 1.75 5 4.4 6.33l-1 3.66c-.09.33.28.6.57.4l4.37-2.9c.38.04.77.06 1.16.06 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5z"></path></svg>카카오 로그인</button>
-    <div class="k-legal">이름 · 이메일은 받지 않아요 · <u>처리방침</u></div>
-  </div>
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">맨 아래 · 지키는 중</h3><div class="bd-frame-wrap"><div class="bd-frame phone" id="f-me-linked-bottom"><div class="bd-status"><span>9:41</span><span class="island"></span><span class="bat"></span></div><div class="bd-screen" style="height:800px"><div class="k-scr"><div class="k-page" style="padding-top:12px">
+  <dl class="k-tiles"><div class="k-tile"><dt>푼 날</dt><dd>45<small>일</small></dd></div><div class="k-tile"><dt>최고 연속</dt><dd>18<small>일</small></dd></div><div class="k-tile"><dt>평균 이동</dt><dd>4.5<small>번</small></dd></div></dl>
+  <div class="k-sech">카카오 연결</div>
+  <div class="k-card flush"><ul class="k-list" data-pin="1"><li><span class="k-kdot" style="width:20px;height:20px;border-radius:6px"><svg class="k-ksym" viewBox="0 0 24 24"><path d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.66 1.75 5 4.4 6.33l-1 3.66c-.09.33.28.6.57.4l4.37-2.9c.38.04.77.06 1.16.06 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5z"></path></svg></span>카카오<span class="v">11월 26일부터</span></li><li><svg><use href="#i-log-out"></use></svg>이 기기에서 나가기<span class="v"><svg><use href="#i-chevron-right"></use></svg></span></li><li><svg><use href="#i-unlink"></use></svg>연결 끊기<span class="v"><svg><use href="#i-chevron-right"></use></svg></span></li></ul></div>
+  <div class="k-sech">링클</div>
+  <div class="k-card flush"><ul class="k-list" data-pin="2"><li><svg><use href="#i-square-plus"></use></svg>홈 화면에 추가<span class="v"><svg><use href="#i-chevron-right"></use></svg></span></li><li><svg><use href="#i-shield"></use></svg>개인정보 처리방침<span class="v"><svg><use href="#i-chevron-right"></use></svg></span></li><li><svg><use href="#i-book-open"></use></svg>출처와 라이선스<span class="v"><svg><use href="#i-chevron-right"></use></svg></span></li></ul></div>
 </div><div class="k-tabbar"><i><svg><use href="#i-house"></use></svg>오늘</i><i><svg><use href="#i-trophy"></use></svg>어제의 기록</i><i><svg><use href="#i-puzzle"></use></svg>문제집</i><i><svg><use href="#i-users"></use></svg>친구</i></div></div>
-
-<div class="k-toast" style="bottom:96px" data-pin="1"><svg style="width:18px;height:18px"><use href="#i-circle-exclamation-point"></use></svg>로그인하지 못했어요. 잠시 뒤 다시 해 주세요</div>
+</div><span class="bd-pin" data-auto="" style="left: 184px; top: 161px;">1</span><span class="bd-pin" data-auto="" style="left: 184px; top: 373px;">2</span></div></div>
+      <ol class="bd-notes">
+        <li><b>"카카오 연결" 목록: 언제부터, 나가기, 끊기.</b> 자주 쓰는 일이 아니라 맨 아래에 두고, 둘 다 확인 시트를 한 번 거쳐요(⑧ · ⑨).</li>
+        <li><b>"링클" 목록: 홈 화면에 추가, 처리방침, 출처와 라이선스.</b> 지금 내 기록 카드 안의 홈 화면에 추가와 홈 맨 아래의 출처를 여기로 모아요.</li>
+      </ol></div>
+  </div>
+  <div class="bd-row">
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">다른 기기에서 불러왔을 때</h3><div class="bd-frame-wrap"><div class="bd-frame phone" id="f-me-restored"><div class="bd-status"><span>9:41</span><span class="island"></span><span class="bat"></span></div><div class="bd-screen" style="height:800px"><div class="k-scr"><div class="k-page">
+  <div class="k-back"><svg><use href="#i-chevron-left"></use></svg>뒤로</div>
+  <div class="k-id"><span class="k-ava">수</span><div><div class="n">파란 수달 4821</div><div class="s on"><span class="k-kdot"><svg class="k-ksym" viewBox="0 0 24 24"><path d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.66 1.75 5 4.4 6.33l-1 3.66c-.09.33.28.6.57.4l4.37-2.9c.38.04.77.06 1.16.06 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5z"></path></svg></span>카카오로 지키는 중이에요</div></div><span class="r"><svg><use href="#i-refresh-cw"></use></svg>이름</span></div>
+  <div class="k-card lift"><div class="k-stk"><span class="f"><svg><use href="#i-flame"></use></svg></span><div><div class="c"><b>18</b>일 연속</div><div class="l">오늘도 이어 갔어요</div></div></div>
+    <div class="k-calh">2026년 11월<span><svg><use href="#i-chevron-left"></use></svg><svg><use href="#i-chevron-right"></use></svg></span></div><div class="k-cal"><i>일</i><i>월</i><i>화</i><i>수</i><i>목</i><i>금</i><i>토</i><b class=""><em>1</em></b><b class="d jr"><em>2</em></b><b class="d jl"><em>3</em></b><b class=""><em>4</em></b><b class="d jr"><em>5</em></b><b class="d jl"><em>6</em></b><b class=""><em>7</em></b><b class=""><em>8</em></b><b class="d jr"><em>9</em></b><b class="d jl jr"><em>10</em></b><b class="d jl jr"><em>11</em></b><b class="d jl jr"><em>12</em></b><b class="d jl jr"><em>13</em></b><b class="d jl"><em>14</em></b><b class="d jr"><em>15</em></b><b class="d jl jr"><em>16</em></b><b class="d jl jr"><em>17</em></b><b class="d jl jr"><em>18</em></b><b class="d jl jr"><em>19</em></b><b class="d jl jr"><em>20</em></b><b class="d jl"><em>21</em></b><b class="d jr"><em>22</em></b><b class="d jl jr"><em>23</em></b><b class="d jl jr"><em>24</em></b><b class="d jl jr"><em>25</em></b><b class="d jl"><em>26</em></b><b class="f"><em>27</em></b><b class="f"><em>28</em></b><b class="f"><em>29</em></b><b class="f"><em>30</em></b></div></div>
+</div>
+  <dl class="k-tiles" style="margin-top:12px"><div class="k-tile"><dt>푼 날</dt><dd>45<small>일</small></dd></div><div class="k-tile"><dt>최고 연속</dt><dd>18<small>일</small></dd></div><div class="k-tile"><dt>평균 이동</dt><dd>4.5<small>번</small></dd></div></dl>
+<div class="k-toast" style="bottom:96px" data-pin="1"><svg style="width:18px;height:18px"><use href="#i-check"></use></svg><b>카카오 기록을 불러왔어요</b>45일 · 18일 연속</div><div class="k-tabbar"><i><svg><use href="#i-house"></use></svg>오늘</i><i><svg><use href="#i-trophy"></use></svg>어제의 기록</i><i><svg><use href="#i-puzzle"></use></svg>문제집</i><i><svg><use href="#i-users"></use></svg>친구</i></div></div>
+</div><span class="bd-pin" data-auto="" style="left: 184px; top: 757px;">1</span></div></div>
+      <ol class="bd-notes">
+        <li><b>이 기기에 기록이 없으면 묻지 않고 불러와요.</b> 같은 사람이 며칠 뒤 새 휴대폰을 산 경우예요. 홈의 "불러오기 ›"나 "나"로 들어와 로그인하면, 서버의 판 기록으로 달력과 숫자를 다시 만들어요.</li>
+      </ol></div>
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">로그인하지 못했을 때</h3><div class="bd-frame-wrap"><div class="bd-frame phone" id="f-me-error"><div class="bd-status"><span>9:41</span><span class="island"></span><span class="bat"></span></div><div class="bd-screen" style="height:800px"><div class="k-scr"><div class="k-page">
+  <div class="k-back"><svg><use href="#i-chevron-left"></use></svg>뒤로</div>
+  <div class="k-id"><span class="k-ava">수</span><div><div class="n">느긋한 수달 5031</div><div class="s"><svg><use href="#i-smartphone"></use></svg>기록이 이 기기에만 있어요</div></div><span class="r"><svg><use href="#i-refresh-cw"></use></svg>이름</span></div>
+  <div class="k-card lift"><div class="k-cardt">기록을 지켜 둘까요?</div>
+    <p class="k-p">카카오로 로그인해 두면 휴대폰을 바꾸거나 브라우저 데이터를 지워도 19일의 기록이 이어져요.</p>
+    <button class="k-kakao" style="margin-top:16px"><svg class="k-ksym" viewBox="0 0 24 24"><path d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.66 1.75 5 4.4 6.33l-1 3.66c-.09.33.28.6.57.4l4.37-2.9c.38.04.77.06 1.16.06 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5z"></path></svg>카카오 로그인</button>
+    <div class="k-legal">로그인하지 않아도 다 쓸 수 있어요 · <u>처리방침</u></div></div>
+  <div class="k-gap"></div><div class="k-card lift"><div class="k-stk"><span class="f"><svg><use href="#i-flame"></use></svg></span><div><div class="c"><b>9</b>일 연속</div><div class="l">오늘도 이어 갔어요</div></div></div>
+    <div class="k-calh">2026년 11월<span><svg><use href="#i-chevron-left"></use></svg><svg><use href="#i-chevron-right"></use></svg></span></div><div class="k-cal"><i>일</i><i>월</i><i>화</i><i>수</i><i>목</i><i>금</i><i>토</i><b class=""><em>1</em></b><b class="d jr"><em>2</em></b><b class="d jl"><em>3</em></b><b class=""><em>4</em></b><b class="d jr"><em>5</em></b><b class="d jl"><em>6</em></b><b class=""><em>7</em></b><b class=""><em>8</em></b><b class="d jr"><em>9</em></b><b class="d jl jr"><em>10</em></b><b class="d jl"><em>11</em></b><b class=""><em>12</em></b><b class="d jr"><em>13</em></b><b class="d jl"><em>14</em></b><b class=""><em>15</em></b><b class="d"><em>16</em></b><b class=""><em>17</em></b><b class="d jr"><em>18</em></b><b class="d jl jr"><em>19</em></b><b class="d jl jr"><em>20</em></b><b class="d jl"><em>21</em></b><b class="d jr"><em>22</em></b><b class="d jl jr"><em>23</em></b><b class="d jl jr"><em>24</em></b><b class="d jl jr"><em>25</em></b><b class="d jl"><em>26</em></b><b class="f"><em>27</em></b><b class="f"><em>28</em></b><b class="f"><em>29</em></b><b class="f"><em>30</em></b></div></div>
+</div><div class="k-toast" style="bottom:96px" data-pin="1"><svg style="width:18px;height:18px"><use href="#i-circle-exclamation-point"></use></svg>로그인하지 못했어요. 잠시 뒤 다시 해 주세요</div><div class="k-tabbar"><i><svg><use href="#i-house"></use></svg>오늘</i><i><svg><use href="#i-trophy"></use></svg>어제의 기록</i><i><svg><use href="#i-puzzle"></use></svg>문제집</i><i><svg><use href="#i-users"></use></svg>친구</i></div></div>
 </div><span class="bd-pin" data-auto="" style="left: 354px; top: 717px;">1</span></div></div>
       <ol class="bd-notes">
         <li><b>이유를 나누지 않고 한 줄로.</b> 허브가 멈췄든, 10분이 지났든 사람이 할 일은 같아요(잠시 뒤 다시). 로그인 카드는 그대로예요.</li>
@@ -971,21 +1157,17 @@ body { margin: 0; background: var(--bd-paper); color: var(--bd-ink); font-family
 
 <!-- ───── 07 · 나가기 · 끊기 ───── -->
 <section class="bd-chapter" id="s-leave">
-  <div class="bd-kicker">07 · 흐름 ⑧⑨ 나가기와 연결 끊기</div>
+  <div class="bd-kicker">09 · 흐름 ⑧⑨ 나가기와 연결 끊기</div>
   <h2>나가기는 이 기기만, 끊기는 카카오 연결만 바꿔요</h2>
-  <p class="bd-lead">둘 다 기록을 지우지 않아요. 나가기는 이 기기를 로그인하기 전으로 돌리고, 끊기는 카카오와의 연결을 지워요(카카오 운영정책이 요구하는 탈퇴 메뉴가 이것이에요). 서로 헷갈리지 않게 시트마다 "무엇이 남는지"를 첫 문장에 써요.</p>
+  <p class="bd-lead">둘 다 내 페이지 맨 아래 "카카오 연결" 목록에서 열고, 기록을 지우지 않아요. 나가기는 이 기기를 로그인하기 전으로 돌리고, 끊기는 카카오와의 연결을 지워요(카카오 운영정책이 요구하는 탈퇴 메뉴가 이것이에요). 서로 헷갈리지 않게 시트마다 "무엇이 남는지"를 첫 문장에 써요.</p>
   <div class="bd-row">
     <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">이 기기에서 나가기</h3><div class="bd-frame-wrap"><div class="bd-frame phone" id="f-leave-sheet"><div class="bd-status"><span>9:41</span><span class="island"></span><span class="bat"></span></div><div class="bd-screen" style="height:800px"><div class="k-scr"><div class="k-page" style="padding-top:12px">
-  <dl class="k-tiles two"><div class="k-tile"><dt>가장 적은 이동</dt><dd>3<small>번</small></dd></div><div class="k-tile"><dt>가장 빠른 도착</dt><dd>00:58</dd></div></dl>
-  <div class="k-card k-gap"><div class="k-ct"><h4>이동 횟수</h4><span>45일</span></div><ol class="k-dist"><li><span>3번</span><span><i style="width:50%">7</i></span></li><li><span>4번</span><span><i style="width:100%">14</i></span></li><li><span>5번</span><span><i style="width:93%">13</i></span></li><li class="me"><span>6번</span><span><i style="width:50%">7</i></span></li><li><span>7번</span><span><i style="width:21%">3</i></span></li><li><span>8번</span><span><i style="width:10%">1</i></span></li><li><span>9번+</span><span><i class="z">0</i></span></li></ol><p style="margin:12px 0 0;font-size:13px;line-height:18px;color:var(--ink-2)">파란 칸이 가장 최근에 푼 날의 이동 횟수예요.</p></div>
-  <div class="k-card k-gap">
-    <div class="k-linkrow"><span class="k-shield on"><svg><use href="#i-shield-check"></use></svg></span><div><div class="t">카카오로 지키는 중이에요</div><div class="s"><span class="k-kdot"><svg class="k-ksym" viewBox="0 0 24 24"><path d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.66 1.75 5 4.4 6.33l-1 3.66c-.09.33.28.6.57.4l4.37-2.9c.38.04.77.06 1.16.06 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5z"></path></svg></span>11월 26일부터</div></div></div>
-    <p class="k-p" style="margin-top:12px">다른 기기에서도 카카오로 로그인하면 이 기록이 이어져요.</p>
-    <div class="k-namebox"><span>순위표 이름</span><b>파란 수달 4821</b></div>
-    <div class="k-tbline"><span class="k-tb quiet">이 기기에서 나가기</span><span class="k-tb quiet">연결 끊기</span></div>
-  </div>
-</div>
-<div class="k-tabbar"><i><svg><use href="#i-house"></use></svg>오늘</i><i><svg><use href="#i-trophy"></use></svg>어제의 기록</i><i><svg><use href="#i-puzzle"></use></svg>문제집</i><i><svg><use href="#i-users"></use></svg>친구</i></div></div>
+  <dl class="k-tiles"><div class="k-tile"><dt>푼 날</dt><dd>45<small>일</small></dd></div><div class="k-tile"><dt>최고 연속</dt><dd>18<small>일</small></dd></div><div class="k-tile"><dt>평균 이동</dt><dd>4.5<small>번</small></dd></div></dl>
+  <div class="k-sech">카카오 연결</div>
+  <div class="k-card flush"><ul class="k-list"><li><span class="k-kdot" style="width:20px;height:20px;border-radius:6px"><svg class="k-ksym" viewBox="0 0 24 24"><path d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.66 1.75 5 4.4 6.33l-1 3.66c-.09.33.28.6.57.4l4.37-2.9c.38.04.77.06 1.16.06 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5z"></path></svg></span>카카오<span class="v">11월 26일부터</span></li><li><svg><use href="#i-log-out"></use></svg>이 기기에서 나가기<span class="v"><svg><use href="#i-chevron-right"></use></svg></span></li><li><svg><use href="#i-unlink"></use></svg>연결 끊기<span class="v"><svg><use href="#i-chevron-right"></use></svg></span></li></ul></div>
+  <div class="k-sech">링클</div>
+  <div class="k-card flush"><ul class="k-list"><li><svg><use href="#i-square-plus"></use></svg>홈 화면에 추가<span class="v"><svg><use href="#i-chevron-right"></use></svg></span></li><li><svg><use href="#i-shield"></use></svg>개인정보 처리방침<span class="v"><svg><use href="#i-chevron-right"></use></svg></span></li><li><svg><use href="#i-book-open"></use></svg>출처와 라이선스<span class="v"><svg><use href="#i-chevron-right"></use></svg></span></li></ul></div>
+</div><div class="k-tabbar"><i><svg><use href="#i-house"></use></svg>오늘</i><i><svg><use href="#i-trophy"></use></svg>어제의 기록</i><i><svg><use href="#i-puzzle"></use></svg>문제집</i><i><svg><use href="#i-users"></use></svg>친구</i></div></div>
 <div class="k-scrim"></div>
 <div class="k-sheet"><div class="k-grab"></div>
   <h4 style="margin:4px 0 0;font-size:20px;line-height:28px;font-weight:700;color:var(--ink)" data-pin="1">이 기기에서 나갈까요?</h4>
@@ -994,22 +1176,18 @@ body { margin: 0; background: var(--bd-paper); color: var(--bd-ink); font-family
   <button class="k-cta" style="margin-top:20px">나가기</button>
   <div class="k-tbrow"><span class="k-tb quiet">그만두기</span></div>
 </div>
-</div><span class="bd-pin" data-auto="" style="left: 5px; top: 525px;">1</span><span class="bd-pin" data-auto="" style="left: 192px; top: 670px;">2</span></div></div>
+</div><span class="bd-pin" data-auto="" style="left: 205px; top: 563px;">1</span><span class="bd-pin" data-auto="" style="left: 192px; top: 670px;">2</span></div></div>
       <ol class="bd-notes">
         <li><b>남는 것부터: "기록은 카카오에 그대로 있어요".</b> 합치지 않고 들어왔던 기기면 접어 둔 이 기기의 기록이 돌아오고, 아니면 새 익명 플레이어로 시작해요. 서버에는 알리지 않아요.</li>
         <li><b>언제 쓰는지 한 줄.</b> 남의 기기나 공용 기기처럼 잠깐 쓴 경우예요. 이 단추가 없으면 그 기기는 계속 내 플레이어예요.</li>
       </ol></div>
     <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">카카오 연결 끊기</h3><div class="bd-frame-wrap"><div class="bd-frame phone" id="f-unlink-sheet"><div class="bd-status"><span>9:41</span><span class="island"></span><span class="bat"></span></div><div class="bd-screen" style="height:800px"><div class="k-scr"><div class="k-page" style="padding-top:12px">
-  <dl class="k-tiles two"><div class="k-tile"><dt>가장 적은 이동</dt><dd>3<small>번</small></dd></div><div class="k-tile"><dt>가장 빠른 도착</dt><dd>00:58</dd></div></dl>
-  <div class="k-card k-gap"><div class="k-ct"><h4>이동 횟수</h4><span>45일</span></div><ol class="k-dist"><li><span>3번</span><span><i style="width:50%">7</i></span></li><li><span>4번</span><span><i style="width:100%">14</i></span></li><li><span>5번</span><span><i style="width:93%">13</i></span></li><li class="me"><span>6번</span><span><i style="width:50%">7</i></span></li><li><span>7번</span><span><i style="width:21%">3</i></span></li><li><span>8번</span><span><i style="width:10%">1</i></span></li><li><span>9번+</span><span><i class="z">0</i></span></li></ol><p style="margin:12px 0 0;font-size:13px;line-height:18px;color:var(--ink-2)">파란 칸이 가장 최근에 푼 날의 이동 횟수예요.</p></div>
-  <div class="k-card k-gap">
-    <div class="k-linkrow"><span class="k-shield on"><svg><use href="#i-shield-check"></use></svg></span><div><div class="t">카카오로 지키는 중이에요</div><div class="s"><span class="k-kdot"><svg class="k-ksym" viewBox="0 0 24 24"><path d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.66 1.75 5 4.4 6.33l-1 3.66c-.09.33.28.6.57.4l4.37-2.9c.38.04.77.06 1.16.06 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5z"></path></svg></span>11월 26일부터</div></div></div>
-    <p class="k-p" style="margin-top:12px">다른 기기에서도 카카오로 로그인하면 이 기록이 이어져요.</p>
-    <div class="k-namebox"><span>순위표 이름</span><b>파란 수달 4821</b></div>
-    <div class="k-tbline"><span class="k-tb quiet">이 기기에서 나가기</span><span class="k-tb quiet">연결 끊기</span></div>
-  </div>
-</div>
-<div class="k-tabbar"><i><svg><use href="#i-house"></use></svg>오늘</i><i><svg><use href="#i-trophy"></use></svg>어제의 기록</i><i><svg><use href="#i-puzzle"></use></svg>문제집</i><i><svg><use href="#i-users"></use></svg>친구</i></div></div>
+  <dl class="k-tiles"><div class="k-tile"><dt>푼 날</dt><dd>45<small>일</small></dd></div><div class="k-tile"><dt>최고 연속</dt><dd>18<small>일</small></dd></div><div class="k-tile"><dt>평균 이동</dt><dd>4.5<small>번</small></dd></div></dl>
+  <div class="k-sech">카카오 연결</div>
+  <div class="k-card flush"><ul class="k-list"><li><span class="k-kdot" style="width:20px;height:20px;border-radius:6px"><svg class="k-ksym" viewBox="0 0 24 24"><path d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.66 1.75 5 4.4 6.33l-1 3.66c-.09.33.28.6.57.4l4.37-2.9c.38.04.77.06 1.16.06 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5z"></path></svg></span>카카오<span class="v">11월 26일부터</span></li><li><svg><use href="#i-log-out"></use></svg>이 기기에서 나가기<span class="v"><svg><use href="#i-chevron-right"></use></svg></span></li><li><svg><use href="#i-unlink"></use></svg>연결 끊기<span class="v"><svg><use href="#i-chevron-right"></use></svg></span></li></ul></div>
+  <div class="k-sech">링클</div>
+  <div class="k-card flush"><ul class="k-list"><li><svg><use href="#i-square-plus"></use></svg>홈 화면에 추가<span class="v"><svg><use href="#i-chevron-right"></use></svg></span></li><li><svg><use href="#i-shield"></use></svg>개인정보 처리방침<span class="v"><svg><use href="#i-chevron-right"></use></svg></span></li><li><svg><use href="#i-book-open"></use></svg>출처와 라이선스<span class="v"><svg><use href="#i-chevron-right"></use></svg></span></li></ul></div>
+</div><div class="k-tabbar"><i><svg><use href="#i-house"></use></svg>오늘</i><i><svg><use href="#i-trophy"></use></svg>어제의 기록</i><i><svg><use href="#i-puzzle"></use></svg>문제집</i><i><svg><use href="#i-users"></use></svg>친구</i></div></div>
 <div class="k-scrim"></div>
 <div class="k-sheet"><div class="k-grab"></div>
   <h4 style="margin:4px 0 0;font-size:20px;line-height:28px;font-weight:700;color:var(--ink)" data-pin="1">카카오 연결을 끊을까요?</h4>
@@ -1018,7 +1196,7 @@ body { margin: 0; background: var(--bd-paper); color: var(--bd-ink); font-family
   <button class="k-cta danger" style="margin-top:20px">연결 끊기</button>
   <div class="k-tbrow"><span class="k-tb quiet">그만두기</span></div>
 </div>
-</div><span class="bd-pin" data-auto="" style="left: 5px; top: 548px;">1</span><span class="bd-pin" data-auto="" style="left: 271px; top: 670px;">2</span></div></div>
+</div><span class="bd-pin" data-auto="" style="left: 222px; top: 586px;">1</span><span class="bd-pin" data-auto="" style="left: 271px; top: 670px;">2</span></div></div>
       <ol class="bd-notes">
         <li><b>잃는 것을 먼저: "다른 기기에서 불러올 수 없어요".</b> 이 기기의 기록은 그대로라는 것을 같은 문단에 써요. 그래서 단추만 빨강이에요.</li>
         <li><b>지우는 것은 연결 정보 한 줄.</b> <code>identities</code>의 <code>(iss, sub, idp)</code>예요. 기록은 익명 번호에 남아요.</li>
@@ -1028,9 +1206,9 @@ body { margin: 0; background: var(--bd-paper); color: var(--bd-ink); font-family
 
 <!-- ───── 08 · 처리방침 ───── -->
 <section class="bd-chapter" id="s-privacy">
-  <div class="bd-kicker">08 · 처리방침</div>
+  <div class="bd-kicker">10 · 처리방침</div>
   <h2>처리방침은 "어디에 무엇을 두는지" 한 장이에요</h2>
-  <p class="bd-lead">새 주소 <code>/privacy</code>예요. 로그인 카드의 "처리방침"과 출처 화면에서 이어 줘요. 링클이 원래 기기와 서버에 두던 것도 이번에 함께 적어요. 허브의 처리방침(<code>auth.naco.im/privacy</code>)을 링크해요.</p>
+  <p class="bd-lead">새 주소 <code>/privacy</code>예요. 로그인 카드의 "처리방침"과 내 페이지 맨 아래 "링클" 목록에서 이어 줘요. 링클이 원래 기기와 서버에 두던 것도 이번에 함께 적어요. 허브의 처리방침(<code>auth.naco.im/privacy</code>)을 링크해요.</p>
   <div class="bd-row">
     <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">시안 · /privacy</h3><div class="bd-frame-wrap"><div class="bd-frame phone" id="f-privacy"><div class="bd-status"><span>9:41</span><span class="island"></span><span class="bat"></span></div><div class="bd-screen" style="height:800px"><div class="k-scr"><div class="k-page k-doc2">
   <div class="k-back"><svg><use href="#i-chevron-left"></use></svg>홈</div>
@@ -1057,14 +1235,14 @@ body { margin: 0; background: var(--bd-paper); color: var(--bd-ink); font-family
 
 <!-- ───── 09 · 1차 범위 ───── -->
 <section class="bd-chapter" id="scope">
-  <div class="bd-kicker">09 · 1차 범위와 데이터</div>
+  <div class="bd-kicker">11 · 1차 범위와 데이터</div>
   <h2>1차는 카카오 하나, 합치기까지 넣고 알림 웹훅은 미뤄요</h2>
   <div class="bd-grid2">
     <div class="bd-card"><h3>넣을 것 / 미룰 것</h3><table class="bd-table"><tbody><tr><th>넣을 것</th><th>미룰 것과 이유</th></tr>
       <tr><td>카카오 로그인, 연결 · 불러오기 · 합치기</td><td>구글 · 애플 — 허브가 아직 카카오만 해요(H3 · H5)</td></tr>
-      <tr><td>내 기록 카드, 축하 화면의 한 줄, 시트 넷</td><td>카카오 쪽에서 끊었을 때의 알림 — 허브 H6(웹훅)이 생기면</td></tr>
+      <tr><td>모든 탭 머리의 "나" 단추, 내 페이지 머리와 로그인 카드, 축하 화면의 한 줄, 시트 넷</td><td>카카오 쪽에서 끊었을 때의 알림 — 허브 H6(웹훅)이 생기면</td></tr>
       <tr><td>이 기기에서 나가기, 연결 끊기</td><td>로그인한 플레이어에 서명한 쿠키 — 익명 id를 아는 사람이 행세하는 문제는 지금도 같아요(18.10)</td></tr>
-      <tr><td><code>/privacy</code></td><td>합친 것 되돌리기 — 묻는 화면의 숫자와 경고로 막아요</td></tr>
+      <tr><td><code>/privacy</code>, 내 페이지 맨 아래 목록(홈 화면에 추가 · 처리방침 · 출처)</td><td>합친 것 되돌리기 — 묻는 화면의 숫자와 경고로 막아요</td></tr>
     </tbody></table></div>
     <div class="bd-card"><h3>화면이 쓰는 값</h3><table class="bd-table"><tbody><tr><th>값</th><th>어디서</th></tr>
       <tr><td>지키는 중인지, 언제부터</td><td>새 <code>GET /api/auth/me</code> → <code>{ linked: { idp, since } }</code>. 기기에도 <code>linked</code>를 둬 바로 그려요</td></tr>
@@ -1078,7 +1256,7 @@ body { margin: 0; background: var(--bd-paper); color: var(--bd-ink); font-family
 
 <!-- ───── 10 · 규격 ───── -->
 <section class="bd-chapter" id="spec">
-  <div class="bd-kicker">10 · 시각 규격</div>
+  <div class="bd-kicker">12 · 시각 규격</div>
   <h2>새 색은 카카오 노랑 하나, 나머지는 있는 조각이에요</h2>
   <div class="bd-grid2">
     <div class="bd-card"><h3>지금 그대로 쓰는 것</h3><table class="bd-table"><tbody><tr><th>조각</th><th>값 · 출처</th></tr>
@@ -1090,7 +1268,9 @@ body { margin: 0; background: var(--bd-paper); color: var(--bd-ink); font-family
     </tbody></table></div>
     <div class="bd-card"><h3>새로 필요한 조각</h3><table class="bd-table"><tbody><tr><th>조각</th><th>값 · 이유</th></tr>
       <tr><td>카카오 로그인 단추</td><td>바탕 <code>#FEE500</code> · 심볼 <code>#000</code> · 글자 <code>#000</code> 85% · 모서리 12 · 높이 52 · 심볼은 글자와 함께 가운데. 카카오 디자인 가이드의 규정이라 링클 색으로 바꾸지 않아요</td></tr>
-      <tr><td>방패 원</td><td>44 원 · 지키기 전 옅은 파랑 / 지키는 중 주 색. lucide <code>Shield</code> · <code>ShieldCheck</code></td></tr>
+      <tr><td>"나" 단추</td><td>40 원 · 흰 바탕 · 동물 글자 16/700 주 색(<code>Ava</code>와 같은 글자). 지키는 중이면 오른쪽 아래 18 원 체크(주 색). 네 탭 머리 오른쪽 같은 자리</td></tr>
+      <tr><td>내 페이지 머리</td><td>동물 원 60 · 이름 22/700 · 상태 14/20(지키는 중이면 주 색 600). "이름" 알약 32</td></tr>
+      <tr><td>목록 카드</td><td>줄 52 · 아이콘 20 · 오른쪽 값 14 회색 + 꺾쇠. 묶음 이름 14/600 회색</td></tr>
       <tr><td>세 칸 비교표</td><td>옅은 파랑 바탕 모서리 16 · 줄 40 · "합치면" 칸만 흰 바탕과 주 색 700</td></tr>
       <tr><td>경고 한 줄</td><td>바탕 <code>#fdf3d8</code> · 글자 <code>#6b4d00</code> · 난이도 "보통" 칩과 같은 색 계열</td></tr>
       <tr><td>끊기 단추</td><td>주 단추 모양 · 바탕 <code>#d64541</code>. 링클에서 처음 쓰는 빨강 단추라 이 시트에만</td></tr>
@@ -1100,11 +1280,12 @@ body { margin: 0; background: var(--bd-paper); color: var(--bd-ink); font-family
 
 <!-- ───── 11 · 규칙 ───── -->
 <section class="bd-chapter" id="rules">
-  <div class="bd-kicker">11 · 설계 규칙</div>
+  <div class="bd-kicker">13 · 설계 규칙</div>
   <h2>구현할 때 지킬 것</h2>
   <div class="bd-grid2">
     <div class="bd-card"><h3>화면 말 대응표</h3><table class="bd-table"><tbody><tr><th>내부 말</th><th>화면</th></tr>
       <tr><td>login, sign in</td><td>"카카오 로그인"(단추만), 그 밖에는 "기록 지키기", "지키는 중"</td></tr>
+      <tr><td>/me (내 기록)</td><td>내 페이지. 단추 이름은 "나", 화면 제목 자리는 내 이름</td></tr>
       <tr><td>linked</td><td>카카오로 지키는 중이에요</td></tr>
       <tr><td>restored</td><td>카카오 기록을 불러왔어요</td></tr>
       <tr><td>merge</td><td>합치기, 기록을 합쳤어요</td></tr>
@@ -1115,11 +1296,12 @@ body { margin: 0; background: var(--bd-paper); color: var(--bd-ink); font-family
     </tbody></table></div>
     <div class="bd-card"><h3>규칙</h3>
       <div class="bd-rule"><span class="no">1</span><div><b>로그인을 요구하는 화면은 없어요.</b> 문제 풀기, 순위표, 도전장, 같이 달리기 모두 그대로예요. Apple HIG "Delay sign-in for as long as possible"(레퍼런스 6).</div></div>
-      <div class="bd-rule"><span class="no">2</span><div><b>노란 단추는 한 곳에만.</b> 내 기록 카드뿐이에요. 다른 자리는 그리로 가는 길만 알려요.</div></div>
+      <div class="bd-rule"><span class="no">2</span><div><b>노란 단추는 내 페이지에만.</b> 홈의 "불러오기 ›"와 축하 화면의 "지키기 ›"는 내 페이지로 가는 길만 알려요.</div></div>
       <div class="bd-rule"><span class="no">3</span><div><b>결과는 서버에 물어서 받아요.</b> 창 이동(리다이렉트)으로 받은 값을 믿지 않아요. 물을 때는 기기에만 있는 비밀을 함께 보내요(18.2).</div></div>
       <div class="bd-rule"><span class="no">4</span><div><b>기록을 덮어쓰는 일은 묻지 않고 하지 않아요.</b> 이 기기에 기록이 있으면 늘 합칠까요를 거쳐요. Google Play 게임 저장 가이드 "shouldn't automatically overwrite any data"(레퍼런스 2).</div></div>
       <div class="bd-rule"><span class="no">5</span><div><b>되돌릴 수 없는 일은 미리 숫자로.</b> 합치기 전에 합친 뒤의 푼 날과 연속을 보여 줘요.</div></div>
       <div class="bd-rule"><span class="no">6</span><div><b>시트의 첫 문장은 "남는 것".</b> 나가기와 끊기 모두 기록은 지우지 않는다는 것을 먼저 말해요.</div></div>
+      <div class="bd-rule"><span class="no">8</span><div><b>내 페이지로 가는 길은 늘 같은 자리.</b> 네 탭 모두 머리 오른쪽의 "나" 단추. 푼 적이 없어도 보여요.</div></div>
       <div class="bd-rule"><span class="no">7</span><div><b>권하는 말은 한 번.</b> 축하 화면의 한 줄은 연속 3일째 한 번뿐이고, 도착 화면마다 띄우지 않아요.</div></div>
     </div>
   </div>
@@ -1127,7 +1309,7 @@ body { margin: 0; background: var(--bd-paper); color: var(--bd-ink); font-family
 
 <!-- ───── 12 · 레퍼런스 ───── -->
 <section class="bd-chapter" id="refs">
-  <div class="bd-kicker">12 · 레퍼런스</div>
+  <div class="bd-kicker">14 · 레퍼런스</div>
   <h2>참고한 제품과 문서</h2>
   <div class="bd-grid2 bd-refs">
     <div class="bd-card"><h3>기기 기록과 계정 기록이 만날 때</h3><ul>
@@ -1145,29 +1327,31 @@ body { margin: 0; background: var(--bd-paper); color: var(--bd-ink); font-family
   </div>
 </section>
 
-<!-- ───── 13 · 순서 · 질문 ───── -->
+<!-- ───── 15 · 순서 · 질문 ───── -->
 <section class="bd-chapter" id="next">
-  <div class="bd-kicker">13 · 나눠 올릴 순서와 열린 질문</div>
-  <h2>서버 → 화면 → 실기기 순서로 올려요</h2>
+  <div class="bd-kicker">15 · 나눠 올릴 순서와 열린 질문</div>
+  <h2>내 페이지 → 서버 → 로그인 화면 → 실기기 순서로 올려요</h2>
   <div class="bd-grid2">
     <div class="bd-card"><h3>나눠 올릴 순서</h3>
       <div class="bd-rule"><span class="no">1</span><div><b>L1 · 설계</b> — <code>DESIGN.md</code> 18장과 이 시안.</div></div>
-      <div class="bd-rule"><span class="no">2</span><div><b>L2-a · 서버</b> — <code>0008_auth.sql</code>, <code>/api/auth/*</code>, 합치기, <code>merged_into</code> 따라가기. 허브 <code>/token</code>과 JWKS는 테스트에서 가짜로.</div></div>
-      <div class="bd-rule"><span class="no">3</span><div><b>L2-b · 화면</b> — 내 기록 카드, 시트 넷, 축하 화면의 한 줄, <code>/privacy</code>, 기기 저장소 갈아 끼우기와 나가기.</div></div>
-      <div class="bd-rule"><span class="no">4</span><div><b>확인</b> — 로컬 허브 가짜 로그인 한 바퀴 → 진짜 카카오 → iOS 홈 화면 앱 실기기(합칠까요가 뜨는지까지).</div></div>
+      <div class="bd-rule"><span class="no">2</span><div><b>L2-0 · 내 페이지</b> — 네 탭 머리의 "나", 내 페이지 머리(이름 · 상태 · 이름 바꾸기), 맨 아래 링클 목록, 홈의 처음 한 줄. 로그인 없이도 쓸모가 있어서 먼저 올려요.</div></div>
+      <div class="bd-rule"><span class="no">3</span><div><b>L2-a · 서버</b> — <code>0008_auth.sql</code>, <code>/api/auth/*</code>, 합치기, <code>merged_into</code> 따라가기. 허브 <code>/token</code>과 JWKS는 테스트에서 가짜로.</div></div>
+      <div class="bd-rule"><span class="no">4</span><div><b>L2-b · 로그인 화면</b> — 로그인 카드, 시트 넷, 카카오 연결 목록, 축하 화면의 한 줄, <code>/privacy</code>, 기기 저장소 갈아 끼우기와 나가기.</div></div>
+      <div class="bd-rule"><span class="no">5</span><div><b>확인</b> — 로컬 허브 가짜 로그인 한 바퀴 → 진짜 카카오 → iOS 홈 화면 앱 실기기(합칠까요가 뜨는지까지).</div></div>
     </div>
     <div class="bd-card"><h3>정한 것과 남은 질문</h3>
-      <div class="bd-rule"><span class="bd-decided">결정됨</span><div style="margin-left:8px"><b>고를 수 있는 로그인, 카카오 하나</b> — 로그인 벽 없음 (2026-11-26)</div></div>
-      <div class="bd-rule"><span class="bd-decided">결정됨</span><div style="margin-left:8px"><b>기록이 둘이면 묻고 합치기</b> (2026-11-26)</div></div>
-      <div class="bd-rule"><span class="bd-decided">결정됨</span><div style="margin-left:8px"><b>내 기록 + 연속 3일째 한 번</b>, 이 기기에서 나가기, <code>/privacy</code> (2026-11-26)</div></div>
-      <div class="bd-rule q"><div><b>Q1 · 3일째 권하는 줄의 자리</b> — <i>시안은 도착 화면이 아니라 그 앞에 뜨는 연속 축하 화면에 둬요. 3일째에는 늘 축하 화면이 먼저 떠서예요.</i></div></div>
-      <div class="bd-rule q"><div><b>Q2 · 합칠 때 이름</b> — <i>시안은 카카오 쪽 이름(파란 수달 4821)을 써요. 다른 기기들이 이미 그 이름으로 보이고 있어서예요.</i></div></div>
-      <div class="bd-rule q"><div><b>Q3 · 처리방침의 문의처</b> — <i>시안은 "링클 정보 화면의 연락처"라고 썼지만 지금 그런 연락처가 없어요. 메일 주소를 하나 정해 주세요.</i></div></div>
+      <div class="bd-rule"><span class="bd-decided">결정됨</span><div style="margin-left:8px"><b>고를 수 있는 로그인, 카카오 하나</b>, 기록이 둘이면 묻고 합치기 (2026-11-26)</div></div>
+      <div class="bd-rule"><span class="bd-decided">결정됨</span><div style="margin-left:8px"><b>3일째 한 번</b>, 이 기기에서 나가기, <code>/privacy</code> (2026-11-26)</div></div>
+      <div class="bd-rule q"><div><b>Q1 · 내 페이지로 가는 문</b> — <i>시안은 방향 A(네 탭 머리의 "나")예요. 아래 탭은 네 개 그대로.</i></div></div>
+      <div class="bd-rule q"><div><b>Q2 · 화면 이름</b> — <i>단추 이름은 "나", 화면은 제목 대신 내 이름이 맨 위에 와요. 주소는 <code>/me</code> 그대로.</i></div></div>
+      <div class="bd-rule q"><div><b>Q3 · 3일째 권하는 줄의 자리</b> — <i>도착 화면 앞에 뜨는 연속 축하 화면이에요. 3일째에는 늘 이 화면이 먼저 떠서예요.</i></div></div>
+      <div class="bd-rule q"><div><b>Q4 · 합칠 때 이름</b> — <i>카카오 쪽 이름을 써요. 다른 기기에서 이미 그 이름으로 보이고 있어서예요.</i></div></div>
+      <div class="bd-rule q"><div><b>Q5 · 처리방침의 문의처</b> — <i>지금 링클에는 연락처가 없어요. 메일 주소를 하나 정해 주세요.</i></div></div>
     </div>
   </div>
 </section>
 
-<footer class="bd-foot">login-kakao 브랜치(main 4673d30) · 설계 문서 18장 · auth-hub 설계 5.1 · 5.3 · 7.6 · 2026-11-26. 화면 속 이름과 숫자는 예시예요.</footer>
+<footer class="bd-foot">login-kakao 브랜치(main 4673d30) · 설계 문서 18장 · auth-hub 설계 5.1 · 5.3 · 7.6 · 2026-11-27. 화면 속 이름과 숫자는 예시예요.</footer>
 </main>
 
 
