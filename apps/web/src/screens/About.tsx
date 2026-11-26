@@ -31,6 +31,10 @@ export function About() {
           </ul>
         </Card>
       </Section>
+
+      <Link to="/privacy" className="press mx-auto mt-6 flex h-10 items-center rounded-full px-4 text-[13px] font-medium text-ink-2">
+        개인정보 처리방침
+      </Link>
     </main>
   )
 }

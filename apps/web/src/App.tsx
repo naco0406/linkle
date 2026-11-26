@@ -6,6 +6,7 @@ import { Game } from './screens/Game'
 import { Me } from './screens/Me'
 import { Home } from './screens/Home'
 import { About } from './screens/About'
+import { Privacy } from './screens/Privacy'
 import { Book } from './screens/Book'
 import { FriendsTab } from './screens/FriendsTab'
 import { PuzzlePage } from './screens/Puzzle'
@@ -13,6 +14,7 @@ import { Yesterday } from './screens/Yesterday'
 import { ChallengePage } from './screens/Challenge'
 
 import { TabBar } from './ui/TabBar'
+import { AuthLayer } from './ui/Login'
 
 // 관리자 화면은 따로 받는다. 일반 방문자의 첫 화면을 무겁게 하지 않는다
 const Admin = lazy(() => import('./screens/Admin').then(m => ({ default: m.Admin })))
@@ -51,6 +53,7 @@ function Shell() {
     <div className="shell" data-tabs={tabs ? 'on' : 'off'}>
       <Outlet />
       {tabs && <TabBar />}
+      <AuthLayer />
     </div>
   )
 }
@@ -83,6 +86,7 @@ export function App() {
           <Route path="/room/:code" element={later(<RoomPage />)} />
           <Route path="/me" element={<Me />} />
           <Route path="/about" element={<About />} />
+          <Route path="/privacy" element={<Privacy />} />
         </Route>
         <Route
           path="/admin"

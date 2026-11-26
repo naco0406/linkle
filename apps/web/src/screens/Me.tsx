@@ -1,13 +1,15 @@
-import { useMemo, useState, type ReactNode } from 'react'
-import { BookOpen, ChevronLeft, ChevronRight, RefreshCw, Share, Smartphone, SquarePlus } from 'lucide-react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { BookOpen, ChevronLeft, ChevronRight, LogOut, RefreshCw, Share, Shield, Smartphone, SquarePlus, Unlink } from 'lucide-react'
 import { Link, useNavigate } from 'react-router'
 import { addMonths, animalOf, averageMoves, bestsOf, formatClock, formatDurationShort, kstDate, monthGrid, streakOn, type Stats } from '@linkle/core'
 import { renamePlayer } from '../game/api'
+import { leave, refresh, unlink, useAuth } from '../game/auth'
 import { rerollSalt, useMyName } from '../game/player'
 import { useInstall } from '../game/pwa'
 import { useStats } from '../game/stats'
 import { now, useGame } from '../game/store'
-import { Card, formatDateKo, StatTile } from '../ui/cards'
+import { Card, Cta, formatDateKo, StatTile, TextButton } from '../ui/cards'
+import { KakaoMark, LoginCard } from '../ui/Login'
 import { Sheet } from '../ui/parts'
 import { Flame, streakLine } from '../ui/Streak'
 import { Distribution } from './Yesterday'
@@ -18,24 +20,31 @@ import { Distribution } from './Yesterday'
  *   연속 기록과 달력: 푼 날을 파랑으로, 이어진 날은 옅은 띠로 잇는다. 푼 날을 누르면 그날의 결과가 보인다
  *   숫자: 푼 날, 최고 연속, 평균 이동, 가장 적은 이동, 가장 빠른 도착
  *   이동 횟수 분포
- *   링클 목록: 홈 화면에 추가, 출처와 라이선스
+ *   로그인 카드(지키기 전): 기록이 있으면 "지켜 둘까요", 없으면 "불러올까요"(18.6)
+ *   카카오 연결(지키는 중): 언제부터, 이 기기에서 나가기, 연결 끊기
+ *   링클 목록: 홈 화면에 추가, 처리방침, 출처와 라이선스
  * 기록은 오늘의 문제만 센다. 랭킹이나 다른 사람과의 비교는 두지 않는다(설계 문서 8장과 같은 이유).
  */
 export function Me() {
   const stats = useStats(s => s.stats)
   const today = useGame(s => s.today?.date) ?? kstDate(now())
   const empty = stats.played === 0
+  const linked = useAuth(s => s.linked)
+  // 다른 기기에서 끊었거나 이 기기가 이미 합쳐졌을 수 있다. 열 때마다 서버와 맞춘다
+  useEffect(() => void refresh(), [])
 
   return (
     <main className="mx-auto flex w-full max-w-[440px] flex-1 flex-col px-4 min-[360px]:px-5 pb-6 pt-[env(safe-area-inset-top)]">
       <header className="flex h-14 items-center">
         <Back />
       </header>
-      <Identity />
+      <Identity linked={Boolean(linked)} empty={empty} />
 
       <div className="flex flex-col gap-3">
-        {empty ? <Empty /> : <Records stats={stats} today={today} />}
+        {!linked && <LoginCard played={stats.played} />}
+        {empty ? <Empty quiet={!linked} /> : <Records stats={stats} today={today} />}
       </div>
+      {linked && <KakaoList since={linked.since} />}
       <LinkleList />
     </main>
   )
@@ -55,7 +64,7 @@ function Back() {
 }
 
 /** 머리: 내 동물 원과 이름이 화면 제목이다. 그 아래 한 줄이 지금 상태, 오른쪽이 이름 다시 뽑기 */
-function Identity() {
+function Identity({ linked, empty }: { linked: boolean; empty: boolean }) {
   const name = useMyName()
   const [busy, setBusy] = useState(false)
   const reroll = () => {
@@ -74,10 +83,17 @@ function Identity() {
       </span>
       <div className="min-w-0 flex-1">
         <h1 className="truncate text-[22px] font-bold leading-[30px] text-ink">{name}</h1>
-        <p className="mt-0.5 flex items-center gap-1.5 text-[14px] leading-5 text-ink-2">
-          <Smartphone className="h-4 w-4 flex-none" strokeWidth={1.75} aria-hidden />
-          기록이 이 기기에만 있어요
-        </p>
+        {linked ? (
+          <p className="mt-0.5 flex items-center gap-1.5 text-[14px] font-semibold leading-5 text-primary">
+            <KakaoMark />
+            카카오로 지키는 중이에요
+          </p>
+        ) : (
+          <p className="mt-0.5 flex items-center gap-1.5 text-[14px] leading-5 text-ink-2">
+            {!empty && <Smartphone className="h-4 w-4 flex-none" strokeWidth={1.75} aria-hidden />}
+            {empty ? '아직 푼 문제가 없어요' : '기록이 이 기기에만 있어요'}
+          </p>
+        )}
       </div>
       <button
         onClick={reroll}
@@ -92,9 +108,10 @@ function Identity() {
   )
 }
 
-function Empty() {
+/** 아직 푼 문제가 없을 때. 위에 카카오 단추가 있으면(quiet) 주 단추를 두 번째 단추 모양으로 낮춘다 */
+function Empty({ quiet }: { quiet: boolean }) {
   return (
-    <Card lift aria-label="내 기록">
+    <Card lift={!quiet} aria-label="내 기록">
       <div className="flex items-center gap-4">
         <span className="grid h-16 w-16 flex-none place-items-center rounded-full bg-[#f1f4f8]">
           <Flame size={36} lit={false} />
@@ -104,7 +121,7 @@ function Empty() {
           <p className="text-[15px] leading-[22px] text-ink-2">오늘의 링클을 풀면 연속 기록과 이동 횟수가 여기에 쌓여요.</p>
         </div>
       </div>
-      <Link to="/" className="press mt-5 flex h-14 w-full items-center justify-center rounded-full bg-primary text-[17px] font-semibold text-white">
+      <Link to="/" className={`press mt-5 flex h-14 w-full items-center justify-center rounded-full text-[17px] font-semibold ${quiet ? 'bg-secondary text-primary' : 'bg-primary text-white'}`}>
         오늘의 링클 풀기
       </Link>
     </Card>
@@ -282,6 +299,9 @@ function LinkleList() {
               홈 화면에 추가
             </ListItem>
           )}
+          <ListItem icon={<Shield className="h-5 w-5" strokeWidth={1.75} aria-hidden />} to="/privacy">
+            개인정보 처리방침
+          </ListItem>
           <ListItem icon={<BookOpen className="h-5 w-5" strokeWidth={1.75} aria-hidden />} to="/about">
             출처와 라이선스
           </ListItem>
@@ -291,6 +311,70 @@ function LinkleList() {
       {howTo && <IosInstall onClose={() => setHowTo(false)} />}
     </section>
   )
+}
+
+/** 맨 아래 "카카오 연결"(지키는 중일 때만): 언제부터, 이 기기에서 나가기, 연결 끊기. 둘 다 확인 시트를 한 번 거친다 */
+function KakaoList({ since }: { since: number | null }) {
+  const [ask, setAsk] = useState<'leave' | 'unlink' | null>(null)
+  return (
+    <section className="mt-5" aria-label="카카오 연결">
+      <h2 className="mb-2 px-1 text-[14px] font-semibold leading-5 text-ink-2">카카오 연결</h2>
+      <Card className="!p-0">
+        <ul className="py-1">
+          <li className="flex h-[52px] items-center gap-3 px-5 text-[16px] text-ink">
+            <KakaoMark size={20} />
+            <span className="flex-1">카카오</span>
+            {since !== null && <span className="text-[14px] text-ink-2">{formatSince(since)}부터</span>}
+          </li>
+          <ListItem icon={<LogOut className="h-5 w-5" strokeWidth={1.75} aria-hidden />} onClick={() => setAsk('leave')}>
+            이 기기에서 나가기
+          </ListItem>
+          <ListItem icon={<Unlink className="h-5 w-5" strokeWidth={1.75} aria-hidden />} onClick={() => setAsk('unlink')}>
+            연결 끊기
+          </ListItem>
+        </ul>
+      </Card>
+      {ask === 'leave' && (
+        <Sheet title="이 기기에서 나갈까요?" onClose={() => setAsk(null)}>
+          <p className="text-[15px] leading-[23px] text-ink-2">기록은 카카오에 그대로 있어요. 이 기기는 로그인하기 전으로 돌아가고, 다시 카카오로 로그인하면 기록이 돌아와요.</p>
+          <p className="mt-2 text-[14px] leading-[21px] text-ink-2">잠깐 쓴 기기라면 나가 두세요.</p>
+          <Cta onClick={leave} className="mt-5">
+            나가기
+          </Cta>
+          <div className="mt-1 flex justify-center">
+            <TextButton onClick={() => setAsk(null)} className="!text-ink-2">
+              그만두기
+            </TextButton>
+          </div>
+        </Sheet>
+      )}
+      {ask === 'unlink' && (
+        <Sheet title="카카오 연결을 끊을까요?" onClose={() => setAsk(null)}>
+          <p className="text-[15px] leading-[23px] text-ink-2">끊으면 다른 기기에서 이 기록을 불러올 수 없어요. 이 기기의 기록은 그대로 남아요.</p>
+          <p className="mt-2 text-[14px] leading-[21px] text-ink-2">링클이 가진 카카오 연결 정보는 바로 지워요.</p>
+          <Cta
+            onClick={() => {
+              setAsk(null)
+              void unlink()
+            }}
+            className="mt-5 !bg-[#d64541]"
+          >
+            연결 끊기
+          </Cta>
+          <div className="mt-1 flex justify-center">
+            <TextButton onClick={() => setAsk(null)} className="!text-ink-2">
+              그만두기
+            </TextButton>
+          </div>
+        </Sheet>
+      )}
+    </section>
+  )
+}
+
+function formatSince(ms: number): string {
+  const d = new Date(ms + 9 * 3600_000)
+  return `${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일`
 }
 
 function ListItem({ icon, children, to, onClick }: { icon: ReactNode; children: ReactNode; to?: string; onClick?: () => void }) {

@@ -9,6 +9,7 @@ import { useEmoji } from '../game/useEmoji'
 import { Card, Countdown, Cta, formatDateKo, HowTo, kindOfEmoji, Parts, Route, Sq } from '../ui/cards'
 import { Help, Spinner, Toast } from '../ui/parts'
 import { shareRun } from '../ui/share'
+import { useAuth } from '../game/auth'
 import { MeButton } from '../ui/MeButton'
 import { StreakCard, StreakChip } from '../ui/Streak'
 import { YesterdayPreview } from './Yesterday'
@@ -29,6 +30,7 @@ export function Home({ run }: { run: Run | null }) {
   const noPuzzle = useGame(s => s.noPuzzle)
   const ended = useGame(s => s.ended)
   const navigate = useNavigate()
+  const linked = useAuth(s => s.linked !== null)
 
   return (
     <div className="mx-auto flex w-full max-w-[440px] flex-1 flex-col justify-center px-4 min-[360px]:px-5 pb-6">
@@ -67,6 +69,12 @@ export function Home({ run }: { run: Run | null }) {
       <div id="streak" className="mt-3">
         {stats.played > 0 ? <StreakCard stats={stats} today={date} /> : <HowTo />}
       </div>
+      {/* 새 기기를 막 연 사람에게 다른 기기의 기록을 불러오는 길(설계 문서 18.6). 노란 단추는 내 페이지에만 둔다 */}
+      {stats.played === 0 && !linked && (
+        <Link to="/me" className="press mx-auto mt-3 flex min-h-10 items-center rounded-full px-4 text-center text-[14px] leading-5 text-ink-2">
+          다른 기기에서 하던 기록이 있나요?&nbsp;<b className="font-semibold text-primary">불러오기 ›</b>
+        </Link>
+      )}
       {/* 오늘을 끝낸 사람에게만 어제의 링클을 권한다. 시작 전에는 오늘 문제에 집중하게 한다 */}
       {finished && (
         <div className="mt-3">

@@ -411,7 +411,10 @@ async function merge(request: Request, db: D1Database, now: number): Promise<Res
 async function me(request: Request, db: D1Database): Promise<Response> {
   const playerId = queryPlayer(request)
   const row = await db.prepare('SELECT idp, created_at FROM identities WHERE player_id = ?1').bind(playerId).first<{ idp: string; created_at: number }>()
-  return json({ linked: row ? { idp: row.idp, since: row.created_at } : null, mergedInto: await mergedInto(db, playerId) })
+  // 이 기기가 이미 다른 플레이어에 합쳐졌으면(다른 탭이 합쳤다) 그쪽을 알려 준다. 기기가 따라 옮긴다
+  const target = await mergedInto(db, playerId)
+  const owner = target ? await db.prepare('SELECT idp FROM identities WHERE player_id = ?1').bind(target).first<{ idp: string }>() : null
+  return json({ linked: row ? { idp: row.idp, since: row.created_at } : null, mergedInto: target ? { ...(await playerOut(db, target)), idp: owner?.idp ?? null } : null })
 }
 
 /** 연결 끊기. 지우는 것은 연결 정보 한 줄이고, 기록은 이 플레이어에 그대로 남는다(18.1) */

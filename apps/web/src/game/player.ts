@@ -19,7 +19,7 @@ export function playerId(): string {
   }
   cached = newUuid()
   try {
-    // 닉네임(무한 모드)이 같은 키에 들어올 수 있게 객체로 저장한다
+    // 이름 숫자(salt)와 로그인 표시(linked)가 같은 키에 들어오므로 객체로 저장한다
     localStorage.setItem(PLAYER_KEY, JSON.stringify({ id: cached }))
   } catch {
     // 저장소를 쓸 수 없는 환경(일부 사생활 보호 모드)에서는 탭을 닫을 때까지만 같은 id를 쓴다
@@ -46,7 +46,7 @@ export function myName(): string {
 export function rerollSalt(): number {
   const salt = (playerSalt() % 999_999) + 1 + Math.floor(Math.random() * 1000)
   try {
-    localStorage.setItem(PLAYER_KEY, JSON.stringify({ id: playerId(), salt }))
+    localStorage.setItem(PLAYER_KEY, JSON.stringify({ ...savedPlayer(), id: playerId(), salt }))
   } catch {
     // 저장하지 못해도 이번 화면에서는 새 이름을 쓴다
   }
@@ -75,4 +75,29 @@ function newUuid(): string {
   b[8] = (b[8]! & 0x3f) | 0x80
   const h = Array.from(b, x => x.toString(16).padStart(2, '0')).join('')
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`
+}
+
+/** 이 기기의 플레이어 줄 그대로. 없거나 깨졌으면 빈 객체 */
+function savedPlayer(): Record<string, unknown> {
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem(PLAYER_KEY) ?? 'null')
+    return saved && typeof saved === 'object' ? (saved as Record<string, unknown>) : {}
+  } catch {
+    return {}
+  }
+}
+
+/** 이 기기가 로그인으로 지키는 중인지(설계 문서 18.5). 화면을 바로 그리려고 두고, 내 페이지를 열 때 서버와 맞춘다 */
+export function linkedIdp(): string | null {
+  const v = savedPlayer().linked
+  return typeof v === 'string' ? v : null
+}
+
+export function setLinkedIdp(idp: string | null): void {
+  try {
+    const { linked: _, ...rest } = savedPlayer()
+    localStorage.setItem(PLAYER_KEY, JSON.stringify({ ...rest, id: playerId(), ...(idp ? { linked: idp } : {}) }))
+  } catch {
+    // 저장하지 못해도 서버가 기억한다. 다음에 내 페이지를 열 때 다시 맞춘다
+  }
 }

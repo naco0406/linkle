@@ -1,6 +1,7 @@
 import { useEffect, useId, useState, type CSSProperties } from 'react'
-import { ChevronRight } from 'lucide-react'
-import { Link } from 'react-router'
+import { ChevronRight, X } from 'lucide-react'
+import { Link, useNavigate } from 'react-router'
+import { useAuth } from '../game/auth'
 import { streakOn, weekOf, type Stats, type WeekDay } from '@linkle/core'
 import './streak.css'
 
@@ -231,10 +232,60 @@ export function StreakCelebration({ stats, today, onDone }: { stats: Stats; toda
         <div className="cel__rise mt-8 w-full rounded-[20px] bg-white p-5 short:mt-4 short:p-4" style={{ animationDelay: '0.5s' }}>
           <WeekRow week={weekOf(stats, today)} litDate={shown === count ? today : undefined} />
         </div>
+        {count === 3 && <ProtectNudge onGo={onDone} />}
         <button onClick={onDone} autoFocus className="press mt-auto h-14 w-full flex-none rounded-full bg-primary text-[17px] font-semibold text-white short:mt-4">
           계속
         </button>
       </div>
+    </div>
+  )
+}
+
+/** 축하 화면의 "기록 지키기" 한 줄을 보였는지(설계 문서 18.6). 한 번만 보인다 */
+const NUDGE_KEY = 'linkle:nudge:v1'
+
+/**
+ * 로그인하지 않은 사람의 연속 3일째에 한 번: "기록을 지켜 둘까요?" 한 줄. 지킬 기록이 생겼다고 느끼는 순간이다.
+ * 누르면 내 페이지의 로그인 카드로 간다(노란 단추는 내 페이지에만). 닫든 안 닫든 다시 나오지 않는다
+ */
+function ProtectNudge({ onGo }: { onGo: () => void }) {
+  const linked = useAuth(s => s.linked !== null)
+  const navigate = useNavigate()
+  const [show, setShow] = useState(() => {
+    try {
+      return localStorage.getItem(NUDGE_KEY) === null
+    } catch {
+      return false
+    }
+  })
+  useEffect(() => {
+    if (!show || linked) return
+    try {
+      localStorage.setItem(NUDGE_KEY, String(Date.now()))
+    } catch {
+      // 저장하지 못하면 다음 3일째에 한 번 더 보일 수 있다
+    }
+  }, [show, linked])
+  if (!show || linked) return null
+  return (
+    <div className="cel__rise mt-3 flex w-full items-center gap-3 rounded-2xl bg-white py-3 pl-4 pr-2" style={{ animationDelay: '0.6s' }}>
+      <p className="min-w-0 flex-1 text-[14px] leading-5 text-ink-2">
+        <b className="block text-[15px] font-semibold leading-[22px] text-ink">기록을 지켜 둘까요?</b>
+        기기를 바꿔도 연속이 이어져요
+      </p>
+      <button
+        onClick={() => {
+          onGo()
+          navigate('/me')
+        }}
+        className="press flex h-10 flex-none items-center rounded-full px-2 text-[14px] font-semibold text-primary"
+      >
+        지키기
+        <ChevronRight className="h-4 w-4" aria-hidden />
+      </button>
+      <button onClick={() => setShow(false)} aria-label="닫기" className="press grid h-8 w-8 flex-none place-items-center rounded-full text-[#9aa4b0]">
+        <X className="h-4 w-4" aria-hidden />
+      </button>
     </div>
   )
 }
