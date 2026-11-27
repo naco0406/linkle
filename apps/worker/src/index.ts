@@ -1,7 +1,7 @@
 import { kstDate, nextKstMidnight } from '@linkle/core'
 import { BOOK_SOURCES, boardOf, findDaily, findPuzzle, findRunForFinish, listArchive, listBook, listCommunity, puzzleInfo, rankOf, saveFinish, startRun, type BookSource, type CommunitySort } from './db.ts'
 import { HttpError, json, readJson } from './http.ts'
-import { admin } from './admin.ts'
+import { admin, finishAdminKakao } from './admin.ts'
 import { toPublic } from './daily.ts'
 import { dailyJob, ensureStats, olderDayJob, verifyLeaders, yesterdayOf } from './job.ts'
 import { runKindFor, settle } from './rules.ts'
@@ -82,7 +82,7 @@ function route(request: Request, path: string, env: Env): Promise<Response> | Re
   if (path.startsWith('/api/admin/')) return admin(request, env, wikiApi(env.WIKI_USER_AGENT || DEFAULT_USER_AGENT), path)
   if (path === '/api/health') return json({ ok: true, serverNow: Date.now(), date: kstDate(Date.now()) })
   // 카카오 로그인(설계 문서 18장)
-  if (path.startsWith('/api/auth/') || path === '/api/me/records') return authRoute(request, env, path)
+  if (path.startsWith('/api/auth/') || path === '/api/me/records') return authRoute(request, env, path, { admin: (purpose, iss, claims) => finishAdminKakao(env, purpose, iss, claims) })
   if (path === '/api/today') {
     allow(request, 'GET')
     return today(env)

@@ -260,7 +260,10 @@ function publicResult(r: Stored): Record<string, unknown> {
 
 // ── 경로 ──
 
-type Deps = { hub?: Hub; now?: () => number }
+export type AdminPurpose = 'admin-login' | 'admin-link'
+/** 관리자 화면의 카카오 로그인이 끝났을 때(admin.ts). 확인한 로그인을 받아 쿠키와 이동할 곳을 정한다 */
+export type AdminFinish = (purpose: AdminPurpose, iss: string, claims: Claims) => Promise<Response>
+type Deps = { hub?: Hub; now?: () => number; admin?: AdminFinish }
 
 export async function authRoute(request: Request, env: AuthEnv, path: string, deps: Deps = {}): Promise<Response> {
   const now = deps.now?.() ?? Date.now()
@@ -271,7 +274,7 @@ export async function authRoute(request: Request, env: AuthEnv, path: string, de
       return start(request, env.DB, hub(), now)
     case '/api/auth/callback':
       allow(request, 'GET')
-      return callback(request, env.DB, hub(), now)
+      return callback(request, env.DB, hub(), now, deps.admin)
     case '/api/auth/result':
       allow(request, 'GET')
       return result(request, env.DB, now)
@@ -315,12 +318,18 @@ async function start(request: Request, db: D1Database, hub: Hub, now: number): P
   const linked = await db.prepare('SELECT 1 AS x FROM identities WHERE player_id = ?1').bind(playerId).first()
   if (linked) throw new HttpError(409, 'linked')
 
+  const { state, url } = await newState(db, hub, { playerId, secretHash: b.pollSecretHash, purpose: 'player' }, now)
+  return json({ state, url })
+}
+
+/** 로그인 도중의 요청을 만들고 허브의 authorize 주소를 돌려준다 */
+async function newState(db: D1Database, hub: Hub, row: { playerId: string; secretHash: string; purpose: string }, now: number): Promise<{ state: string; url: string }> {
   const state = randomToken()
   const nonce = randomToken()
   const codeVerifier = randomToken()
   await db
-    .prepare('INSERT INTO auth_states (state, player_id, poll_secret_hash, nonce, code_verifier, created_at, expires_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)')
-    .bind(state, playerId, b.pollSecretHash, nonce, codeVerifier, now, now + STATE_TTL_MS)
+    .prepare('INSERT INTO auth_states (state, player_id, poll_secret_hash, nonce, code_verifier, created_at, expires_at, purpose) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)')
+    .bind(state, row.playerId, row.secretHash, nonce, codeVerifier, now, now + STATE_TTL_MS, row.purpose)
     .run()
   const { config } = hub
   const url = new URL(`${config.issuer}/authorize`)
@@ -335,10 +344,49 @@ async function start(request: Request, db: D1Database, hub: Hub, now: number): P
     code_challenge_method: 'S256',
     provider: config.provider,
   }).toString()
-  return json({ state, url: url.toString() })
+  return { state, url: url.toString() }
 }
 
-type StateRow = { state: string; player_id: string; poll_secret_hash: string; nonce: string; code_verifier: string; result: string | null; expires_at: number }
+// ── 관리자 화면의 카카오 로그인 (18.13) ──
+// 관리자 화면은 데스크톱 브라우저에서 쓰므로 홈 화면 앱 문제가 없다. 그래서 결과를 묻지 않고 같은 창에서 돌아온다.
+// 대신 시작한 브라우저와 돌아온 브라우저가 같아야 한다: 시작할 때 쿠키에 비밀을 두고, 돌아왔을 때 그 해시를 견준다.
+
+const BIND = 'linkle_auth_bind'
+const bindCookie = (value: string, maxAge: number) => `${BIND}=${value}; Path=/api/auth/callback; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`
+
+/** 관리자 로그인을 시작한다: 이 브라우저에 묶은 요청을 만들고 허브로 보낸다 */
+export async function startAdmin(env: AuthEnv, purpose: AdminPurpose, deps: { hub?: Hub; now?: number } = {}): Promise<Response> {
+  const hub = deps.hub ?? hubOf(env)
+  const bind = randomToken()
+  const { url } = await newState(env.DB, hub, { playerId: 'admin', secretHash: await sha256(bind), purpose }, deps.now ?? Date.now())
+  return new Response(null, { status: 302, headers: { location: url, 'set-cookie': bindCookie(bind, STATE_TTL_MS / 1000), 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' } })
+}
+
+async function adminCallback(request: Request, db: D1Database, hub: Hub, row: StateRow, admin?: AdminFinish): Promise<Response> {
+  const q = new URL(request.url).searchParams
+  const back = (kakao: string) => new Response(null, { status: 302, headers: { location: `/admin?kakao=${kakao}`, 'set-cookie': bindCookie('', 0), 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' } })
+  // 한 번 쓴 요청은 다시 받지 않는다
+  const used = await db.prepare(`UPDATE auth_states SET result = '{"status":"used"}' WHERE state = ?1 AND result IS NULL`).bind(row.state).run()
+  if ((used.meta.changes ?? 0) === 0) return back('expired')
+  const cookie = (request.headers.get('cookie') ?? '').split(/;\s*/).find(c => c.startsWith(`${BIND}=`))?.slice(BIND.length + 1) ?? ''
+  if (!TOKEN.test(cookie) || !same(await sha256(cookie), row.poll_secret_hash)) return back('failed')
+  if (q.get('iss') !== hub.config.issuer) return back('failed')
+  if (q.get('error')) return back(q.get('error') === 'access_denied' ? 'cancelled' : 'failed')
+  try {
+    const code = q.get('code')
+    if (!code) throw new LoginFailed('no_code')
+    const claims = await hub.verify(await hub.exchange(code, row.code_verifier), row.nonce)
+    if (!admin) return back('failed')
+    const res = await admin(row.purpose as AdminPurpose, hub.config.issuer, claims)
+    res.headers.append('set-cookie', bindCookie('', 0))
+    return res
+  } catch (e) {
+    if (!(e instanceof LoginFailed)) console.error('관리자 로그인 실패', e)
+    return back('failed')
+  }
+}
+
+type StateRow = { state: string; player_id: string; poll_secret_hash: string; nonce: string; code_verifier: string; result: string | null; expires_at: number; purpose: string }
 
 async function findState(db: D1Database, state: string | null, now: number): Promise<StateRow | null> {
   if (!state || !TOKEN.test(state)) return null
@@ -346,10 +394,11 @@ async function findState(db: D1Database, state: string | null, now: number): Pro
   return row && row.expires_at > now ? row : null
 }
 
-async function callback(request: Request, db: D1Database, hub: Hub, now: number): Promise<Response> {
+async function callback(request: Request, db: D1Database, hub: Hub, now: number, admin?: AdminFinish): Promise<Response> {
   const q = new URL(request.url).searchParams
   const row = await findState(db, q.get('state'), now)
   if (!row) return page('expired')
+  if (row.purpose !== 'player') return adminCallback(request, db, hub, row, admin)
   // 새로 고침이나 두 번 온 콜백: 이미 정한 결과를 그대로 보여 준다
   if (row.result) return page(pageOf(JSON.parse(row.result) as Stored))
 
@@ -385,7 +434,7 @@ async function result(request: Request, db: D1Database, now: number): Promise<Re
 
 async function owned(db: D1Database, state: string | null, secret: unknown, now: number): Promise<StateRow> {
   const row = await findState(db, state, now)
-  if (!row) throw new HttpError(404, 'state_not_found')
+  if (!row || row.purpose !== 'player') throw new HttpError(404, 'state_not_found')
   if (typeof secret !== 'string' || !TOKEN.test(secret) || !same(await sha256(secret), row.poll_secret_hash)) throw new HttpError(404, 'state_not_found')
   return row
 }

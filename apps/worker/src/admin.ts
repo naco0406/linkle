@@ -3,13 +3,16 @@ import { HttpError, json, readJson } from './http.ts'
 import { canCallNow, dispatchRefill, queueLeft, readRefill, REFILL_BELOW, type RefillState } from './refill.ts'
 import { fillUpcoming } from './schedule.ts'
 import type { WikiApi } from './verify.ts'
+import { startAdmin, type AdminPurpose, type AuthEnv, type Claims } from './auth.ts'
 
 // 관리용 API.
 //   문제 채우기(GitHub Actions)는 Authorization: Bearer <ADMIN_TOKEN>으로 부른다.
 //   관리자 화면(/admin)은 비밀번호(ADMIN_PASSWORD)로 들어와 서명한 쿠키로 부른다.
+//   비밀번호로 들어온 관리자가 "내 카카오 등록"을 하면, 다음부터 그 카카오로도 들어온다(설계 문서 18.13).
+//   허브는 이메일을 주지 않으므로 링클 전용 번호(iss, sub)를 admin_identities 에 둔다.
 // Cloudflare API 토큰을 저장소에 두지 않으려고 만들었다. 할 수 있는 일은 문제를 넣고, 빼고, 순서를 바꾸고, 숨기는 것뿐이다.
 
-export type AdminEnv = { DB: D1Database; ADMIN_TOKEN?: string; ADMIN_PASSWORD?: string; GITHUB_DISPATCH_TOKEN?: string }
+export type AdminEnv = AuthEnv & { DB: D1Database; ADMIN_TOKEN?: string; ADMIN_PASSWORD?: string; GITHUB_DISPATCH_TOKEN?: string }
 
 const COOKIE = 'linkle_admin'
 const SESSION_DAYS = 30
@@ -72,6 +75,40 @@ async function login(request: Request, env: AdminEnv): Promise<Response> {
   const res = json({ ok: true })
   res.headers.append('set-cookie', cookieHeader(await sessionValue(env, expires), SESSION_DAYS * 86_400))
   return res
+}
+
+/** 세션 쿠키를 새로 만든다. 비밀번호와 열쇠가 설정되지 않았으면 만들지 않는다(그 쿠키는 어차피 통하지 않는다) */
+async function newSession(env: AdminEnv): Promise<string | null> {
+  if (!env.ADMIN_TOKEN || !env.ADMIN_PASSWORD) return null
+  const expires = Date.now() + SESSION_DAYS * 86_400_000
+  return cookieHeader(await sessionValue(env, expires), SESSION_DAYS * 86_400)
+}
+
+/**
+ * 관리자 화면의 카카오 로그인이 허브에서 돌아왔을 때(auth.ts 가 부른다).
+ *  - admin-link: 비밀번호로 들어온 관리자가 시작한 것이다. 이 로그인을 관리자로 등록한다
+ *  - admin-login: 등록된 로그인이면 들어온다. 아니면 들어오지 못한다
+ */
+export async function finishAdminKakao(env: AdminEnv, purpose: AdminPurpose, iss: string, claims: Claims): Promise<Response> {
+  const go = (kakao: string, cookie: string | null) => {
+    const headers = new Headers({ location: `/admin?kakao=${kakao}`, 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' })
+    if (cookie) headers.append('set-cookie', cookie)
+    return new Response(null, { status: 302, headers })
+  }
+  if (purpose === 'admin-link') {
+    await env.DB.prepare('INSERT INTO admin_identities (iss, sub, idp, created_at) VALUES (?1, ?2, ?3, ?4) ON CONFLICT DO NOTHING').bind(iss, claims.sub, claims.idp, Date.now()).run()
+    return go('linked', await newSession(env))
+  }
+  const known = await env.DB.prepare('SELECT 1 AS x FROM admin_identities WHERE iss = ?1 AND sub = ?2').bind(iss, claims.sub).first()
+  if (!known) return go('denied', null)
+  const cookie = await newSession(env)
+  return go(cookie ? 'in' : 'unavailable', cookie)
+}
+
+/** 등록된 카카오 목록(관리자 화면의 "카카오로 들어가기" 설정) */
+async function kakaoList(env: AdminEnv): Promise<Response> {
+  const { results } = await env.DB.prepare('SELECT idp, created_at FROM admin_identities ORDER BY created_at').all<{ idp: string; created_at: number }>()
+  return json({ items: results.map(r => ({ idp: r.idp, since: r.created_at })) })
 }
 
 function logout(): Response {
@@ -281,7 +318,15 @@ export async function admin(request: Request, env: AdminEnv, api: WikiApi, path:
   const m = request.method
   if (path === '/api/admin/login' && m === 'POST') return login(request, env)
   if (path === '/api/admin/logout' && m === 'POST') return logout()
+  if (path === '/api/admin/kakao/login' && m === 'GET') return startAdmin(env, 'admin-login')
   await authorize(request, env)
+  // 등록은 비밀번호(또는 이미 등록된 카카오)로 들어온 관리자만 시작할 수 있다
+  if (path === '/api/admin/kakao/link' && m === 'GET') return startAdmin(env, 'admin-link')
+  if (path === '/api/admin/kakao' && m === 'GET') return kakaoList(env)
+  if (path === '/api/admin/kakao' && m === 'DELETE') {
+    await env.DB.prepare('DELETE FROM admin_identities').run()
+    return json({ ok: true })
+  }
   if (path === '/api/admin/me' && m === 'GET') return json({ ok: true })
   if (path === '/api/admin/used' && m === 'GET') return usedTitles(env)
   if (path === '/api/admin/puzzles' && m === 'POST') return addPuzzles(request, env)

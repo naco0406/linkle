@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { createLocalJWKSet, exportJWK, generateKeyPair, SignJWT } from 'jose'
-import { authRoute, effectivePlayer, hasRecords, LoginFailed, sha256, STATE_TTL_MS, verifyIdToken, type Hub, type HubConfig } from './auth.ts'
+import { authRoute, effectivePlayer, hasRecords, LoginFailed, sha256, startAdmin, STATE_TTL_MS, verifyIdToken, type AdminPurpose, type Claims, type Hub, type HubConfig } from './auth.ts'
+import { finishAdminKakao } from './admin.ts'
 import { HttpError } from './http.ts'
 import { memoryD1 } from './test-d1.ts'
 
@@ -287,5 +288,56 @@ describe('기록', () => {
     solved(A, '2026-11-11', { finishedAt: null })
     expect((await read(await call('GET', `/api/me/records?playerId=${A}`))).body.daily).toEqual([{ date: '2026-11-10', moves: 5, ms: 60_000 }])
     expect((await call('GET', '/api/me/records?playerId=bad')).status).toBe(400)
+  })
+})
+
+describe('관리자 화면에 카카오로 들어가기 (18.13)', () => {
+  const adminEnv = () => ({ DB: db, ADMIN_TOKEN: 't'.repeat(40), ADMIN_PASSWORD: 'pw' })
+  const finish = (purpose: AdminPurpose, iss: string, claims: Claims) => finishAdminKakao(adminEnv(), purpose, iss, claims)
+
+  /** 관리자 로그인을 시작하고 허브에서 돌아온다. cookie 를 false 로 주면 다른 브라우저에서 돌아온 것이다 */
+  async function adminFlow(purpose: AdminPurpose, sub: string, { cookie = true } = {}) {
+    const start = await startAdmin(adminEnv(), purpose, { hub, now: clock })
+    expect(start.status).toBe(302)
+    const url = new URL(start.headers.get('location')!)
+    const bind = /linkle_auth_bind=([^;]+)/.exec(start.headers.get('set-cookie') ?? '')![1]!
+    const code = `code-${Math.random()}`
+    codes.set(code, { sub, idp: 'kakao', nonce: url.searchParams.get('nonce')!, challenge: url.searchParams.get('code_challenge')! })
+    const q = new URLSearchParams({ state: url.searchParams.get('state')!, iss: ISSUER, code })
+    const req = new Request(`https://linkle.test/api/auth/callback?${q}`, { headers: cookie ? { cookie: `other=1; linkle_auth_bind=${bind}` } : {} })
+    const res = await authRoute(req, { DB: db }, '/api/auth/callback', { hub, now: () => clock, admin: finish })
+    return { res, again: () => authRoute(req, { DB: db }, '/api/auth/callback', { hub, now: () => clock, admin: finish }) }
+  }
+  const where = (r: Response) => r.headers.get('location')
+  const session = (r: Response) => r.headers.getSetCookie().some(c => c.startsWith('linkle_admin=') && !c.includes('Max-Age=0'))
+
+  it('등록하지 않은 카카오는 들어오지 못한다', async () => {
+    const { res } = await adminFlow('admin-login', 'kakao-me')
+    expect(where(res)).toBe('/admin?kakao=denied')
+    expect(session(res)).toBe(false)
+  })
+  it('등록하면 그 카카오로 들어온다. 다른 카카오는 여전히 못 들어온다', async () => {
+    const linked = await adminFlow('admin-link', 'kakao-me')
+    expect(where(linked.res)).toBe('/admin?kakao=linked')
+    const login = await adminFlow('admin-login', 'kakao-me')
+    expect(where(login.res)).toBe('/admin?kakao=in')
+    expect(session(login.res)).toBe(true)
+    expect(where((await adminFlow('admin-login', 'kakao-other')).res)).toBe('/admin?kakao=denied')
+  })
+  it('시작한 브라우저가 아닌 곳에서 돌아오면 받지 않는다', async () => {
+    await adminFlow('admin-link', 'kakao-me')
+    const { res } = await adminFlow('admin-login', 'kakao-me', { cookie: false })
+    expect(where(res)).toBe('/admin?kakao=failed')
+    expect(session(res)).toBe(false)
+  })
+  it('한 번 쓴 요청은 다시 쓸 수 없다', async () => {
+    await adminFlow('admin-link', 'kakao-me')
+    const { res, again } = await adminFlow('admin-login', 'kakao-me')
+    expect(where(res)).toBe('/admin?kakao=in')
+    expect(where(await again())).toBe('/admin?kakao=expired')
+  })
+  it('기록 지키기 로그인과 섞이지 않는다', async () => {
+    await adminFlow('admin-link', 'kakao-me')
+    expect((await read(await call('GET', `/api/auth/me?playerId=${A}`))).body.linked).toBeNull()
   })
 })

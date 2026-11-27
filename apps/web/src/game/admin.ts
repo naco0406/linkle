@@ -85,6 +85,12 @@ async function call<T>(path: string, body?: unknown): Promise<T> {
 
 export const adminApi = {
   me: () => call<{ ok: true }>('me'),
+  /** 카카오로 들어가기에 등록된 로그인(설계 문서 18.13) */
+  kakao: () => call<{ items: { idp: string; since: number }[] }>('kakao'),
+  kakaoClear: async () => {
+    const res = await fetch('/api/admin/kakao', { method: 'DELETE', credentials: 'same-origin' })
+    if (!res.ok) throw new ApiError(res.status, 'unknown')
+  },
   login: (password: string) => call<{ ok: true }>('login', { password }),
   logout: () => call<{ ok: true }>('logout', {}),
   overview: () => call<Overview>('overview'),
