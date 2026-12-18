@@ -11,7 +11,7 @@ python3 - <<'PY'
 import re
 base = open('.base.html').read()
 head = base[:base.index('<style id="kit">')]
-head = re.sub(r'<title>.*?</title>', '<title>링클 뒷문판 — 화면 시안 · 2026-12-19</title>', head, count=1, flags=re.S)
+head = re.sub(r'<title>.*?</title>', '<title>링클 뒷문판 — 화면 시안 최종판 · 2026-12-19</title>', head, count=1, flags=re.S)
 fonts = ('<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">\n'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rhodium+Libre&amp;display=swap">\n')
 head = head.replace('<style>', fonts + '<style>', 1)
