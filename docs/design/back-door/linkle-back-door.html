@@ -799,12 +799,12 @@ body { margin: 0; background: var(--bd-paper); color: var(--bd-ink); font-family
 <main class="bd-wrap">
 
 <section class="bd-hero">
-  <div class="bd-kicker">링클 · 뒷문판 화면 시안 · 2026-12-19 · 기준: claude/plan-bug-mode-781376(login-kakao 78e2f3e) · 설계 문서 20장 A안</div>
+  <div class="bd-kicker">링클 · 뒷문판 확정 시안 · 2026-12-19 · 기준: claude/plan-bug-mode-781376(login-kakao 78e2f3e) · 설계 문서 20장 A안</div>
   <h1>뒷문 단추를 켜면 검은 글자 하나가 문이 돼요. 한 번만, 한쪽으로만</h1>
   <p class="bd-lead">링클은 파란 링크만 누를 수 있어요. 뒷문판에서는 머리의 <b>뒷문 단추</b>를 켜고 링크가 아닌 낱말을 누르면, 그 낱말과 이름이 같은 위키 문서로 나가요. 나가는 길은 지나가면 닫혀서 되돌아올 수 없어요. 먼저 <b>같이 달리기의 방 규칙</b>으로 열고, 문제집의 "뒷문판으로 풀기"가 같은 코드로 따라 붙어요. 화면은 지금 앱의 실측 값으로 만든 키트로 그렸어요. <b>아직 구현 전</b>이고, 이름과 숫자는 예시예요.</p>
   <div class="bd-grid3" style="margin-top:48px">
-    <div class="bd-card"><span class="bd-proposed">제안</span><h3 style="margin-top:10px">뒷문 단추로 켜고 고르기</h3><p class="bd-small bd-muted">머리 오른쪽에 남은 횟수가 적힌 단추. 켜면 나갈 수 있는 낱말에만 점선이 생기고, 누르면 어디로 나가는지 시트에서 보고 정해요.</p></div>
-    <div class="bd-card"><span class="bd-proposed">제안</span><h3 style="margin-top:10px">방장이 정하는 "뒷문 n번"</h3><p class="bd-small bd-muted">대기실 설정 줄에 하나 더. 끄기 · 1번 · 3번 · 무제한. 모두 같은 횟수를 받아요.</p></div>
+    <div class="bd-card"><span class="bd-decided">결정됨</span><h3 style="margin-top:10px">뒷문 단추로 켜고 고르기</h3><p class="bd-small bd-muted">머리 오른쪽에 남은 횟수가 적힌 단추. 켜면 나갈 수 있는 낱말에만 점선이 생기고, 누르면 어디로 나가는지 시트에서 보고 정해요.</p></div>
+    <div class="bd-card"><span class="bd-decided">결정됨</span><h3 style="margin-top:10px">방장이 정하는 "뒷문 n번", 기본 3번</h3><p class="bd-small bd-muted">대기실 설정 줄에 하나 더. 끄기 · 1번 · 3번 · 무제한. 모두 같은 횟수를 받아요.</p></div>
     <div class="bd-card"><span class="bd-decided">결정됨</span><h3 style="margin-top:10px">오늘의 문제에는 넣지 않아요</h3><p class="bd-small bd-muted">뒷문 이동은 위키 링크로 확인할 수 없어서 어제의 기록과 순위표에 섞지 않아요(설계 문서 20.2).</p></div>
   </div>
 </section>
@@ -837,7 +837,7 @@ body { margin: 0; background: var(--bd-paper); color: var(--bd-ink); font-family
 <section class="bd-chapter" id="dirs">
   <div class="bd-kicker">02 · 방향</div>
   <h2>검은 글자를 "언제 누를 수 있게 하느냐"가 갈림길이에요</h2>
-  <p class="bd-lead">셋을 그려 봤어요. <b>B를 추천해요.</b> 휴대폰에서는 화면을 내리다 글자를 건드리는 일이 잦아요. 뒷문 단추를 켠 동안에만 글자가 문이 되면 실수로 뒷문을 쓰지 않고, 켜는 순간이 "아이템을 쓴다"는 손맛이 돼요.</p>
+  <p class="bd-lead">셋을 그려 봤어요. <b>B로 정했어요.</b> 휴대폰에서는 화면을 내리다 글자를 건드리는 일이 잦아요. 뒷문 단추를 켠 동안에만 글자가 문이 되면 실수로 뒷문을 쓰지 않고, 켜는 순간이 "아이템을 쓴다"는 손맛이 돼요.</p>
   <div class="bd-grid3">
     <div class="bd-card bd-dir">
       <div class="bd-dir-head"><span class="bd-tag">A · 늘 누를 수 있게</span></div>
@@ -852,7 +852,7 @@ body { margin: 0; background: var(--bd-paper); color: var(--bd-ink); font-family
       <p class="bd-prec">선례 · 위키백과의 링크 미리 보기 카드(레퍼런스 1)</p>
     </div>
     <div class="bd-card bd-dir pick">
-      <div class="bd-dir-head"><span class="bd-tag pick">B · 켜고 고르기</span><span class="bd-proposed">추천</span></div>
+      <div class="bd-dir-head"><span class="bd-tag pick">B · 켜고 고르기</span><span class="bd-decided">결정됨</span></div>
       <h3>뒷문 단추를 켜면 문에 점선</h3>
       <div class="bd-wire ph"><div class="m">
         <div class="blk key" style="min-height:24px"><span>목표 · 뒷문 단추(켬)</span></div>
@@ -1376,7 +1376,7 @@ linkle.naco.im</pre>
 
 <!-- ───── 15 · 순서 · 질문 ───── -->
 <section class="bd-chapter" id="next">
-  <div class="bd-kicker">14 · 나눠 올릴 순서와 열린 질문</div>
+  <div class="bd-kicker">14 · 나눠 올릴 순서와 정한 것</div>
   <h2>규칙과 로그 → 화면 → 방 → 문제집 순서로 올려요</h2>
   <div class="bd-grid2">
     <div class="bd-card"><h3>나눠 올릴 순서</h3>
@@ -1386,14 +1386,14 @@ linkle.naco.im</pre>
       <div class="bd-rule"><span class="no">4</span><div><b>B4 · 같이 달리기</b> — 방 규칙 줄과 시트, 레이스 바의 뒷문 칸, 결과의 길, 순위표 첫 도전 제외.</div></div>
       <div class="bd-rule"><span class="no">5</span><div><b>B5 · 문제집</b> — 문제 카드의 "뒷문판으로 풀기". 기록은 이 기기에만.</div></div>
     </div>
-    <div class="bd-card"><h3>정한 것과 남은 질문</h3>
+    <div class="bd-card"><h3>정한 것</h3>
       <div class="bd-rule"><span class="bd-decided">결정됨</span><div style="margin-left:8px"><b>오늘의 문제에는 넣지 않아요</b> (설계 문서 20.2)</div></div>
       <div class="bd-rule"><span class="bd-decided">결정됨</span><div style="margin-left:8px"><b>상징은 뒷문이에요</b> — 문 아이콘(lucide <code>door-open</code>)과 🚪. 착상 때 이름은 "버그판"이었어요(2026-12-19)</div></div>
       <div class="bd-rule"><span class="bd-decided">결정됨</span><div style="margin-left:8px"><b>기본 횟수는 3번이에요</b> — 뒷문을 켠 방은 3번을 먼저 골라 둬요(2026-12-19)</div></div>
       <div class="bd-rule"><span class="bd-decided">결정됨</span><div style="margin-left:8px"><b>나가기 전에 갈 곳을 먼저 보여 줘요</b> — 06장의 나가기 시트(2026-12-19)</div></div>
-      <div class="bd-rule q"><div><b>Q1 · 언제 누를 수 있게 할지</b> — <i>시안은 방향 B(뒷문 단추로 켜고 고르기)예요.</i></div></div>
-      <div class="bd-rule q"><div><b>Q2 · 연도 · 나라 · 넓은 개념 문서로 나가는 것</b> — <i>막지 않았어요. 실험 3에서 한 걸음을 아낀 뒷문 9개 중 8개, 길을 잃고 빠져나간 문 10개 중 6개가 그런 문서였어요. 막으면 공정해지지만 뒷문의 힘이 크게 줄어요.</i></div></div>
-      <div class="bd-rule q"><div><b>Q3 · 지어낸 문서(C안)</b> — <i>시안에 넣지 않았어요. Workers AI를 써도 되는지가 먼저예요(20.7).</i></div></div>
+      <div class="bd-rule"><span class="bd-decided">결정됨</span><div style="margin-left:8px"><b>뒷문 단추를 켠 동안만 검은 글자가 문이에요</b> — 방향 B, 02장</div></div>
+      <div class="bd-rule"><span class="bd-decided">결정됨</span><div style="margin-left:8px"><b>연도 · 나라 · 넓은 개념 문서로 나가는 뒷문도 막지 않아요</b> — 막혔을 때 빠져나가는 문의 힘을 살려요(실험 3, 2026-12-19)</div></div>
+      <div class="bd-rule"><span class="bd-decided">결정됨</span><div style="margin-left:8px"><b>지어낸 문서(C안)는 1차에 넣지 않아요</b> — 2단계를 할 때 Workers AI를 써도 되는지 따로 정해요(설계 문서 20.7)</div></div>
     </div>
   </div>
 </section>
