@@ -1,0 +1,144 @@
+{
+  "dist": "../../../../apps/web/dist",
+  "mocks": "./mocks.mjs",
+  "apiPrefix": "/api/",
+  "viewport": [
+    1280,
+    800
+  ],
+  "scale": 2,
+  "allowHosts": [
+    "cdn.jsdelivr.net",
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "ko.wikipedia.org",
+    "upload.wikimedia.org",
+    "thumb.wikimedia.org"
+  ],
+  "shots": [
+    {
+      "name": "intro",
+      "path": "/community/118",
+      "viewport": [
+        390,
+        900
+      ],
+      "storage": {
+        "linkle:run:v1": {
+          "state": {
+            "run": null,
+            "others": {},
+            "clockOffset": 0,
+            "seen": []
+          },
+          "version": 1
+        },
+        "linkle:player:v1": {
+          "id": "6f1d2c4a-8b3e-4f7a-9c21-5d8e0b7a3f64"
+        }
+      },
+      "waitFor": "role=button[name=\"혼자 풀기\"]",
+      "pins": [
+        {
+          "n": 1,
+          "loc": "role=button[name=\"친구와 이 문제로 달리기\"] >> text=친구와 이 문제로 달리기",
+          "at": "right"
+        }
+      ],
+      "probe": {
+        "주 버튼": "role=button[name=\"혼자 풀기\"]",
+        "문제 카드": "css=main section >> nth=0"
+      }
+    },
+    {
+      "name": "game",
+      "path": "/community/118",
+      "viewport": [
+        390,
+        800
+      ],
+      "storage": {
+        "linkle:run:v1": {
+          "state": {
+            "run": null,
+            "others": {
+              "118": {
+                "v": 1,
+                "mode": "community",
+                "puzzle": {
+                  "id": 118,
+                  "kind": "official",
+                  "number": 18,
+                  "date": null,
+                  "start": {
+                    "id": 21706,
+                    "title": "초콜릿"
+                  },
+                  "end": {
+                    "id": 1987,
+                    "title": "블랙홀"
+                  }
+                },
+                "runId": "capture-118",
+                "flags": [],
+                "leads": {},
+                "outbox": "none",
+                "phase": "playing",
+                "startedAt": 1797609946235,
+                "finishedAt": null,
+                "events": [
+                  {
+                    "type": "link",
+                    "to": {
+                      "id": 1500,
+                      "title": "카카오"
+                    },
+                    "via": "카카오",
+                    "at": 11000
+                  },
+                  {
+                    "type": "link",
+                    "to": {
+                      "id": 312,
+                      "title": "멕시코"
+                    },
+                    "via": "멕시코",
+                    "at": 27000
+                  }
+                ],
+                "emoji": null,
+                "result": null
+              }
+            },
+            "clockOffset": 0,
+            "seen": []
+          },
+          "version": 1
+        },
+        "linkle:player:v1": {
+          "id": "6f1d2c4a-8b3e-4f7a-9c21-5d8e0b7a3f64"
+        }
+      },
+      "waitFor": "css=footer",
+      "wait": 3000,
+      "pins": [
+        {
+          "n": 2,
+          "loc": "css=header b",
+          "at": "right"
+        },
+        {
+          "n": 3,
+          "loc": "css=footer button",
+          "at": "right"
+        }
+      ],
+      "probe": {
+        "머리": "css=header",
+        "목표 이름": "css=header b",
+        "바닥": "css=footer",
+        "되돌아가기": "css=footer button"
+      }
+    }
+  ]
+}
