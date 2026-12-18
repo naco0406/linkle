@@ -1,0 +1,349 @@
+<!-- bd:icons --><!-- /bd:icons -->
+
+<nav class="bd-nav"><div class="bd-nav-inner"><b>링클 뒷문판 시안</b>
+  <a href="#start">출발점</a><a href="#dirs">방향</a><a href="#flow">흐름</a><a href="#s-room">방 규칙</a><a href="#s-race">달리는 중</a><a href="#s-armed">켜기 · 나가기</a><a href="#s-states">상태들</a><a href="#s-result">결과 · 공유</a><a href="#s-book">문제집</a><a href="#scope">1차 범위</a><a href="#spec">규격</a><a href="#rules">규칙</a><a href="#refs">레퍼런스</a><a href="#next">순서 · 질문</a>
+</div></nav>
+
+<main class="bd-wrap">
+
+<section class="bd-hero">
+  <div class="bd-kicker">링클 · 뒷문판 확정 시안 · 2026-12-19 · 기준: claude/plan-bug-mode-781376(login-kakao 78e2f3e) · 설계 문서 20장 A안</div>
+  <h1>뒷문 단추를 켜면 검은 글자 하나가 문이 돼요. 한 번만, 한쪽으로만</h1>
+  <p class="bd-lead">링클은 파란 링크만 누를 수 있어요. 뒷문판에서는 머리의 <b>뒷문 단추</b>를 켜고 링크가 아닌 낱말을 누르면, 그 낱말과 이름이 같은 위키 문서로 나가요. 나가는 길은 지나가면 닫혀서 되돌아올 수 없어요. 먼저 <b>같이 달리기의 방 규칙</b>으로 열고, 문제집의 "뒷문판으로 풀기"가 같은 코드로 따라 붙어요. 화면은 지금 앱의 실측 값으로 만든 키트로 그렸어요. <b>아직 구현 전</b>이고, 이름과 숫자는 예시예요.</p>
+  <div class="bd-grid3" style="margin-top:48px">
+    <div class="bd-card"><span class="bd-decided">결정됨</span><h3 style="margin-top:10px">뒷문 단추로 켜고 고르기</h3><p class="bd-small bd-muted">머리 오른쪽에 남은 횟수가 적힌 단추. 켜면 나갈 수 있는 낱말에만 점선이 생기고, 누르면 어디로 나가는지 시트에서 보고 정해요.</p></div>
+    <div class="bd-card"><span class="bd-decided">결정됨</span><h3 style="margin-top:10px">방장이 정하는 "뒷문 n번", 기본 3번</h3><p class="bd-small bd-muted">대기실 설정 줄에 하나 더. 끄기 · 1번 · 3번 · 무제한. 모두 같은 횟수를 받아요.</p></div>
+    <div class="bd-card"><span class="bd-decided">결정됨</span><h3 style="margin-top:10px">오늘의 문제에는 넣지 않아요</h3><p class="bd-small bd-muted">뒷문 이동은 위키 링크로 확인할 수 없어서 어제의 기록과 순위표에 섞지 않아요(설계 문서 20.2).</p></div>
+  </div>
+</section>
+
+<!-- ───── 01 · 출발점 ───── -->
+<section class="bd-chapter" id="start">
+  <div class="bd-kicker">01 · 출발점</div>
+  <h2>지금 게임 화면에서 검은 글자는 아무 일도 하지 않아요</h2>
+  <p class="bd-lead">지금 앱을 가짜 API로 띄워 찍었어요. 뒷문판은 게임 화면의 머리와 바닥, 문제 카드의 단추 아래에 들어가요. 같이 달리기 대기실은 방 서버(웹소켓)가 있어야 그려져서 찍지 못했고, 키트로 다시 그렸어요(04장).</p>
+  <div class="bd-shots" style="grid-template-columns:repeat(2,1fr);max-width:840px">
+    <figure><div class="bd-shotbox"><img class="bd-shot" src="shots/intro.png" data-pins="shots/pins.json#intro" alt="문제 카드"></div><figcaption class="bd-cap">문제 카드 (1)</figcaption></figure>
+    <figure><div class="bd-shotbox"><img class="bd-shot" src="shots/game.png" data-pins="shots/pins.json#game" alt="게임 중"></div><figcaption class="bd-cap">게임 중 (2 · 3)</figcaption></figure>
+  </div>
+  <ol class="bd-diag">
+    <li><b>문제 카드의 단추 아래가 문제집 쪽 입구예요.</b> "혼자 풀기"와 "친구와 이 문제로 달리기" 둘이 이미 있어서, 뒷문판은 그 아래 글자 단추 한 줄로 둬요. 주 단추를 셋으로 늘리지 않아요. <span class="bd-src">screens/Puzzle.tsx:156 — Cta · raceSource</span></li>
+    <li><b>머리에는 목표와 게임 방법뿐이에요.</b> 남은 뒷문과 켜는 단추가 들어갈 자리가 목표 이름과 물음표 사이에 있어요. 레이스 바(같이 달리기)는 그 아래 줄이에요. <span class="bd-src">screens/Game.tsx — header · Room.tsx:878 RaceBar</span></li>
+    <li><b>바닥의 되돌아가기는 늘 바로 전 문서로 가요.</b> 뒷문으로 건넌 뒤에는 막아야 하는데, 지금은 막힌 상태를 그리는 모양이 없어요. <span class="bd-src">Game.tsx:161 — Undo2 · packages/core run.ts backTarget</span></li>
+    <li><b>본문은 Shadow DOM 안이고, 링크 아닌 글자는 그냥 글자예요.</b> 누를 수 있게 하려면 뒷문 단추를 켤 때만 어절을 감싸야 해요. 정리 규칙(<code>cleanPage</code>)은 그대로 둬요. <span class="bd-src">ui/WikiView.tsx — a[data-title] 클릭 위임 · packages/wiki clean.ts</span></li>
+  </ol>
+  <table class="bd-table" style="margin-top:24px"><tr><th>이미 있는 것</th><th>뒷문판에서 쓰는 곳</th></tr>
+    <tr><td>대기실 설정 줄과 시트 (<code>SetRow</code>, <code>Sheet</code>)</td><td>"뒷문" 줄과 횟수 시트</td></tr>
+    <tr><td>레이스 바의 칸 (<code>Sq</code>, ⏪ 칸)</td><td>친구가 뒷문을 쓴 칸</td></tr>
+    <tr><td>알림 알약 (<code>toast</code>)</td><td>목표 낱말, 다 쓴 뒷문</td></tr>
+    <tr><td>위키백과 요약 API (공개 연출의 첫 문장 카드)</td><td>나가기 시트의 첫 문장</td></tr>
+    <tr><td>덤프로 만든 링크 지도(7.2)와 MediaWiki <code>action=query&amp;titles=…&amp;redirects=1</code> (8.2의 경로 확인)</td><td>지도의 제목 · 넘겨주기로 기기에 실을 제목 색인을 만들고, 누른 낱말 하나만 위키백과에 확인해요</td></tr>
+  </table>
+</section>
+
+<!-- ───── 02 · 방향 ───── -->
+<section class="bd-chapter" id="dirs">
+  <div class="bd-kicker">02 · 방향</div>
+  <h2>검은 글자를 "언제 누를 수 있게 하느냐"가 갈림길이에요</h2>
+  <p class="bd-lead">셋을 그려 봤어요. <b>B로 정했어요.</b> 휴대폰에서는 화면을 내리다 글자를 건드리는 일이 잦아요. 뒷문 단추를 켠 동안에만 글자가 문이 되면 실수로 뒷문을 쓰지 않고, 켜는 순간이 "아이템을 쓴다"는 손맛이 돼요.</p>
+  <div class="bd-grid3">
+    <div class="bd-card bd-dir">
+      <div class="bd-dir-head"><span class="bd-tag">A · 늘 누를 수 있게</span></div>
+      <h3>아무 낱말이나 누르면 시트</h3>
+      <div class="bd-wire ph"><div class="m">
+        <div class="blk" style="min-height:24px"><span>목표 · 남은 뒷문</span></div>
+        <div class="blk" style="height:120px"><span>문서 — 모든 낱말이 눌림</span><div class="g-list"></div></div>
+        <div class="blk key" style="margin-top:auto;height:64px"><span>나가기 시트 (누를 때마다)</span><div class="g-input" style="height:18px"></div></div>
+      </div></div>
+      <p class="bd-wire-cap"><b>흐름</b> · 문서 → 낱말 누름 → 시트에서 나가기</p>
+      <div class="bd-pc"><div><h4>좋은 점</h4><ul><li>단추가 하나 적어요</li><li>설계 문서 20.6에 처음 적은 모양이에요</li></ul></div><div><h4>대가</h4><ul><li>내리다 스친 손가락에도 시트가 떠요</li><li>문이 어디 있는지 보이지 않아 헛누름이 많아요</li></ul></div></div>
+      <p class="bd-prec">선례 · 위키백과의 링크 미리 보기 카드(레퍼런스 1)</p>
+    </div>
+    <div class="bd-card bd-dir pick">
+      <div class="bd-dir-head"><span class="bd-tag pick">B · 켜고 고르기</span><span class="bd-decided">결정됨</span></div>
+      <h3>뒷문 단추를 켜면 문에 점선</h3>
+      <div class="bd-wire ph"><div class="m">
+        <div class="blk key" style="min-height:24px"><span>목표 · 뒷문 단추(켬)</span></div>
+        <div class="blk" style="min-height:20px"><span>안내 줄 · 그만</span></div>
+        <div class="blk" style="height:96px"><span>문서 — 점선 낱말만 눌림</span><div class="g-list"></div></div>
+        <div class="blk" style="margin-top:auto;height:52px"><span>나가기 시트</span><div class="g-input" style="height:18px"></div></div>
+      </div></div>
+      <p class="bd-wire-cap"><b>흐름</b> · 뒷문 단추 → 점선 낱말 누름 → 시트에서 나가기</p>
+      <div class="bd-pc"><div><h4>좋은 점</h4><ul><li>스친 손가락에 뒷문을 써 버리지 않아요</li><li>"이 문서엔 문이 이만큼"이 보여 고르는 재미가 생겨요</li><li>점선은 기기의 제목 색인으로 바로 그려요</li></ul></div><div><h4>대가</h4><ul><li>한 번 더 눌러야 해요</li><li>문이 보이니 눈 감고 나가는 맛은 줄어요</li></ul></div></div>
+      <p class="bd-prec">선례 · 게임의 "아이템 쓰기 → 대상 고르기" 순서. 원문으로 확인한 제품은 없어요</p>
+    </div>
+    <div class="bd-card bd-dir">
+      <div class="bd-dir-head"><span class="bd-tag">C · 길게 눌러 고르기</span></div>
+      <h3>낱말을 길게 누르면 카드</h3>
+      <div class="bd-wire ph"><div class="m">
+        <div class="blk" style="min-height:24px"><span>목표 · 남은 뒷문</span></div>
+        <div class="blk" style="height:84px"><span>문서</span><div class="g-list"></div></div>
+        <div class="blk key" style="height:48px"><span>낱말 위 떠 있는 카드</span></div>
+        <div class="blk" style="margin-top:auto;min-height:24px"><span>바닥</span></div>
+      </div></div>
+      <p class="bd-wire-cap"><b>흐름</b> · 낱말 길게 누름 → 그 자리 카드 → 나가기</p>
+      <div class="bd-pc"><div><h4>좋은 점</h4><ul><li>전자책의 낱말 찾기와 같은 손짓이에요</li><li>화면에 단추가 늘지 않아요</li></ul></div><div><h4>대가</h4><ul><li>휴대폰이 길게 누르면 글자 고르기 메뉴를 띄워서, 그걸 막아야 해요</li><li>손짓을 알려 줘야 해요</li></ul></div></div>
+      <p class="bd-prec">선례 · 킨들의 길게 눌러 찾기 카드(레퍼런스 2)</p>
+    </div>
+  </div>
+</section>
+
+<!-- ───── 03 · 흐름 ───── -->
+<section class="bd-chapter" id="flow">
+  <div class="bd-kicker">03 · 흐름</div>
+  <h2>방에서 횟수를 정하고, 달리다 켜고, 고르고, 건너요</h2>
+  <p class="bd-lead">같이 달리기 한 판의 길이에요. 뒷문 단추를 켜고 끄는 일은 횟수를 쓰지 않아요. 횟수는 "나가기"를 눌러 문서에 도착했을 때만 줄어요. 받지 못하면 쓰지 않은 거예요(3.1의 "도착했을 때 확정").</p>
+  <div class="fl">
+    <div class="fl-lane"><div class="fl-name">대기실<span>방장</span></div><div class="fl-row">
+      <div class="fl-n key"><i>①</i><b>"뒷문" 줄</b><span>끄기 · 1 · 3 · 무제한</span></div><div class="fl-a">→</div>
+      <div class="fl-n"><b>출발</b><span>모두 같은 횟수</span></div>
+    </div></div>
+    <div class="fl-lane"><div class="fl-name">달리는 중<span>나</span></div><div class="fl-row">
+      <div class="fl-n"><i>②</i><b>머리의 뒷문 단추</b><span>남은 횟수</span></div><div class="fl-a">→</div>
+      <div class="fl-n key"><i>③</i><b>켜기</b><span>문에 점선</span></div><div class="fl-a">→</div>
+      <div class="fl-n key"><i>④</i><b>나가기 시트</b><span>어디로 나가는지</span></div><div class="fl-a">→</div>
+      <div class="fl-n"><b>새 문서</b><span>되돌아갈 수 없음</span></div>
+    </div></div>
+    <div class="fl-lane"><div class="fl-name">막히는 곳<span>⑤ 상태들</span></div><div class="fl-row">
+      <div class="fl-n"><b>목표 낱말</b><span>문이 없어요</span></div>
+      <div class="fl-n" style="margin-left:12px"><b>점선 없는 낱말</b><span>눌러도 그대로</span></div>
+      <div class="fl-n" style="margin-left:12px"><b>다 쓴 뒷문</b><span>단추가 꺼져요</span></div>
+    </div></div>
+    <div class="fl-lane"><div class="fl-name">끝난 뒤<span>모두</span></div><div class="fl-row">
+      <div class="fl-n"><i>⑥</i><b>결과</b><span>뒷문 칸이 보이는 길</span></div><div class="fl-a">→</div>
+      <div class="fl-n"><b>공유</b><span>🚪가 든 이모지 줄</span></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ───── 04 · 방 규칙 ───── -->
+<section class="bd-chapter" id="s-room">
+  <div class="bd-kicker">04 · 흐름 ① 방 규칙</div>
+  <h2>뒷문은 대기실 설정 줄 하나예요. 문제 · 승부 · 시간 아래에 붙어요</h2>
+  <p class="bd-lead">지금 대기실은 방장이 문제, 승부, 시간을 정해요. 같은 모양의 줄로 "뒷문"을 더해요. 기본은 끄기라서 지금 방은 그대로예요. 누르면 횟수 시트가 떠요.</p>
+  <div class="bd-row" style="grid-template-columns:repeat(3,1fr)">
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">지금 · 대기실 (키트로 다시 그림)</h3><!--P0:lobby-now--></div>
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">시안 · 뒷문 3번인 방</h3><!--P:lobby-door-->
+      <ol class="bd-notes">
+        <li><b>설정 줄 "뒷문 · 한 판에 3번".</b> 방장만 바꿀 수 있고 다른 사람에게는 읽기만 돼요. 지금 <code>SetRow</code>와 같아요.</li>
+        <li><b>출발 아래 한 줄이 바뀌어요.</b> 문제집 문제의 첫 도전이 순위표에 오르던 규칙(16.3.6)을 뒷문 방에서는 쓰지 않아서예요.</li>
+      </ol></div>
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">시안 · 횟수 시트</h3><!--P:door-sheet-->
+      <ol class="bd-notes">
+        <li><b>끄기 · 1번 · 3번 · 무제한.</b> 실험에서 처음에 뒷문 한 번이 10문제 중 6문제에서 한 걸음을 아꼈어요. 3번이면 지름길이 되지만 판이 무너지지는 않아요.</li>
+        <li><b>규칙 넷을 시트에 먼저 적어요.</b> 게임 중에는 다시 설명하지 않아요.</li>
+        <li><b>주 단추는 "이걸로 할게요".</b> 문제 고르기 시트와 같은 말이에요.</li>
+      </ol></div>
+  </div>
+</section>
+
+<!-- ───── 05 · 달리는 중 ───── -->
+<section class="bd-chapter" id="s-race">
+  <div class="bd-kicker">05 · 흐름 ② 달리는 중</div>
+  <h2>남은 뒷문은 머리 오른쪽, 친구의 뒷문은 레이스 바에 보여요</h2>
+  <p class="bd-lead">게임 머리의 목표와 물음표 사이에 뒷문 단추를 둬요. 숫자가 곧 남은 횟수예요. 친구가 뒷문을 쓰면 레이스 바의 그 사람 칸이 색 대신 문으로 바뀌어요. 어디로 나갔는지는 보이지 않아요(16.1 "진행 중에는 문서 이름을 보여 주지 않는다").</p>
+  <div class="bd-row">
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">지금 · 게임 중</h3><!--IMG:game--></div>
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">시안 · 뒷문 방에서 출발한 직후</h3><!--P:game-door-->
+      <ol class="bd-notes">
+        <li><b>뒷문 단추 · 남은 3.</b> 흰 알약이라 목표 이름보다 약하고, 숫자만 주 색이에요. 누르면 켜져요(06장).</li>
+        <li><b>펭귄이 첫 이동을 뒷문으로 했어요.</b> 칸은 유사도 색이 아니라 테두리 문이에요. 색은 유사도에만 쓰는 규칙(6.3)을 지켜요. 놀란 반응(😱)은 지금 기능 그대로예요.</li>
+      </ol></div>
+  </div>
+</section>
+
+<!-- ───── 06 · 켜기 · 나가기 ───── -->
+<section class="bd-chapter" id="s-armed">
+  <div class="bd-kicker">06 · 흐름 ③ 켜기 · ④ 나가기</div>
+  <h2>켜는 동안만 문이 보이고, 누르면 어디로 나가는지 먼저 보여요</h2>
+  <p class="bd-lead">뒷문 단추를 누르면 지나온 길 자리에 검은 안내 줄이 깔리고, 같은 이름 문서가 있는 낱말에만 점선이 생겨요. 파란 링크는 옅어지지만 그대로 눌려요(누르면 뒷문 단추가 꺼져요). 점선 낱말을 누르면 시트에 갈 문서와 첫 문장이 떠요. 조사가 붙거나 이름이 다른 문서로 이어지는 일이 많아서(실험의 "있지만 → ITZY") 보고 고르는 것이 뒷문판의 재미예요.</p>
+  <div class="bd-row">
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">③ 켠 상태</h3><!--P:game-armed-->
+      <ol class="bd-notes">
+        <li><b>켜면 주 색으로 채워져요.</b> 다시 누르거나 "그만"을 누르면 꺼져요. 켜고 끄는 데는 횟수를 쓰지 않아요.</li>
+        <li><b>안내 줄은 잉크 바탕 한 줄.</b> 지나온 길을 잠깐 가려요. 지금 무엇을 하는 중인지 한 줄이면 돼요.</li>
+        <li><b>점선은 문이 있는 낱말에만.</b> "조선시대"는 조선의 역사로, "푸른빛"은 파랑으로, "철분"은 철로 나가요. 점선은 기기에 실은 제목 색인(약 2 MB)으로 바로 그려요. 켤 때 위키백과에 다 물으면 약 10초 걸렸어요(설계 문서 20.3 실험 3).</li>
+        <li><b>목표 문서 이름에는 점선이 없어요.</b> 뒷문으로 바로 도착하는 일을 막아요(실험의 스마트폰 → 공룡).</li>
+      </ol></div>
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">④ 나가기 시트</h3><!--P:exit-sheet-->
+      <ol class="bd-notes">
+        <li><b>누른 낱말 → 갈 문서.</b> 낱말은 테두리 상자, 문서는 주 색 큰 글자. 이름이 다르면 차이가 바로 보여요.</li>
+        <li><b>첫 문장 한 줄.</b> 위키백과 요약 API에서 받아요. 공개 연출의 첫 문장 카드와 같은 데이터예요.</li>
+        <li><b>쓰면 무엇이 달라지는지 숫자로.</b> 되돌릴 수 없는 일이라 한 번 더 말해요.</li>
+        <li><b>주 단추에 갈 곳을 적어요.</b> "그만"은 회색 글자 단추예요.</li>
+      </ol></div>
+  </div>
+</section>
+
+
+<!-- ───── 08 · 상태들 ───── -->
+<section class="bd-chapter" id="s-states">
+  <div class="bd-kicker">07 · 흐름 ⑤ 상태들</div>
+  <h2>막힌 곳은 알약 한 줄로, 건넌 자리는 지나온 길과 바닥에 남아요</h2>
+  <p class="bd-lead">결정에 영향을 주는 세 순간이에요. 목표 낱말을 눌렀을 때, 뒷문으로 막 건넜을 때, 뒷문을 다 썼을 때. 점선 없는 낱말을 누르면 아무 일도 없어요. 알약을 띄우지 않아요. 본문 대부분이 그런 낱말이라 매번 말하면 시끄러워서예요.</p>
+  <div class="bd-row" style="grid-template-columns:repeat(3,1fr)">
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">목표 낱말을 눌렀을 때</h3><!--P:st-goal-->
+      <ol class="bd-notes"><li><b>"목표 문서로 가는 뒷문은 없어요".</b> 누른 낱말을 회색으로 잠깐 칠하고 알약을 띄워요. 횟수는 그대로예요.</li></ol></div>
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">뒷문으로 막 건넜을 때</h3><!--P:st-landed-->
+      <ol class="bd-notes"><li><b>지나온 길의 꺾쇠 자리에 문.</b> 결과 화면의 길과 같은 표시예요.</li><li><b>바닥 단추가 잠겨요.</b> 서양에서 링크로 더 가면 서양까지는 되돌아갈 수 있어요. 뒷문 앞으로는 못 가요.</li></ol></div>
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">뒷문을 다 썼을 때</h3><!--P:st-empty-->
+      <ol class="bd-notes"><li><b>단추가 회색 0이 돼요.</b> 다시 누르면 같은 알약이 떠요.</li><li><b>알약은 다 쓴 순간 한 번.</b> 그 뒤로는 링크로만 가요.</li></ol></div>
+  </div>
+</section>
+
+<!-- ───── 09 · 결과 · 공유 ───── -->
+<section class="bd-chapter" id="s-result">
+  <div class="bd-kicker">08 · 흐름 ⑥ 결과와 공유</div>
+  <h2>결과에는 어느 낱말로 나갔는지까지, 공유 글에는 🚪만 남아요</h2>
+  <p class="bd-lead">지금 같이 달리기 결과 화면에 내 길을 펼쳐 보이고, 뒷문으로 건넌 걸음에 누른 낱말을 붙여요. 다른 사람 줄에는 뒷문을 몇 번 썼는지를 더해요. 공유 문구는 문서 이름 없이 이모지 줄에 🚪만 들어가요.</p>
+  <div class="bd-row">
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">시안 · 결과</h3><!--P:result-->
+      <ol class="bd-notes">
+        <li><b>뒷문 걸음은 테두리 문 칸과 "'서양의'를 눌러".</b> 모두 끝난 뒤라 문서 이름을 보여 줘요(16.3.6). 웃긴 연결이 이야깃거리가 되는 자리예요.</li>
+        <li><b>결과 공유는 지금 자리 그대로.</b> 누르면 공유 글이 복사돼요(오른쪽).</li>
+      </ol></div>
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">시안 · 결과 공유를 눌렀을 때</h3><!--P:share-->
+      <ol class="bd-notes">
+        <li><b>지금처럼 바로 복사돼요.</b> 시트를 새로 두지 않아요. 복사되는 글은 아래와 같아요.</li>
+      </ol>
+      <div class="bd-card" style="margin-top:16px"><h3>복사되는 글</h3>
+        <pre class="k-sharetext">Linkle 같이 달리기 뒷문판 🔗
+🥇 수달 1:52  🥈 펭귄 3번째  🥉 여우 4번째
+
+수달 🚪🟩🏁
+펭귄 🟧🚪🟦
+여우 🚪🟨🚪🚪
+고래 🟨🟧
+
+linkle.naco.im</pre>
+        <p class="bd-small bd-muted" style="margin-top:12px">첫 줄에만 "뒷문판"을 붙여요. 도전장이 첫 줄에 "도전장"을 붙이는 것과 같은 방식(16.2)이에요. 뒷문 걸음은 색 대신 🚪이고, 어디로 나갔는지는 들어가지 않아요. 나머지는 지금 형식(<code>Room.tsx</code> share) 그대로예요.</p>
+      </div></div>
+  </div>
+</section>
+
+<!-- ───── 10 · 문제집 ───── -->
+<section class="bd-chapter" id="s-book">
+  <div class="bd-kicker">09 · 흐름 ⑦ 문제집에서</div>
+  <h2>혼자 해 보는 뒷문판은 문제 카드 맨 아래 글자 단추 하나예요</h2>
+  <p class="bd-lead">문제 카드에는 이미 단추가 둘이에요. 세 번째 큰 단추를 두면 "혼자 풀기"가 약해져요. 뒷문판은 안내 문장 아래 글자 단추로 두고, 누르면 04장의 횟수 시트가 떠요. 혼자 푼 뒷문판 기록은 이 기기에만 남고 순위표에 오르지 않아요.</p>
+  <div class="bd-row">
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">지금 · 문제 카드</h3><!--IMG:intro:900--></div>
+    <div class="bd-cell"><h3 class="bd-sub" style="margin-top:0">시안 · 문제 카드</h3><!--P:card-door:900-->
+      <ol class="bd-notes">
+        <li><b>"뒷문판으로 풀기" 글자 단추.</b> 지금 "지난 결과 다시 보기"와 같은 자리, 같은 모양이에요. 순위표 카드는 그대로 아래에 있어요.</li>
+      </ol></div>
+  </div>
+</section>
+
+<!-- ───── 11 · 1차 범위 ───── -->
+<section class="bd-chapter" id="scope">
+  <div class="bd-kicker">10 · 1차 범위와 데이터</div>
+  <h2>1차는 같이 달리기 방 규칙 하나, 지어낸 문서는 미뤄요</h2>
+  <div class="bd-grid2">
+    <div class="bd-card"><h3>넣을 것 / 미룰 것</h3><table class="bd-table"><tr><th>넣을 것</th><th>미룰 것과 이유</th></tr>
+      <tr><td>대기실 "뒷문" 줄과 횟수 시트</td><td>문서가 없는 낱말에 지어낸 문서(C안) — Workers AI를 쓸지 먼저 정해야 해요(20.7)</td></tr>
+      <tr><td>뒷문 단추, 켠 상태, 나가기 시트, 막힌 상태 셋</td><td>문제집 "뒷문판으로 풀기" — 같은 코드라 바로 뒤에 붙여요</td></tr>
+      <tr><td>레이스 바와 결과의 뒷문 칸, 공유 문구</td><td>거꾸로 판(D안) — 본문 글자로 지도를 따로 만들어야 해요</td></tr>
+      <tr><td>단방향 뒤로가기 (<code>backTarget</code>)</td><td>길게 눌러 고르기(방향 C) — 휴대폰 글자 고르기와 부딪혀요</td></tr>
+    </table></div>
+    <div class="bd-card"><h3>화면이 쓰는 값</h3><table class="bd-table"><tr><th>값</th><th>어디서</th></tr>
+      <tr><td>방의 뒷문 횟수</td><td>방 규칙에 <code>doors: 0 | 1 | 3 | null</code>(무제한) 추가. 지금 <code>Rules</code>(<code>packages/core</code> room.ts)</td></tr>
+      <tr><td>남은 뒷문, 단방향</td><td>판의 이동 로그에 <code>{ type: 'door', to, via, at }</code>. 남은 수와 되돌아가기는 로그에서 계산(3.2)</td></tr>
+      <tr><td>점선 낱말과 갈 문서</td><td>새로: 덤프의 제목과 넘겨주기(약 168만 개)로 만든 블룸 필터, 약 2 MB 정적 파일. 누르면 그 낱말만 MediaWiki <code>query&amp;redirects=1&amp;prop=pageprops</code>로 확인. 서버는 쓰지 않아요</td></tr>
+      <tr><td>나가기 시트의 첫 문장</td><td>지금 위키백과 요약 API(공개 연출이 쓰는 것)</td></tr>
+      <tr><td>친구의 뒷문 칸</td><td>방에 보내는 이동 요약에 <code>door: true</code> 하나. 문서 이름은 보내지 않아요</td></tr>
+      <tr><td>공유 문구</td><td>같이 달리기는 <code>Room.tsx</code> share, 혼자는 <code>packages/core</code> share.ts. 이모지 줄에서 뒷문 걸음만 🚪</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- ───── 12 · 규격 ───── -->
+<section class="bd-chapter" id="spec">
+  <div class="bd-kicker">11 · 시각 규격</div>
+  <h2>새 색은 없어요. 문 아이콘 하나와 점선, 테두리 칸이 새로 생겨요</h2>
+  <div class="bd-grid2">
+    <div class="bd-card"><h3>지금 그대로 쓰는 것</h3><table class="bd-table"><tr><th>조각</th><th>값 · 출처</th></tr>
+      <tr><td>설정 줄, 아래 시트, 나뉜 칸</td><td>줄 52 · 시트 모서리 24 · 칸 40 · <code>SetRow</code> · <code>Sheet</code> · <code>Segmented</code></td></tr>
+      <tr><td>알림 알약</td><td>잉크 바탕 40 · <code>toast</code></td></tr>
+      <tr><td>주 단추, 글자 단추</td><td>56 · 17/600 <code>Cta</code> · 48 · 16/500 <code>TextButton</code></td></tr>
+      <tr><td>아이콘</td><td>lucide <code>door-open</code>, <code>lock</code> — 앱이 쓰는 같은 라이브러리, 선 1.75</td></tr>
+    </table></div>
+    <div class="bd-card"><h3>새로 필요한 조각</h3><table class="bd-table"><tr><th>조각</th><th>값 · 이유</th></tr>
+      <tr><td>뒷문 단추</td><td>높이 36 알약 · 흰 바탕 · 테두리 <code>#dbe8f9</code> · 아이콘 18 · 숫자 15/700 주 색. 켜면 주 색 바탕 흰 글자, 다 쓰면 <code>#b3bcc6</code></td></tr>
+      <tr><td>안내 줄</td><td>높이 44 · 잉크 바탕 · 14 흰 글자 · "그만" 32 알약. 지나온 길(44)과 같은 높이라 본문이 밀리지 않아요</td></tr>
+      <tr><td>문 점선</td><td>밑줄 점선 1.5 · <code>#6b7682</code> · 간격 5. 링크(파랑, 밑줄 없음)와 섞이지 않게 회색 점선</td></tr>
+      <tr><td>뒷문 칸</td><td><code>Sq</code>와 같은 크기 · 흰 바탕 · 테두리 1.5 <code>#9aa6b2</code> · 문 아이콘 11. 유사도 색을 쓰지 않아요</td></tr>
+      <tr><td>잠긴 바닥 단추</td><td>지금 되돌아가기 알약 · 바탕 <code>#eef1f5</code> · 글자 회색 500 · 자물쇠</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- ───── 13 · 규칙 ───── -->
+<section class="bd-chapter" id="rules">
+  <div class="bd-kicker">12 · 설계 규칙</div>
+  <h2>구현할 때 지킬 것</h2>
+  <div class="bd-grid2">
+    <div class="bd-card"><h3>화면 말 대응표</h3><table class="bd-table"><tr><th>내부 말</th><th>화면</th></tr>
+      <tr><td>door 이벤트, exit</td><td>뒷문, 나가기</td></tr>
+      <tr><td>rules.doors</td><td>뒷문 · 한 판에 n번, 무제한</td></tr>
+      <tr><td>armed</td><td>(이름 없음) 뒷문 단추가 켜진 상태. 안내 줄 "나갈 낱말을 눌러요"</td></tr>
+      <tr><td>넘겨주기(redirect)</td><td>쓰지 않아요. 시트에 "낱말 → 문서"로만 보여요</td></tr>
+      <tr><td>ranked = 0</td><td>"문제집 순위표에 오르지 않아요"</td></tr>
+      <tr><td>동음이의 문서</td><td>쓰지 않아요. 색인에서 빼서 문이 되지 않아요</td></tr>
+    </table></div>
+    <div class="bd-card"><h3>규칙</h3>
+      <div class="bd-rule"><span class="no">1</span><div><b>횟수는 도착했을 때만 줄어요.</b> 문서를 받지 못하면 쓰지 않은 거예요. 이동 확정 원칙(3.1)과 같아요.</div></div>
+      <div class="bd-rule"><span class="no">2</span><div><b>목표 문서로 가는 뒷문은 없어요.</b> 넘겨주기를 거친 최종 문서 id가 목표와 같으면 점선을 그리지 않아요.</div></div>
+      <div class="bd-rule"><span class="no">3</span><div><b>뒷문 앞으로는 되돌아가지 않아요.</b> 뒤로가기 스택을 뒷문 이벤트에서 끊어요.</div></div>
+      <div class="bd-rule"><span class="no">4</span><div><b>색은 유사도에만.</b> 뒷문 칸은 테두리와 문으로 그려요(6.3).</div></div>
+      <div class="bd-rule"><span class="no">5</span><div><b>진행 중에는 문서 이름을 보내지 않아요.</b> 친구에게는 "뒷문이었다"만 가요(16.1).</div></div>
+      <div class="bd-rule"><span class="no">6</span><div><b>위키백과에는 누른 낱말 하나만 물어요.</b> 점선은 기기의 제목 색인으로 그려요. 색인이 틀렸으면(1%) "여기는 문이 아니었어요"를 보이고 횟수는 그대로예요(실험 3).</div></div>
+      <div class="bd-rule"><span class="no">7</span><div><b>뒷문판 기록은 어디 순위에도 섞지 않아요.</b> 그 방 안의 순위와 이 기기의 기록에만 남아요.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── 14 · 레퍼런스 ───── -->
+<section class="bd-chapter" id="refs">
+  <div class="bd-kicker">13 · 레퍼런스</div>
+  <h2>참고한 제품과 문서</h2>
+  <div class="bd-grid2 bd-refs">
+    <div class="bd-card"><h3>낱말을 눌러 다른 문서를 미리 보기</h3><ul>
+      <li><a href="https://www.mediawiki.org/wiki/Wikipedia_Preview">1 · Wikimedia · Wikipedia Preview</a> — <span class="bd-muted">휴대폰에서 링크를 누르면 아래 시트로 미리 보기 카드가 뜨고, 요약과 "Read article" 단추가 있어요. 바깥을 누르면 닫혀요. 시트로 먼저 보여 주고 단추로 건너는 순서를 가져와요. 사진과 긴 요약은 가져오지 않아요(시트를 짧게)</span></li>
+      <li><a href="https://www.mediawiki.org/wiki/Page_Previews">· Wikimedia · Page Previews</a> — <span class="bd-muted">데스크톱의 마우스 올려 미리 보기. 같은 요약 데이터를 써요</span></li>
+      <li><a href="https://www.makeuseof.com/how-to-see-word-definitions-on-kindle/">2 · 킨들 · 낱말 찾기 (2차)</a> — <span class="bd-muted">낱말을 길게 누르면 사전과 위키백과 카드가 떠요. 방향 C의 선례예요. 휴대폰 웹에서는 글자 고르기와 부딪혀서 가져오지 않았어요</span></li>
+    </ul></div>
+    <div class="bd-card"><h3>규칙을 바꾼 판은 기록을 따로</h3><ul>
+      <li><a href="https://www.speedrun.com/notr/guide/jq5aa">3 · speedrun.com · 부문별 규칙 (2차)</a> — <span class="bd-muted">게임 스피드런은 버그(글리치)를 쓰는 부문과 쓰지 않는 부문의 규칙과 순위표를 나눠요. 뒷문판을 오늘의 문제와 문제집 순위표에 섞지 않는 근거예요. 이번에 원문으로 본 것은 한 게임의 규칙 안내뿐이에요</span></li>
+      <li><span>4 · 아이템 쓰기 → 대상 고르기</span> — <span class="bd-muted">방향 B의 순서. 여러 게임에서 흔한 모양이지만 이번에 원문으로 확인한 제품은 없어요</span></li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- ───── 15 · 순서 · 질문 ───── -->
+<section class="bd-chapter" id="next">
+  <div class="bd-kicker">14 · 나눠 올릴 순서와 정한 것</div>
+  <h2>규칙과 로그 → 화면 → 방 → 문제집 순서로 올려요</h2>
+  <div class="bd-grid2">
+    <div class="bd-card"><h3>나눠 올릴 순서</h3>
+      <div class="bd-rule"><span class="no">1</span><div><b>B1 · 이동 로그</b> — <code>packages/core</code>에 뒷문 이벤트, 남은 수, 단방향 뒤로가기, 공유 이모지. 화면 없이 시험으로 닫아요.</div></div>
+      <div class="bd-rule"><span class="no">2</span><div><b>B2 · 문 찾기</b> — 어절 나누기, 조사 떼기, 덤프로 만든 제목 색인(동음이의 · 기능어 빼고), 누를 때 한 번 확인, 목표 거르기. 실험 3의 13문제로 시험해요.</div></div>
+      <div class="bd-rule"><span class="no">3</span><div><b>B3 · 게임 화면</b> — 뒷문 단추, 켠 상태(본문 어절 감싸기), 나가기 시트, 막힌 상태 셋.</div></div>
+      <div class="bd-rule"><span class="no">4</span><div><b>B4 · 같이 달리기</b> — 방 규칙 줄과 시트, 레이스 바의 뒷문 칸, 결과의 길, 순위표 첫 도전 제외.</div></div>
+      <div class="bd-rule"><span class="no">5</span><div><b>B5 · 문제집</b> — 문제 카드의 "뒷문판으로 풀기". 기록은 이 기기에만.</div></div>
+    </div>
+    <div class="bd-card"><h3>정한 것</h3>
+      <div class="bd-rule"><span class="bd-decided">결정됨</span><div style="margin-left:8px"><b>오늘의 문제에는 넣지 않아요</b> (설계 문서 20.2)</div></div>
+      <div class="bd-rule"><span class="bd-decided">결정됨</span><div style="margin-left:8px"><b>상징은 뒷문이에요</b> — 문 아이콘(lucide <code>door-open</code>)과 🚪. 착상 때 이름은 "버그판"이었어요(2026-12-19)</div></div>
+      <div class="bd-rule"><span class="bd-decided">결정됨</span><div style="margin-left:8px"><b>기본 횟수는 3번이에요</b> — 뒷문을 켠 방은 3번을 먼저 골라 둬요(2026-12-19)</div></div>
+      <div class="bd-rule"><span class="bd-decided">결정됨</span><div style="margin-left:8px"><b>나가기 전에 갈 곳을 먼저 보여 줘요</b> — 06장의 나가기 시트(2026-12-19)</div></div>
+      <div class="bd-rule"><span class="bd-decided">결정됨</span><div style="margin-left:8px"><b>뒷문 단추를 켠 동안만 검은 글자가 문이에요</b> — 방향 B, 02장</div></div>
+      <div class="bd-rule"><span class="bd-decided">결정됨</span><div style="margin-left:8px"><b>연도 · 나라 · 넓은 개념 문서로 나가는 뒷문도 막지 않아요</b> — 막혔을 때 빠져나가는 문의 힘을 살려요(실험 3, 2026-12-19)</div></div>
+      <div class="bd-rule"><span class="bd-decided">결정됨</span><div style="margin-left:8px"><b>지어낸 문서(C안)는 1차에 넣지 않아요</b> — 2단계를 할 때 Workers AI를 써도 되는지 따로 정해요(설계 문서 20.7)</div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="bd-foot">claude/plan-bug-mode-781376 · 설계 문서 20장 · 2026-12-19. 화면 속 이름과 숫자는 예시예요.</footer>
+</main>
+</body></html>

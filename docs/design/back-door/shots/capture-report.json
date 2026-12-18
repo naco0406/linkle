@@ -1,0 +1,20 @@
+[
+  {
+    "name": "intro",
+    "errors": [],
+    "unmocked": [],
+    "missingPins": [],
+    "blockedHosts": [
+      "www.googletagmanager.com"
+    ]
+  },
+  {
+    "name": "game",
+    "errors": [],
+    "unmocked": [],
+    "missingPins": [],
+    "blockedHosts": [
+      "www.googletagmanager.com"
+    ]
+  }
+]
