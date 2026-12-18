@@ -1,0 +1,11 @@
+ranked
+rules
+event
+이벤트
+넘겨주기
+redirect
+허브
+seed
+동음이의
+버그
+벌레
